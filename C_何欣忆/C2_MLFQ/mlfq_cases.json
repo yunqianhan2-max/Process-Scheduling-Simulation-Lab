@@ -1,0 +1,77 @@
+{
+  "version": 1,
+  "owner": "何欣忆 (C)",
+  "task": "C2 经典 MLFQ 独立验算",
+  "rules": {
+    "levels": 3,
+    "slices_tick": [2, 4, 8],
+    "quota": "累计层内配额，满额才降级；被抢占保留剩余配额",
+    "preempt": "就绪队列最高层严格高于运行层级时抢占，被抢占者回本层队尾",
+    "boost": "默认每 20 tick 全部提到 Q0 并清零配额；课堂样例关闭",
+    "io_wake": "保留层级与剩余配额，连续就绪等待归零",
+    "within_level": "FIFO，按本次入队先后",
+    "event_order": "先结算完成/阻塞/片满，再接纳同刻到达与唤醒，最后派发"
+  },
+  "cases": [
+    {
+      "id": "C_AB",
+      "title": "课堂样例（关闭提升）",
+      "note": "核对 B 首次运行于 2、完成于 3；MLFQ 不读 U，只按层级调度",
+      "processes": [
+        {"pid": "A", "arrival": 0, "urgency": 1, "burst": [6]},
+        {"pid": "B", "arrival": 1, "urgency": 0, "burst": [1]}
+      ],
+      "configs": [
+        {"label": "关提升", "boost": false}
+      ]
+    },
+    {
+      "id": "M1_single_long",
+      "title": "单长任务逐层降级",
+      "note": "观察 Q0(2)→Q1(4)→Q2(8) 的降级顺序；Q2 片满不降级，回 Q2 队尾",
+      "processes": [
+        {"pid": "P1", "arrival": 0, "urgency": 0, "burst": [20]}
+      ],
+      "configs": [
+        {"label": "关提升", "boost": false}
+      ]
+    },
+    {
+      "id": "M2_preempt",
+      "title": "高层抢占与剩余配额",
+      "note": "P2 在 t=3 到达 Q0，抢占 Q1 上的 P1；核对 P1 被抢占时的剩余配额与累计 CPU 段",
+      "processes": [
+        {"pid": "P1", "arrival": 0, "urgency": 0, "burst": [12]},
+        {"pid": "P2", "arrival": 3, "urgency": 1, "burst": [2]}
+      ],
+      "configs": [
+        {"label": "关提升", "boost": false}
+      ]
+    },
+    {
+      "id": "M3_io",
+      "title": "I/O 阻塞与唤醒",
+      "note": "P1 阻塞前在 Q0 已用 1 tick；唤醒后保留 Q0 与剩余配额；逐进程核对周转恒等式",
+      "processes": [
+        {"pid": "P1", "arrival": 0, "urgency": 0, "burst": [1, 2, 2]},
+        {"pid": "P2", "arrival": 1, "urgency": 1, "burst": [3]}
+      ],
+      "configs": [
+        {"label": "关提升", "boost": false}
+      ]
+    },
+    {
+      "id": "M4_boost",
+      "title": "跨 t=20 周期提升",
+      "note": "同一输入开关提升各跑一次：开提升时 t=20 两个长任务回到 Q0；关提升时仍在 Q2",
+      "processes": [
+        {"pid": "P1", "arrival": 0, "urgency": 0, "burst": [24]},
+        {"pid": "P2", "arrival": 0, "urgency": 1, "burst": [24]}
+      ],
+      "configs": [
+        {"label": "开提升", "boost": true, "boost_period": 20},
+        {"label": "关提升", "boost": false}
+      ]
+    }
+  ]
+}

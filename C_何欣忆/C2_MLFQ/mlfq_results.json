@@ -1,0 +1,960 @@
+[
+  {
+    "id": "C_AB",
+    "title": "课堂样例（关闭提升）",
+    "runs": [
+      {
+        "case": "C_AB",
+        "boost": false,
+        "boost_period": null,
+        "finish_t": 7,
+        "all_identity_ok": true,
+        "checks": [
+          {
+            "pid": "A",
+            "turn": 7,
+            "cpu+io+wait": 7,
+            "ok": true
+          },
+          {
+            "pid": "B",
+            "turn": 2,
+            "cpu+io+wait": 2,
+            "ok": true
+          }
+        ],
+        "per_proc": {
+          "A": {
+            "arrival": 0,
+            "urgency": 1,
+            "segs": [
+              6
+            ],
+            "level_final": 1,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 7,
+            "turn": 7,
+            "cpu": 6,
+            "io": 0,
+            "wait": 1,
+            "max_cw": 1,
+            "identity_ok": true
+          },
+          "B": {
+            "arrival": 1,
+            "urgency": 0,
+            "segs": [
+              1
+            ],
+            "level_final": 0,
+            "first_run": 2,
+            "resp": 1,
+            "finish": 3,
+            "turn": 2,
+            "cpu": 1,
+            "io": 0,
+            "wait": 1,
+            "max_cw": 1,
+            "identity_ok": true
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "A",
+            "reason": "空闲派发",
+            "level": 0,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [],
+              "Q2": [],
+              "running": "A"
+            }
+          },
+          {
+            "t": 2,
+            "pid": "B",
+            "reason": "片满重选",
+            "level": 0,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [
+                "A"
+              ],
+              "Q2": [],
+              "running": "B"
+            }
+          },
+          {
+            "t": 3,
+            "pid": "A",
+            "reason": "执行完毕",
+            "level": 1,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [],
+              "Q2": [],
+              "running": "A"
+            }
+          }
+        ],
+        "label": "关提升"
+      }
+    ]
+  },
+  {
+    "id": "M1_single_long",
+    "title": "单长任务逐层降级",
+    "runs": [
+      {
+        "case": "M1_single_long",
+        "boost": false,
+        "boost_period": null,
+        "finish_t": 20,
+        "all_identity_ok": true,
+        "checks": [
+          {
+            "pid": "P1",
+            "turn": 20,
+            "cpu+io+wait": 20,
+            "ok": true
+          }
+        ],
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 0,
+            "segs": [
+              20
+            ],
+            "level_final": 2,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 20,
+            "turn": 20,
+            "cpu": 20,
+            "io": 0,
+            "wait": 0,
+            "max_cw": 0,
+            "identity_ok": true
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "空闲派发",
+            "level": 0,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [],
+              "Q2": [],
+              "running": "P1"
+            }
+          },
+          {
+            "t": 2,
+            "pid": "P1",
+            "reason": "片满重选",
+            "level": 1,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [],
+              "Q2": [],
+              "running": "P1"
+            }
+          },
+          {
+            "t": 6,
+            "pid": "P1",
+            "reason": "片满重选",
+            "level": 2,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [],
+              "Q2": [],
+              "running": "P1"
+            }
+          },
+          {
+            "t": 14,
+            "pid": "P1",
+            "reason": "片满重选",
+            "level": 2,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [],
+              "Q2": [],
+              "running": "P1"
+            }
+          }
+        ],
+        "label": "关提升"
+      }
+    ]
+  },
+  {
+    "id": "M2_preempt",
+    "title": "高层抢占与剩余配额",
+    "runs": [
+      {
+        "case": "M2_preempt",
+        "boost": false,
+        "boost_period": null,
+        "finish_t": 14,
+        "all_identity_ok": true,
+        "checks": [
+          {
+            "pid": "P1",
+            "turn": 14,
+            "cpu+io+wait": 14,
+            "ok": true
+          },
+          {
+            "pid": "P2",
+            "turn": 2,
+            "cpu+io+wait": 2,
+            "ok": true
+          }
+        ],
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 0,
+            "segs": [
+              12
+            ],
+            "level_final": 2,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 14,
+            "turn": 14,
+            "cpu": 12,
+            "io": 0,
+            "wait": 2,
+            "max_cw": 2,
+            "identity_ok": true
+          },
+          "P2": {
+            "arrival": 3,
+            "urgency": 1,
+            "segs": [
+              2
+            ],
+            "level_final": 0,
+            "first_run": 3,
+            "resp": 0,
+            "finish": 5,
+            "turn": 2,
+            "cpu": 2,
+            "io": 0,
+            "wait": 0,
+            "max_cw": 0,
+            "identity_ok": true
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "空闲派发",
+            "level": 0,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [],
+              "Q2": [],
+              "running": "P1"
+            }
+          },
+          {
+            "t": 2,
+            "pid": "P1",
+            "reason": "片满重选",
+            "level": 1,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [],
+              "Q2": [],
+              "running": "P1"
+            }
+          },
+          {
+            "t": 3,
+            "pid": "P2",
+            "reason": "高层抢占",
+            "level": 0,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [
+                "P1"
+              ],
+              "Q2": [],
+              "running": "P2"
+            },
+            "preempted": "P1",
+            "preempted_level": 1,
+            "preempted_quota_left": 3,
+            "preempted_cpu_done": 3
+          },
+          {
+            "t": 5,
+            "pid": "P1",
+            "reason": "执行完毕",
+            "level": 1,
+            "quota_used": 1,
+            "queues": {
+              "Q0": [],
+              "Q1": [],
+              "Q2": [],
+              "running": "P1"
+            }
+          },
+          {
+            "t": 8,
+            "pid": "P1",
+            "reason": "片满重选",
+            "level": 2,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [],
+              "Q2": [],
+              "running": "P1"
+            }
+          }
+        ],
+        "label": "关提升"
+      }
+    ]
+  },
+  {
+    "id": "M3_io",
+    "title": "I/O 阻塞与唤醒",
+    "runs": [
+      {
+        "case": "M3_io",
+        "boost": false,
+        "boost_period": null,
+        "finish_t": 6,
+        "all_identity_ok": true,
+        "checks": [
+          {
+            "pid": "P1",
+            "turn": 6,
+            "cpu+io+wait": 6,
+            "ok": true
+          },
+          {
+            "pid": "P2",
+            "turn": 4,
+            "cpu+io+wait": 4,
+            "ok": true
+          }
+        ],
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 0,
+            "segs": [
+              1,
+              2,
+              2
+            ],
+            "level_final": 1,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 6,
+            "turn": 6,
+            "cpu": 3,
+            "io": 2,
+            "wait": 1,
+            "max_cw": 1,
+            "identity_ok": true
+          },
+          "P2": {
+            "arrival": 1,
+            "urgency": 1,
+            "segs": [
+              3
+            ],
+            "level_final": 1,
+            "first_run": 1,
+            "resp": 0,
+            "finish": 5,
+            "turn": 4,
+            "cpu": 3,
+            "io": 0,
+            "wait": 1,
+            "max_cw": 1,
+            "identity_ok": true
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "空闲派发",
+            "level": 0,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [],
+              "Q2": [],
+              "running": "P1"
+            }
+          },
+          {
+            "t": 1,
+            "pid": "P2",
+            "reason": "阻塞让出",
+            "level": 0,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [],
+              "Q2": [],
+              "running": "P2"
+            }
+          },
+          {
+            "t": 3,
+            "pid": "P1",
+            "reason": "片满重选",
+            "level": 0,
+            "quota_used": 1,
+            "queues": {
+              "Q0": [],
+              "Q1": [
+                "P2"
+              ],
+              "Q2": [],
+              "running": "P1"
+            }
+          },
+          {
+            "t": 4,
+            "pid": "P2",
+            "reason": "片满重选",
+            "level": 1,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [
+                "P1"
+              ],
+              "Q2": [],
+              "running": "P2"
+            }
+          },
+          {
+            "t": 5,
+            "pid": "P1",
+            "reason": "执行完毕",
+            "level": 1,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [],
+              "Q2": [],
+              "running": "P1"
+            }
+          }
+        ],
+        "label": "关提升"
+      }
+    ]
+  },
+  {
+    "id": "M4_boost",
+    "title": "跨 t=20 周期提升",
+    "runs": [
+      {
+        "case": "M4_boost",
+        "boost": true,
+        "boost_period": 20,
+        "finish_t": 48,
+        "all_identity_ok": true,
+        "checks": [
+          {
+            "pid": "P1",
+            "turn": 46,
+            "cpu+io+wait": 46,
+            "ok": true
+          },
+          {
+            "pid": "P2",
+            "turn": 48,
+            "cpu+io+wait": 48,
+            "ok": true
+          }
+        ],
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 0,
+            "segs": [
+              24
+            ],
+            "level_final": 1,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 46,
+            "turn": 46,
+            "cpu": 24,
+            "io": 0,
+            "wait": 22,
+            "max_cw": 8,
+            "identity_ok": true
+          },
+          "P2": {
+            "arrival": 0,
+            "urgency": 1,
+            "segs": [
+              24
+            ],
+            "level_final": 1,
+            "first_run": 2,
+            "resp": 2,
+            "finish": 48,
+            "turn": 48,
+            "cpu": 24,
+            "io": 0,
+            "wait": 24,
+            "max_cw": 8,
+            "identity_ok": true
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "空闲派发",
+            "level": 0,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [
+                "P2"
+              ],
+              "Q1": [],
+              "Q2": [],
+              "running": "P1"
+            }
+          },
+          {
+            "t": 2,
+            "pid": "P2",
+            "reason": "片满重选",
+            "level": 0,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [
+                "P1"
+              ],
+              "Q2": [],
+              "running": "P2"
+            }
+          },
+          {
+            "t": 4,
+            "pid": "P1",
+            "reason": "片满重选",
+            "level": 1,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [
+                "P2"
+              ],
+              "Q2": [],
+              "running": "P1"
+            }
+          },
+          {
+            "t": 8,
+            "pid": "P2",
+            "reason": "片满重选",
+            "level": 1,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [],
+              "Q2": [
+                "P1"
+              ],
+              "running": "P2"
+            }
+          },
+          {
+            "t": 12,
+            "pid": "P1",
+            "reason": "片满重选",
+            "level": 2,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [],
+              "Q2": [
+                "P2"
+              ],
+              "running": "P1"
+            }
+          },
+          {
+            "t": 20,
+            "pid": "P2",
+            "reason": "片满重选",
+            "level": 0,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [
+                "P1"
+              ],
+              "Q1": [],
+              "Q2": [],
+              "running": "P2"
+            }
+          },
+          {
+            "t": 22,
+            "pid": "P1",
+            "reason": "片满重选",
+            "level": 0,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [
+                "P2"
+              ],
+              "Q2": [],
+              "running": "P1"
+            }
+          },
+          {
+            "t": 24,
+            "pid": "P2",
+            "reason": "片满重选",
+            "level": 1,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [
+                "P1"
+              ],
+              "Q2": [],
+              "running": "P2"
+            }
+          },
+          {
+            "t": 28,
+            "pid": "P1",
+            "reason": "片满重选",
+            "level": 1,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [],
+              "Q2": [
+                "P2"
+              ],
+              "running": "P1"
+            }
+          },
+          {
+            "t": 32,
+            "pid": "P2",
+            "reason": "片满重选",
+            "level": 2,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [],
+              "Q2": [
+                "P1"
+              ],
+              "running": "P2"
+            }
+          },
+          {
+            "t": 40,
+            "pid": "P1",
+            "reason": "片满重选",
+            "level": 0,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [
+                "P2"
+              ],
+              "Q1": [],
+              "Q2": [],
+              "running": "P1"
+            }
+          },
+          {
+            "t": 42,
+            "pid": "P2",
+            "reason": "片满重选",
+            "level": 0,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [
+                "P1"
+              ],
+              "Q2": [],
+              "running": "P2"
+            }
+          },
+          {
+            "t": 44,
+            "pid": "P1",
+            "reason": "片满重选",
+            "level": 1,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [
+                "P2"
+              ],
+              "Q2": [],
+              "running": "P1"
+            }
+          },
+          {
+            "t": 46,
+            "pid": "P2",
+            "reason": "执行完毕",
+            "level": 1,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [],
+              "Q2": [],
+              "running": "P2"
+            }
+          }
+        ],
+        "label": "开提升"
+      },
+      {
+        "case": "M4_boost",
+        "boost": false,
+        "boost_period": null,
+        "finish_t": 48,
+        "all_identity_ok": true,
+        "checks": [
+          {
+            "pid": "P1",
+            "turn": 46,
+            "cpu+io+wait": 46,
+            "ok": true
+          },
+          {
+            "pid": "P2",
+            "turn": 48,
+            "cpu+io+wait": 48,
+            "ok": true
+          }
+        ],
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 0,
+            "segs": [
+              24
+            ],
+            "level_final": 2,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 46,
+            "turn": 46,
+            "cpu": 24,
+            "io": 0,
+            "wait": 22,
+            "max_cw": 8,
+            "identity_ok": true
+          },
+          "P2": {
+            "arrival": 0,
+            "urgency": 1,
+            "segs": [
+              24
+            ],
+            "level_final": 2,
+            "first_run": 2,
+            "resp": 2,
+            "finish": 48,
+            "turn": 48,
+            "cpu": 24,
+            "io": 0,
+            "wait": 24,
+            "max_cw": 8,
+            "identity_ok": true
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "空闲派发",
+            "level": 0,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [
+                "P2"
+              ],
+              "Q1": [],
+              "Q2": [],
+              "running": "P1"
+            }
+          },
+          {
+            "t": 2,
+            "pid": "P2",
+            "reason": "片满重选",
+            "level": 0,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [
+                "P1"
+              ],
+              "Q2": [],
+              "running": "P2"
+            }
+          },
+          {
+            "t": 4,
+            "pid": "P1",
+            "reason": "片满重选",
+            "level": 1,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [
+                "P2"
+              ],
+              "Q2": [],
+              "running": "P1"
+            }
+          },
+          {
+            "t": 8,
+            "pid": "P2",
+            "reason": "片满重选",
+            "level": 1,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [],
+              "Q2": [
+                "P1"
+              ],
+              "running": "P2"
+            }
+          },
+          {
+            "t": 12,
+            "pid": "P1",
+            "reason": "片满重选",
+            "level": 2,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [],
+              "Q2": [
+                "P2"
+              ],
+              "running": "P1"
+            }
+          },
+          {
+            "t": 20,
+            "pid": "P2",
+            "reason": "片满重选",
+            "level": 2,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [],
+              "Q2": [
+                "P1"
+              ],
+              "running": "P2"
+            }
+          },
+          {
+            "t": 28,
+            "pid": "P1",
+            "reason": "片满重选",
+            "level": 2,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [],
+              "Q2": [
+                "P2"
+              ],
+              "running": "P1"
+            }
+          },
+          {
+            "t": 36,
+            "pid": "P2",
+            "reason": "片满重选",
+            "level": 2,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [],
+              "Q2": [
+                "P1"
+              ],
+              "running": "P2"
+            }
+          },
+          {
+            "t": 44,
+            "pid": "P1",
+            "reason": "片满重选",
+            "level": 2,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [],
+              "Q2": [
+                "P2"
+              ],
+              "running": "P1"
+            }
+          },
+          {
+            "t": 46,
+            "pid": "P2",
+            "reason": "执行完毕",
+            "level": 2,
+            "quota_used": 0,
+            "queues": {
+              "Q0": [],
+              "Q1": [],
+              "Q2": [],
+              "running": "P2"
+            }
+          }
+        ],
+        "label": "关提升"
+      }
+    ]
+  }
+]
