@@ -1,0 +1,5926 @@
+[
+  {
+    "id": "C_AB",
+    "use": "classroom",
+    "runs": [
+      {
+        "case": "C_AB",
+        "w": 0.6,
+        "protect": true,
+        "J": 2.8,
+        "urgent_avg_resp": 0.0,
+        "all_avg_turn": 6.0,
+        "normal_max_cw": 5,
+        "finish_t": 7,
+        "per_proc": {
+          "A": {
+            "arrival": 0,
+            "urgency": 1,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 6,
+            "turn": 6,
+            "max_cw": 0
+          },
+          "B": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 6,
+            "resp": 5,
+            "finish": 7,
+            "turn": 6,
+            "max_cw": 5
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "A",
+            "reason": "score",
+            "S": 0.6,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "A",
+            "reason": "score",
+            "S": 0.6,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "A",
+            "reason": "score",
+            "S": 0.6,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "B",
+            "reason": "score",
+            "S": 0.4,
+            "W": 5,
+            "CW": 0
+          }
+        ]
+      },
+      {
+        "case": "C_AB",
+        "w": 0.1,
+        "protect": true,
+        "J": 1.55,
+        "urgent_avg_resp": 0.0,
+        "all_avg_turn": 4.5,
+        "normal_max_cw": 1,
+        "finish_t": 7,
+        "per_proc": {
+          "A": {
+            "arrival": 0,
+            "urgency": 1,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 7,
+            "turn": 7,
+            "max_cw": 1
+          },
+          "B": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 2,
+            "resp": 1,
+            "finish": 3,
+            "turn": 2,
+            "max_cw": 1
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "A",
+            "reason": "score",
+            "S": 0.1,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "B",
+            "reason": "score",
+            "S": 0.225,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 3,
+            "pid": "A",
+            "reason": "score",
+            "S": 0.325,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 5,
+            "pid": "A",
+            "reason": "score",
+            "S": 0.325,
+            "W": 1,
+            "CW": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T_mixed",
+    "use": "train",
+    "runs": [
+      {
+        "case": "T_mixed",
+        "w": 0.6,
+        "protect": true,
+        "J": 3.7,
+        "urgent_avg_resp": 1.0,
+        "all_avg_turn": 8.0,
+        "normal_max_cw": 4,
+        "finish_t": 17,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 17,
+            "turn": 17,
+            "max_cw": 4
+          },
+          "P2": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 2,
+            "resp": 1,
+            "finish": 4,
+            "turn": 3,
+            "max_cw": 1
+          },
+          "P3": {
+            "arrival": 3,
+            "urgency": 1,
+            "first_run": 4,
+            "resp": 1,
+            "finish": 6,
+            "turn": 3,
+            "max_cw": 1
+          },
+          "P4": {
+            "arrival": 4,
+            "urgency": 0,
+            "first_run": 8,
+            "resp": 4,
+            "finish": 13,
+            "turn": 9,
+            "max_cw": 4
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.0,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.1,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.7,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 4,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P4",
+            "reason": "score",
+            "S": 0.4,
+            "W": 4,
+            "CW": 0
+          },
+          {
+            "t": 10,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 6,
+            "CW": 0
+          },
+          {
+            "t": 12,
+            "pid": "P4",
+            "reason": "score",
+            "S": 0.4,
+            "W": 6,
+            "CW": 0
+          },
+          {
+            "t": 13,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 7,
+            "CW": 0
+          },
+          {
+            "t": 15,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 7,
+            "CW": 0
+          }
+        ]
+      },
+      {
+        "case": "T_mixed",
+        "w": 0.1,
+        "protect": true,
+        "J": 4.85,
+        "urgent_avg_resp": 3.0,
+        "all_avg_turn": 8.5,
+        "normal_max_cw": 4,
+        "finish_t": 17,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 17,
+            "turn": 17,
+            "max_cw": 4
+          },
+          "P2": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 2,
+            "resp": 1,
+            "finish": 4,
+            "turn": 3,
+            "max_cw": 1
+          },
+          "P3": {
+            "arrival": 3,
+            "urgency": 1,
+            "first_run": 6,
+            "resp": 3,
+            "finish": 8,
+            "turn": 5,
+            "max_cw": 3
+          },
+          "P4": {
+            "arrival": 4,
+            "urgency": 0,
+            "first_run": 8,
+            "resp": 4,
+            "finish": 13,
+            "turn": 9,
+            "max_cw": 4
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.0,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.225,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.45,
+            "W": 2,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.775,
+            "W": 3,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P4",
+            "reason": "score",
+            "S": 0.9,
+            "W": 4,
+            "CW": 0
+          },
+          {
+            "t": 10,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 6,
+            "CW": 0
+          },
+          {
+            "t": 12,
+            "pid": "P4",
+            "reason": "score",
+            "S": 0.9,
+            "W": 6,
+            "CW": 0
+          },
+          {
+            "t": 13,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 7,
+            "CW": 0
+          },
+          {
+            "t": 15,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 7,
+            "CW": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T_burst",
+    "use": "train",
+    "runs": [
+      {
+        "case": "T_burst",
+        "w": 0.6,
+        "protect": true,
+        "J": 5.8,
+        "urgent_avg_resp": 1.0,
+        "all_avg_turn": 12.3333,
+        "normal_max_cw": 8,
+        "finish_t": 26,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 26,
+            "turn": 26,
+            "max_cw": 8
+          },
+          "P2": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 8,
+            "resp": 8,
+            "finish": 25,
+            "turn": 25,
+            "max_cw": 8
+          },
+          "P3": {
+            "arrival": 2,
+            "urgency": 1,
+            "first_run": 2,
+            "resp": 0,
+            "finish": 4,
+            "turn": 2,
+            "max_cw": 0
+          },
+          "P4": {
+            "arrival": 3,
+            "urgency": 1,
+            "first_run": 4,
+            "resp": 1,
+            "finish": 6,
+            "turn": 3,
+            "max_cw": 1
+          },
+          "P5": {
+            "arrival": 4,
+            "urgency": 1,
+            "first_run": 6,
+            "resp": 2,
+            "finish": 8,
+            "turn": 4,
+            "max_cw": 2
+          },
+          "P6": {
+            "arrival": 6,
+            "urgency": 0,
+            "first_run": 12,
+            "resp": 6,
+            "finish": 20,
+            "turn": 14,
+            "max_cw": 6
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.0,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.6,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P4",
+            "reason": "score",
+            "S": 0.7,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P5",
+            "reason": "score",
+            "S": 0.8,
+            "W": 2,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P2",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 8,
+            "CW": 0
+          },
+          {
+            "t": 10,
+            "pid": "P1",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 8,
+            "CW": 0
+          },
+          {
+            "t": 12,
+            "pid": "P6",
+            "reason": "score",
+            "S": 0.4,
+            "W": 6,
+            "CW": 0
+          },
+          {
+            "t": 14,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 12,
+            "CW": 0
+          },
+          {
+            "t": 16,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 12,
+            "CW": 0
+          },
+          {
+            "t": 18,
+            "pid": "P6",
+            "reason": "score",
+            "S": 0.4,
+            "W": 10,
+            "CW": 0
+          },
+          {
+            "t": 20,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 16,
+            "CW": 0
+          },
+          {
+            "t": 22,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 16,
+            "CW": 0
+          },
+          {
+            "t": 24,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 18,
+            "CW": 0
+          },
+          {
+            "t": 25,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 17,
+            "CW": 0
+          }
+        ]
+      },
+      {
+        "case": "T_burst",
+        "w": 0.1,
+        "protect": true,
+        "J": 8.0667,
+        "urgent_avg_resp": 4.3333,
+        "all_avg_turn": 14.3333,
+        "normal_max_cw": 8,
+        "finish_t": 26,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 26,
+            "turn": 26,
+            "max_cw": 8
+          },
+          "P2": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 2,
+            "resp": 2,
+            "finish": 25,
+            "turn": 25,
+            "max_cw": 8
+          },
+          "P3": {
+            "arrival": 2,
+            "urgency": 1,
+            "first_run": 4,
+            "resp": 2,
+            "finish": 6,
+            "turn": 4,
+            "max_cw": 2
+          },
+          "P4": {
+            "arrival": 3,
+            "urgency": 1,
+            "first_run": 8,
+            "resp": 5,
+            "finish": 10,
+            "turn": 7,
+            "max_cw": 5
+          },
+          "P5": {
+            "arrival": 4,
+            "urgency": 1,
+            "first_run": 10,
+            "resp": 6,
+            "finish": 12,
+            "turn": 8,
+            "max_cw": 6
+          },
+          "P6": {
+            "arrival": 6,
+            "urgency": 0,
+            "first_run": 14,
+            "resp": 8,
+            "finish": 22,
+            "turn": 16,
+            "max_cw": 8
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.0,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.45,
+            "W": 2,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.55,
+            "W": 2,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 4,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P4",
+            "reason": "score",
+            "S": 1.0,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 10,
+            "pid": "P5",
+            "reason": "score",
+            "S": 1.0,
+            "W": 6,
+            "CW": 0
+          },
+          {
+            "t": 12,
+            "pid": "P2",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 10,
+            "CW": 0
+          },
+          {
+            "t": 14,
+            "pid": "P6",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 8,
+            "CW": 0
+          },
+          {
+            "t": 16,
+            "pid": "P1",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 12,
+            "CW": 0
+          },
+          {
+            "t": 18,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.9,
+            "W": 14,
+            "CW": 0
+          },
+          {
+            "t": 20,
+            "pid": "P6",
+            "reason": "score",
+            "S": 0.9,
+            "W": 12,
+            "CW": 0
+          },
+          {
+            "t": 22,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 16,
+            "CW": 0
+          },
+          {
+            "t": 24,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.9,
+            "W": 18,
+            "CW": 0
+          },
+          {
+            "t": 25,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 17,
+            "CW": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T_io",
+    "use": "train",
+    "runs": [
+      {
+        "case": "T_io",
+        "w": 0.6,
+        "protect": true,
+        "J": 3.475,
+        "urgent_avg_resp": 1.0,
+        "all_avg_turn": 7.25,
+        "normal_max_cw": 4,
+        "finish_t": 12,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 9,
+            "turn": 9,
+            "max_cw": 3
+          },
+          "P2": {
+            "arrival": 1,
+            "urgency": 1,
+            "first_run": 2,
+            "resp": 1,
+            "finish": 5,
+            "turn": 4,
+            "max_cw": 1
+          },
+          "P3": {
+            "arrival": 2,
+            "urgency": 0,
+            "first_run": 5,
+            "resp": 3,
+            "finish": 12,
+            "turn": 10,
+            "max_cw": 4
+          },
+          "P4": {
+            "arrival": 5,
+            "urgency": 0,
+            "first_run": 9,
+            "resp": 4,
+            "finish": 11,
+            "turn": 6,
+            "max_cw": 4
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.0,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.7,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.7,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 5,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.3,
+            "W": 3,
+            "CW": 0
+          },
+          {
+            "t": 7,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.3,
+            "W": 3,
+            "CW": 0
+          },
+          {
+            "t": 9,
+            "pid": "P4",
+            "reason": "score",
+            "S": 0.4,
+            "W": 4,
+            "CW": 0
+          },
+          {
+            "t": 11,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.4,
+            "W": 7,
+            "CW": 0
+          }
+        ]
+      },
+      {
+        "case": "T_io",
+        "w": 0.1,
+        "protect": true,
+        "J": 3.825,
+        "urgent_avg_resp": 1.0,
+        "all_avg_turn": 7.75,
+        "normal_max_cw": 5,
+        "finish_t": 12,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 9,
+            "turn": 9,
+            "max_cw": 3
+          },
+          "P2": {
+            "arrival": 1,
+            "urgency": 1,
+            "first_run": 2,
+            "resp": 1,
+            "finish": 7,
+            "turn": 6,
+            "max_cw": 2
+          },
+          "P3": {
+            "arrival": 2,
+            "urgency": 0,
+            "first_run": 4,
+            "resp": 2,
+            "finish": 12,
+            "turn": 10,
+            "max_cw": 5
+          },
+          "P4": {
+            "arrival": 5,
+            "urgency": 0,
+            "first_run": 9,
+            "resp": 4,
+            "finish": 11,
+            "turn": 6,
+            "max_cw": 4
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.0,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.325,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.45,
+            "W": 2,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.775,
+            "W": 3,
+            "CW": 0
+          },
+          {
+            "t": 7,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.675,
+            "W": 3,
+            "CW": 0
+          },
+          {
+            "t": 9,
+            "pid": "P4",
+            "reason": "score",
+            "S": 0.9,
+            "W": 4,
+            "CW": 0
+          },
+          {
+            "t": 11,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.9,
+            "W": 7,
+            "CW": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "T_pressure",
+    "use": "train",
+    "runs": [
+      {
+        "case": "T_pressure",
+        "w": 0.6,
+        "protect": true,
+        "J": 7.0571,
+        "urgent_avg_resp": 2.6,
+        "all_avg_turn": 13.8571,
+        "normal_max_cw": 8,
+        "finish_t": 38,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 36,
+            "turn": 36,
+            "max_cw": 8
+          },
+          "P2": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 8,
+            "resp": 8,
+            "finish": 38,
+            "turn": 38,
+            "max_cw": 8
+          },
+          "P3": {
+            "arrival": 1,
+            "urgency": 1,
+            "first_run": 2,
+            "resp": 1,
+            "finish": 4,
+            "turn": 3,
+            "max_cw": 1
+          },
+          "P4": {
+            "arrival": 3,
+            "urgency": 1,
+            "first_run": 4,
+            "resp": 1,
+            "finish": 6,
+            "turn": 3,
+            "max_cw": 1
+          },
+          "P5": {
+            "arrival": 5,
+            "urgency": 1,
+            "first_run": 6,
+            "resp": 1,
+            "finish": 8,
+            "turn": 3,
+            "max_cw": 1
+          },
+          "P6": {
+            "arrival": 7,
+            "urgency": 1,
+            "first_run": 12,
+            "resp": 5,
+            "finish": 14,
+            "turn": 7,
+            "max_cw": 5
+          },
+          "P7": {
+            "arrival": 9,
+            "urgency": 1,
+            "first_run": 14,
+            "resp": 5,
+            "finish": 16,
+            "turn": 7,
+            "max_cw": 5
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.0,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.7,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P4",
+            "reason": "score",
+            "S": 0.7,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P5",
+            "reason": "score",
+            "S": 0.7,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P2",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 8,
+            "CW": 0
+          },
+          {
+            "t": 10,
+            "pid": "P1",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 8,
+            "CW": 0
+          },
+          {
+            "t": 12,
+            "pid": "P6",
+            "reason": "score",
+            "S": 1.0,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 14,
+            "pid": "P7",
+            "reason": "score",
+            "S": 1.0,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 16,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 14,
+            "CW": 0
+          },
+          {
+            "t": 18,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 14,
+            "CW": 0
+          },
+          {
+            "t": 20,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 16,
+            "CW": 0
+          },
+          {
+            "t": 22,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 16,
+            "CW": 0
+          },
+          {
+            "t": 24,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 18,
+            "CW": 0
+          },
+          {
+            "t": 26,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 18,
+            "CW": 0
+          },
+          {
+            "t": 28,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 20,
+            "CW": 0
+          },
+          {
+            "t": 30,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 20,
+            "CW": 0
+          },
+          {
+            "t": 32,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 22,
+            "CW": 0
+          },
+          {
+            "t": 34,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 22,
+            "CW": 0
+          },
+          {
+            "t": 36,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 24,
+            "CW": 0
+          }
+        ]
+      },
+      {
+        "case": "T_pressure",
+        "w": 0.1,
+        "protect": true,
+        "J": 9.3429,
+        "urgent_avg_resp": 5.8,
+        "all_avg_turn": 16.1429,
+        "normal_max_cw": 8,
+        "finish_t": 38,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 36,
+            "turn": 36,
+            "max_cw": 8
+          },
+          "P2": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 2,
+            "resp": 2,
+            "finish": 38,
+            "turn": 38,
+            "max_cw": 8
+          },
+          "P3": {
+            "arrival": 1,
+            "urgency": 1,
+            "first_run": 4,
+            "resp": 3,
+            "finish": 6,
+            "turn": 5,
+            "max_cw": 3
+          },
+          "P4": {
+            "arrival": 3,
+            "urgency": 1,
+            "first_run": 8,
+            "resp": 5,
+            "finish": 10,
+            "turn": 7,
+            "max_cw": 5
+          },
+          "P5": {
+            "arrival": 5,
+            "urgency": 1,
+            "first_run": 10,
+            "resp": 5,
+            "finish": 12,
+            "turn": 7,
+            "max_cw": 5
+          },
+          "P6": {
+            "arrival": 7,
+            "urgency": 1,
+            "first_run": 14,
+            "resp": 7,
+            "finish": 16,
+            "turn": 9,
+            "max_cw": 7
+          },
+          "P7": {
+            "arrival": 9,
+            "urgency": 1,
+            "first_run": 18,
+            "resp": 9,
+            "finish": 20,
+            "turn": 11,
+            "max_cw": 9
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.0,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.45,
+            "W": 2,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.775,
+            "W": 3,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 4,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P4",
+            "reason": "score",
+            "S": 1.0,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 10,
+            "pid": "P5",
+            "reason": "score",
+            "S": 1.0,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 12,
+            "pid": "P2",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 10,
+            "CW": 0
+          },
+          {
+            "t": 14,
+            "pid": "P6",
+            "reason": "score",
+            "S": 1.0,
+            "W": 7,
+            "CW": 0
+          },
+          {
+            "t": 16,
+            "pid": "P1",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 12,
+            "CW": 0
+          },
+          {
+            "t": 18,
+            "pid": "P7",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 9,
+            "CW": 0
+          },
+          {
+            "t": 20,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.9,
+            "W": 16,
+            "CW": 0
+          },
+          {
+            "t": 22,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 16,
+            "CW": 0
+          },
+          {
+            "t": 24,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.9,
+            "W": 18,
+            "CW": 0
+          },
+          {
+            "t": 26,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 18,
+            "CW": 0
+          },
+          {
+            "t": 28,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.9,
+            "W": 20,
+            "CW": 0
+          },
+          {
+            "t": 30,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 20,
+            "CW": 0
+          },
+          {
+            "t": 32,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.9,
+            "W": 22,
+            "CW": 0
+          },
+          {
+            "t": 34,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 22,
+            "CW": 0
+          },
+          {
+            "t": 36,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.9,
+            "W": 24,
+            "CW": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "H_mixed",
+    "use": "holdout",
+    "runs": [
+      {
+        "case": "H_mixed",
+        "w": 0.6,
+        "protect": true,
+        "J": 3.95,
+        "urgent_avg_resp": 0.5,
+        "all_avg_turn": 9.0,
+        "normal_max_cw": 5,
+        "finish_t": 18,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 18,
+            "turn": 18,
+            "max_cw": 5
+          },
+          "P2": {
+            "arrival": 2,
+            "urgency": 0,
+            "first_run": 6,
+            "resp": 4,
+            "finish": 14,
+            "turn": 12,
+            "max_cw": 5
+          },
+          "P3": {
+            "arrival": 2,
+            "urgency": 1,
+            "first_run": 2,
+            "resp": 0,
+            "finish": 4,
+            "turn": 2,
+            "max_cw": 0
+          },
+          "P4": {
+            "arrival": 5,
+            "urgency": 0,
+            "first_run": 9,
+            "resp": 4,
+            "finish": 16,
+            "turn": 11,
+            "max_cw": 4
+          },
+          "P5": {
+            "arrival": 7,
+            "urgency": 1,
+            "first_run": 8,
+            "resp": 1,
+            "finish": 9,
+            "turn": 2,
+            "max_cw": 1
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.0,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.6,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.2,
+            "W": 2,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 4,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P5",
+            "reason": "score",
+            "S": 0.7,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 9,
+            "pid": "P4",
+            "reason": "score",
+            "S": 0.4,
+            "W": 4,
+            "CW": 0
+          },
+          {
+            "t": 11,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 7,
+            "CW": 0
+          },
+          {
+            "t": 13,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 9,
+            "CW": 0
+          },
+          {
+            "t": 14,
+            "pid": "P4",
+            "reason": "score",
+            "S": 0.4,
+            "W": 7,
+            "CW": 0
+          },
+          {
+            "t": 16,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 10,
+            "CW": 0
+          }
+        ]
+      },
+      {
+        "case": "H_mixed",
+        "w": 0.1,
+        "protect": true,
+        "J": 5.19,
+        "urgent_avg_resp": 2.5,
+        "all_avg_turn": 9.8,
+        "normal_max_cw": 5,
+        "finish_t": 18,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 16,
+            "turn": 16,
+            "max_cw": 4
+          },
+          "P2": {
+            "arrival": 2,
+            "urgency": 0,
+            "first_run": 6,
+            "resp": 4,
+            "finish": 14,
+            "turn": 12,
+            "max_cw": 5
+          },
+          "P3": {
+            "arrival": 2,
+            "urgency": 1,
+            "first_run": 2,
+            "resp": 0,
+            "finish": 4,
+            "turn": 2,
+            "max_cw": 0
+          },
+          "P4": {
+            "arrival": 5,
+            "urgency": 0,
+            "first_run": 10,
+            "resp": 5,
+            "finish": 18,
+            "turn": 13,
+            "max_cw": 5
+          },
+          "P5": {
+            "arrival": 7,
+            "urgency": 1,
+            "first_run": 12,
+            "resp": 5,
+            "finish": 13,
+            "turn": 6,
+            "max_cw": 5
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.0,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.1,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.45,
+            "W": 2,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.9,
+            "W": 4,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 4,
+            "CW": 0
+          },
+          {
+            "t": 10,
+            "pid": "P4",
+            "reason": "score",
+            "S": 0.9,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 12,
+            "pid": "P5",
+            "reason": "score",
+            "S": 1.0,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 13,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.9,
+            "W": 9,
+            "CW": 0
+          },
+          {
+            "t": 14,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 8,
+            "CW": 0
+          },
+          {
+            "t": 16,
+            "pid": "P4",
+            "reason": "score",
+            "S": 0.9,
+            "W": 9,
+            "CW": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "H_burst",
+    "use": "holdout",
+    "runs": [
+      {
+        "case": "H_burst",
+        "w": 0.6,
+        "protect": true,
+        "J": 6.65,
+        "urgent_avg_resp": 3.5,
+        "all_avg_turn": 11.0,
+        "normal_max_cw": 8,
+        "finish_t": 25,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 25,
+            "turn": 25,
+            "max_cw": 8
+          },
+          "P2": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 2,
+            "resp": 1,
+            "finish": 20,
+            "turn": 19,
+            "max_cw": 8
+          },
+          "P3": {
+            "arrival": 3,
+            "urgency": 1,
+            "first_run": 4,
+            "resp": 1,
+            "finish": 6,
+            "turn": 3,
+            "max_cw": 1
+          },
+          "P4": {
+            "arrival": 4,
+            "urgency": 1,
+            "first_run": 6,
+            "resp": 2,
+            "finish": 8,
+            "turn": 4,
+            "max_cw": 2
+          },
+          "P5": {
+            "arrival": 5,
+            "urgency": 1,
+            "first_run": 8,
+            "resp": 3,
+            "finish": 10,
+            "turn": 5,
+            "max_cw": 3
+          },
+          "P6": {
+            "arrival": 6,
+            "urgency": 1,
+            "first_run": 14,
+            "resp": 8,
+            "finish": 16,
+            "turn": 10,
+            "max_cw": 8
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.0,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.1,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.7,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P4",
+            "reason": "score",
+            "S": 0.8,
+            "W": 2,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P5",
+            "reason": "score",
+            "S": 0.9,
+            "W": 3,
+            "CW": 0
+          },
+          {
+            "t": 10,
+            "pid": "P1",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 8,
+            "CW": 0
+          },
+          {
+            "t": 12,
+            "pid": "P2",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 9,
+            "CW": 0
+          },
+          {
+            "t": 14,
+            "pid": "P6",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 8,
+            "CW": 0
+          },
+          {
+            "t": 16,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 12,
+            "CW": 0
+          },
+          {
+            "t": 18,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 13,
+            "CW": 0
+          },
+          {
+            "t": 20,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 14,
+            "CW": 0
+          },
+          {
+            "t": 22,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 14,
+            "CW": 0
+          },
+          {
+            "t": 24,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 14,
+            "CW": 0
+          }
+        ]
+      },
+      {
+        "case": "H_burst",
+        "w": 0.1,
+        "protect": true,
+        "J": 8.05,
+        "urgent_avg_resp": 5.5,
+        "all_avg_turn": 12.3333,
+        "normal_max_cw": 8,
+        "finish_t": 25,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 25,
+            "turn": 25,
+            "max_cw": 8
+          },
+          "P2": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 2,
+            "resp": 1,
+            "finish": 20,
+            "turn": 19,
+            "max_cw": 8
+          },
+          "P3": {
+            "arrival": 3,
+            "urgency": 1,
+            "first_run": 6,
+            "resp": 3,
+            "finish": 8,
+            "turn": 5,
+            "max_cw": 3
+          },
+          "P4": {
+            "arrival": 4,
+            "urgency": 1,
+            "first_run": 8,
+            "resp": 4,
+            "finish": 10,
+            "turn": 6,
+            "max_cw": 4
+          },
+          "P5": {
+            "arrival": 5,
+            "urgency": 1,
+            "first_run": 10,
+            "resp": 5,
+            "finish": 12,
+            "turn": 7,
+            "max_cw": 5
+          },
+          "P6": {
+            "arrival": 6,
+            "urgency": 1,
+            "first_run": 16,
+            "resp": 10,
+            "finish": 18,
+            "turn": 12,
+            "max_cw": 10
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.0,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.225,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.45,
+            "W": 2,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.775,
+            "W": 3,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P4",
+            "reason": "score",
+            "S": 1.0,
+            "W": 4,
+            "CW": 0
+          },
+          {
+            "t": 10,
+            "pid": "P5",
+            "reason": "score",
+            "S": 1.0,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 12,
+            "pid": "P2",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 9,
+            "CW": 0
+          },
+          {
+            "t": 14,
+            "pid": "P1",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 10,
+            "CW": 0
+          },
+          {
+            "t": 16,
+            "pid": "P6",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 10,
+            "CW": 0
+          },
+          {
+            "t": 18,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.9,
+            "W": 13,
+            "CW": 0
+          },
+          {
+            "t": 20,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 14,
+            "CW": 0
+          },
+          {
+            "t": 22,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 14,
+            "CW": 0
+          },
+          {
+            "t": 24,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 14,
+            "CW": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "H_io",
+    "use": "holdout",
+    "runs": [
+      {
+        "case": "H_io",
+        "w": 0.6,
+        "protect": true,
+        "J": 3.2,
+        "urgent_avg_resp": 0.5,
+        "all_avg_turn": 6.5,
+        "normal_max_cw": 5,
+        "finish_t": 12,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 12,
+            "turn": 12,
+            "max_cw": 5
+          },
+          "P2": {
+            "arrival": 1,
+            "urgency": 1,
+            "first_run": 2,
+            "resp": 1,
+            "finish": 6,
+            "turn": 5,
+            "max_cw": 1
+          },
+          "P3": {
+            "arrival": 3,
+            "urgency": 0,
+            "first_run": 8,
+            "resp": 5,
+            "finish": 10,
+            "turn": 7,
+            "max_cw": 5
+          },
+          "P4": {
+            "arrival": 6,
+            "urgency": 1,
+            "first_run": 6,
+            "resp": 0,
+            "finish": 8,
+            "turn": 2,
+            "max_cw": 0
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.0,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.7,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.7,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P4",
+            "reason": "score",
+            "S": 0.6,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.4,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 10,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 5,
+            "CW": 0
+          }
+        ]
+      },
+      {
+        "case": "H_io",
+        "w": 0.1,
+        "protect": true,
+        "J": 3.8,
+        "urgent_avg_resp": 2.5,
+        "all_avg_turn": 6.5,
+        "normal_max_cw": 3,
+        "finish_t": 12,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 10,
+            "turn": 10,
+            "max_cw": 3
+          },
+          "P2": {
+            "arrival": 1,
+            "urgency": 1,
+            "first_run": 2,
+            "resp": 1,
+            "finish": 6,
+            "turn": 5,
+            "max_cw": 1
+          },
+          "P3": {
+            "arrival": 3,
+            "urgency": 0,
+            "first_run": 6,
+            "resp": 3,
+            "finish": 8,
+            "turn": 5,
+            "max_cw": 3
+          },
+          "P4": {
+            "arrival": 6,
+            "urgency": 1,
+            "first_run": 10,
+            "resp": 4,
+            "finish": 12,
+            "turn": 6,
+            "max_cw": 4
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.0,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.325,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.325,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.675,
+            "W": 3,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.675,
+            "W": 3,
+            "CW": 0
+          },
+          {
+            "t": 10,
+            "pid": "P4",
+            "reason": "score",
+            "S": 1.0,
+            "W": 4,
+            "CW": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "H_pressure",
+    "use": "holdout",
+    "runs": [
+      {
+        "case": "H_pressure",
+        "w": 0.6,
+        "protect": true,
+        "J": 7.1042,
+        "urgent_avg_resp": 2.3333,
+        "all_avg_turn": 13.125,
+        "normal_max_cw": 10,
+        "finish_t": 41,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 41,
+            "turn": 41,
+            "max_cw": 10
+          },
+          "P2": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 10,
+            "resp": 9,
+            "finish": 39,
+            "turn": 38,
+            "max_cw": 9
+          },
+          "P3": {
+            "arrival": 1,
+            "urgency": 1,
+            "first_run": 2,
+            "resp": 1,
+            "finish": 4,
+            "turn": 3,
+            "max_cw": 1
+          },
+          "P4": {
+            "arrival": 3,
+            "urgency": 1,
+            "first_run": 4,
+            "resp": 1,
+            "finish": 6,
+            "turn": 3,
+            "max_cw": 1
+          },
+          "P5": {
+            "arrival": 5,
+            "urgency": 1,
+            "first_run": 6,
+            "resp": 1,
+            "finish": 8,
+            "turn": 3,
+            "max_cw": 1
+          },
+          "P6": {
+            "arrival": 7,
+            "urgency": 1,
+            "first_run": 8,
+            "resp": 1,
+            "finish": 10,
+            "turn": 3,
+            "max_cw": 1
+          },
+          "P7": {
+            "arrival": 9,
+            "urgency": 1,
+            "first_run": 14,
+            "resp": 5,
+            "finish": 16,
+            "turn": 7,
+            "max_cw": 5
+          },
+          "P8": {
+            "arrival": 11,
+            "urgency": 1,
+            "first_run": 16,
+            "resp": 5,
+            "finish": 18,
+            "turn": 7,
+            "max_cw": 5
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.0,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.7,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P4",
+            "reason": "score",
+            "S": 0.7,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P5",
+            "reason": "score",
+            "S": 0.7,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P6",
+            "reason": "score",
+            "S": 0.7,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 10,
+            "pid": "P2",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 9,
+            "CW": 0
+          },
+          {
+            "t": 12,
+            "pid": "P1",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 10,
+            "CW": 0
+          },
+          {
+            "t": 14,
+            "pid": "P7",
+            "reason": "score",
+            "S": 1.0,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 16,
+            "pid": "P8",
+            "reason": "score",
+            "S": 1.0,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 18,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 15,
+            "CW": 0
+          },
+          {
+            "t": 20,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 16,
+            "CW": 0
+          },
+          {
+            "t": 22,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 17,
+            "CW": 0
+          },
+          {
+            "t": 24,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 18,
+            "CW": 0
+          },
+          {
+            "t": 26,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 19,
+            "CW": 0
+          },
+          {
+            "t": 28,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 20,
+            "CW": 0
+          },
+          {
+            "t": 30,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 21,
+            "CW": 0
+          },
+          {
+            "t": 32,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 22,
+            "CW": 0
+          },
+          {
+            "t": 34,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 23,
+            "CW": 0
+          },
+          {
+            "t": 36,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 24,
+            "CW": 0
+          },
+          {
+            "t": 38,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 25,
+            "CW": 0
+          },
+          {
+            "t": 39,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 25,
+            "CW": 0
+          }
+        ]
+      },
+      {
+        "case": "H_pressure",
+        "w": 0.1,
+        "protect": true,
+        "J": 9.1208,
+        "urgent_avg_resp": 5.6667,
+        "all_avg_turn": 15.625,
+        "normal_max_cw": 8,
+        "finish_t": 41,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 41,
+            "turn": 41,
+            "max_cw": 8
+          },
+          "P2": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 4,
+            "resp": 3,
+            "finish": 39,
+            "turn": 38,
+            "max_cw": 8
+          },
+          "P3": {
+            "arrival": 1,
+            "urgency": 1,
+            "first_run": 2,
+            "resp": 1,
+            "finish": 4,
+            "turn": 3,
+            "max_cw": 1
+          },
+          "P4": {
+            "arrival": 3,
+            "urgency": 1,
+            "first_run": 8,
+            "resp": 5,
+            "finish": 10,
+            "turn": 7,
+            "max_cw": 5
+          },
+          "P5": {
+            "arrival": 5,
+            "urgency": 1,
+            "first_run": 10,
+            "resp": 5,
+            "finish": 12,
+            "turn": 7,
+            "max_cw": 5
+          },
+          "P6": {
+            "arrival": 7,
+            "urgency": 1,
+            "first_run": 12,
+            "resp": 5,
+            "finish": 14,
+            "turn": 7,
+            "max_cw": 5
+          },
+          "P7": {
+            "arrival": 9,
+            "urgency": 1,
+            "first_run": 18,
+            "resp": 9,
+            "finish": 20,
+            "turn": 11,
+            "max_cw": 9
+          },
+          "P8": {
+            "arrival": 11,
+            "urgency": 1,
+            "first_run": 20,
+            "resp": 9,
+            "finish": 22,
+            "turn": 11,
+            "max_cw": 9
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.0,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.325,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.675,
+            "W": 3,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 4,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P4",
+            "reason": "score",
+            "S": 1.0,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 10,
+            "pid": "P5",
+            "reason": "score",
+            "S": 1.0,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 12,
+            "pid": "P6",
+            "reason": "score",
+            "S": 1.0,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 14,
+            "pid": "P2",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 11,
+            "CW": 0
+          },
+          {
+            "t": 16,
+            "pid": "P1",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 12,
+            "CW": 0
+          },
+          {
+            "t": 18,
+            "pid": "P7",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 9,
+            "CW": 0
+          },
+          {
+            "t": 20,
+            "pid": "P8",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 9,
+            "CW": 0
+          },
+          {
+            "t": 22,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.9,
+            "W": 17,
+            "CW": 0
+          },
+          {
+            "t": 24,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 18,
+            "CW": 0
+          },
+          {
+            "t": 26,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.9,
+            "W": 19,
+            "CW": 0
+          },
+          {
+            "t": 28,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 20,
+            "CW": 0
+          },
+          {
+            "t": 30,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.9,
+            "W": 21,
+            "CW": 0
+          },
+          {
+            "t": 32,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 22,
+            "CW": 0
+          },
+          {
+            "t": 34,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.9,
+            "W": 23,
+            "CW": 0
+          },
+          {
+            "t": 36,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 24,
+            "CW": 0
+          },
+          {
+            "t": 38,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.9,
+            "W": 25,
+            "CW": 0
+          },
+          {
+            "t": 39,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 25,
+            "CW": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "S_r0",
+    "use": "scan",
+    "runs": [
+      {
+        "case": "S_r0",
+        "w": 0.6,
+        "protect": true,
+        "J": 6.5625,
+        "urgent_avg_resp": 0.0,
+        "all_avg_turn": 13.875,
+        "normal_max_cw": 12,
+        "finish_t": 21,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 21,
+            "turn": 21,
+            "max_cw": 9
+          },
+          "P2": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 2,
+            "resp": 2,
+            "finish": 18,
+            "turn": 18,
+            "max_cw": 12
+          },
+          "P3": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 4,
+            "resp": 3,
+            "finish": 19,
+            "turn": 18,
+            "max_cw": 12
+          },
+          "P4": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 6,
+            "resp": 5,
+            "finish": 8,
+            "turn": 7,
+            "max_cw": 5
+          },
+          "P5": {
+            "arrival": 2,
+            "urgency": 0,
+            "first_run": 10,
+            "resp": 8,
+            "finish": 12,
+            "turn": 10,
+            "max_cw": 8
+          },
+          "P6": {
+            "arrival": 2,
+            "urgency": 0,
+            "first_run": 12,
+            "resp": 10,
+            "finish": 14,
+            "turn": 12,
+            "max_cw": 10
+          },
+          "P7": {
+            "arrival": 3,
+            "urgency": 0,
+            "first_run": 14,
+            "resp": 11,
+            "finish": 15,
+            "turn": 12,
+            "max_cw": 11
+          },
+          "P8": {
+            "arrival": 3,
+            "urgency": 0,
+            "first_run": 15,
+            "resp": 12,
+            "finish": 16,
+            "turn": 13,
+            "max_cw": 12
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.0,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.2,
+            "W": 2,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.3,
+            "W": 3,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P4",
+            "reason": "score",
+            "S": 0.4,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 6,
+            "CW": 0
+          },
+          {
+            "t": 10,
+            "pid": "P5",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 8,
+            "CW": 0
+          },
+          {
+            "t": 12,
+            "pid": "P6",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 10,
+            "CW": 0
+          },
+          {
+            "t": 14,
+            "pid": "P7",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 11,
+            "CW": 0
+          },
+          {
+            "t": 15,
+            "pid": "P8",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 12,
+            "CW": 0
+          },
+          {
+            "t": 16,
+            "pid": "P2",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 14,
+            "CW": 0
+          },
+          {
+            "t": 18,
+            "pid": "P3",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 15,
+            "CW": 0
+          },
+          {
+            "t": 19,
+            "pid": "P1",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 15,
+            "CW": 0
+          }
+        ]
+      },
+      {
+        "case": "S_r0",
+        "w": 0.1,
+        "protect": true,
+        "J": 6.5625,
+        "urgent_avg_resp": 0.0,
+        "all_avg_turn": 13.875,
+        "normal_max_cw": 12,
+        "finish_t": 21,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 21,
+            "turn": 21,
+            "max_cw": 9
+          },
+          "P2": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 2,
+            "resp": 2,
+            "finish": 18,
+            "turn": 18,
+            "max_cw": 12
+          },
+          "P3": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 4,
+            "resp": 3,
+            "finish": 19,
+            "turn": 18,
+            "max_cw": 12
+          },
+          "P4": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 6,
+            "resp": 5,
+            "finish": 8,
+            "turn": 7,
+            "max_cw": 5
+          },
+          "P5": {
+            "arrival": 2,
+            "urgency": 0,
+            "first_run": 10,
+            "resp": 8,
+            "finish": 12,
+            "turn": 10,
+            "max_cw": 8
+          },
+          "P6": {
+            "arrival": 2,
+            "urgency": 0,
+            "first_run": 12,
+            "resp": 10,
+            "finish": 14,
+            "turn": 12,
+            "max_cw": 10
+          },
+          "P7": {
+            "arrival": 3,
+            "urgency": 0,
+            "first_run": 14,
+            "resp": 11,
+            "finish": 15,
+            "turn": 12,
+            "max_cw": 11
+          },
+          "P8": {
+            "arrival": 3,
+            "urgency": 0,
+            "first_run": 15,
+            "resp": 12,
+            "finish": 16,
+            "turn": 13,
+            "max_cw": 12
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.0,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.45,
+            "W": 2,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.675,
+            "W": 3,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P4",
+            "reason": "score",
+            "S": 0.9,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 6,
+            "CW": 0
+          },
+          {
+            "t": 10,
+            "pid": "P5",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 8,
+            "CW": 0
+          },
+          {
+            "t": 12,
+            "pid": "P6",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 10,
+            "CW": 0
+          },
+          {
+            "t": 14,
+            "pid": "P7",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 11,
+            "CW": 0
+          },
+          {
+            "t": 15,
+            "pid": "P8",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 12,
+            "CW": 0
+          },
+          {
+            "t": 16,
+            "pid": "P2",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 14,
+            "CW": 0
+          },
+          {
+            "t": 18,
+            "pid": "P3",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 15,
+            "CW": 0
+          },
+          {
+            "t": 19,
+            "pid": "P1",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 15,
+            "CW": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "S_r25",
+    "use": "scan",
+    "runs": [
+      {
+        "case": "S_r25",
+        "w": 0.6,
+        "protect": true,
+        "J": 7.0,
+        "urgent_avg_resp": 0.0,
+        "all_avg_turn": 14.0,
+        "normal_max_cw": 14,
+        "finish_t": 21,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 1,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 6,
+            "turn": 6,
+            "max_cw": 0
+          },
+          "P2": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 6,
+            "resp": 6,
+            "finish": 20,
+            "turn": 20,
+            "max_cw": 10
+          },
+          "P3": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 8,
+            "resp": 7,
+            "finish": 21,
+            "turn": 20,
+            "max_cw": 10
+          },
+          "P4": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 10,
+            "resp": 9,
+            "finish": 12,
+            "turn": 11,
+            "max_cw": 9
+          },
+          "P5": {
+            "arrival": 2,
+            "urgency": 0,
+            "first_run": 12,
+            "resp": 10,
+            "finish": 14,
+            "turn": 12,
+            "max_cw": 10
+          },
+          "P6": {
+            "arrival": 2,
+            "urgency": 0,
+            "first_run": 14,
+            "resp": 12,
+            "finish": 16,
+            "turn": 14,
+            "max_cw": 12
+          },
+          "P7": {
+            "arrival": 3,
+            "urgency": 0,
+            "first_run": 16,
+            "resp": 13,
+            "finish": 17,
+            "turn": 14,
+            "max_cw": 13
+          },
+          "P8": {
+            "arrival": 3,
+            "urgency": 0,
+            "first_run": 17,
+            "resp": 14,
+            "finish": 18,
+            "turn": 15,
+            "max_cw": 14
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.6,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.6,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.6,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 6,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.4,
+            "W": 7,
+            "CW": 0
+          },
+          {
+            "t": 10,
+            "pid": "P4",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 9,
+            "CW": 0
+          },
+          {
+            "t": 12,
+            "pid": "P5",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 10,
+            "CW": 0
+          },
+          {
+            "t": 14,
+            "pid": "P6",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 12,
+            "CW": 0
+          },
+          {
+            "t": 16,
+            "pid": "P7",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 13,
+            "CW": 0
+          },
+          {
+            "t": 17,
+            "pid": "P8",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 14,
+            "CW": 0
+          },
+          {
+            "t": 18,
+            "pid": "P2",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 16,
+            "CW": 0
+          },
+          {
+            "t": 20,
+            "pid": "P3",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 17,
+            "CW": 0
+          }
+        ]
+      },
+      {
+        "case": "S_r25",
+        "w": 0.1,
+        "protect": true,
+        "J": 7.15,
+        "urgent_avg_resp": 0.0,
+        "all_avg_turn": 14.5,
+        "normal_max_cw": 14,
+        "finish_t": 21,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 1,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 10,
+            "turn": 10,
+            "max_cw": 4
+          },
+          "P2": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 2,
+            "resp": 2,
+            "finish": 20,
+            "turn": 20,
+            "max_cw": 14
+          },
+          "P3": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 4,
+            "resp": 3,
+            "finish": 21,
+            "turn": 20,
+            "max_cw": 14
+          },
+          "P4": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 10,
+            "resp": 9,
+            "finish": 12,
+            "turn": 11,
+            "max_cw": 9
+          },
+          "P5": {
+            "arrival": 2,
+            "urgency": 0,
+            "first_run": 12,
+            "resp": 10,
+            "finish": 14,
+            "turn": 12,
+            "max_cw": 10
+          },
+          "P6": {
+            "arrival": 2,
+            "urgency": 0,
+            "first_run": 14,
+            "resp": 12,
+            "finish": 16,
+            "turn": 14,
+            "max_cw": 12
+          },
+          "P7": {
+            "arrival": 3,
+            "urgency": 0,
+            "first_run": 16,
+            "resp": 13,
+            "finish": 17,
+            "turn": 14,
+            "max_cw": 13
+          },
+          "P8": {
+            "arrival": 3,
+            "urgency": 0,
+            "first_run": 17,
+            "resp": 14,
+            "finish": 18,
+            "turn": 15,
+            "max_cw": 14
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.1,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.45,
+            "W": 2,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.675,
+            "W": 3,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P1",
+            "reason": "score",
+            "S": 1.0,
+            "W": 4,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P1",
+            "reason": "score",
+            "S": 1.0,
+            "W": 4,
+            "CW": 0
+          },
+          {
+            "t": 10,
+            "pid": "P4",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 9,
+            "CW": 0
+          },
+          {
+            "t": 12,
+            "pid": "P5",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 10,
+            "CW": 0
+          },
+          {
+            "t": 14,
+            "pid": "P6",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 12,
+            "CW": 0
+          },
+          {
+            "t": 16,
+            "pid": "P7",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 13,
+            "CW": 0
+          },
+          {
+            "t": 17,
+            "pid": "P8",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 14,
+            "CW": 0
+          },
+          {
+            "t": 18,
+            "pid": "P2",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 16,
+            "CW": 0
+          },
+          {
+            "t": 20,
+            "pid": "P3",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 17,
+            "CW": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "S_r50",
+    "use": "scan",
+    "runs": [
+      {
+        "case": "S_r50",
+        "w": 0.6,
+        "protect": true,
+        "J": 7.975,
+        "urgent_avg_resp": 1.0,
+        "all_avg_turn": 14.25,
+        "normal_max_cw": 16,
+        "finish_t": 21,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 1,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 10,
+            "turn": 10,
+            "max_cw": 2
+          },
+          "P2": {
+            "arrival": 0,
+            "urgency": 1,
+            "first_run": 2,
+            "resp": 2,
+            "finish": 8,
+            "turn": 8,
+            "max_cw": 2
+          },
+          "P3": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 10,
+            "resp": 9,
+            "finish": 21,
+            "turn": 20,
+            "max_cw": 9
+          },
+          "P4": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 12,
+            "resp": 11,
+            "finish": 14,
+            "turn": 13,
+            "max_cw": 11
+          },
+          "P5": {
+            "arrival": 2,
+            "urgency": 0,
+            "first_run": 14,
+            "resp": 12,
+            "finish": 16,
+            "turn": 14,
+            "max_cw": 12
+          },
+          "P6": {
+            "arrival": 2,
+            "urgency": 0,
+            "first_run": 16,
+            "resp": 14,
+            "finish": 18,
+            "turn": 16,
+            "max_cw": 14
+          },
+          "P7": {
+            "arrival": 3,
+            "urgency": 0,
+            "first_run": 18,
+            "resp": 15,
+            "finish": 19,
+            "turn": 16,
+            "max_cw": 15
+          },
+          "P8": {
+            "arrival": 3,
+            "urgency": 0,
+            "first_run": 19,
+            "resp": 16,
+            "finish": 20,
+            "turn": 17,
+            "max_cw": 16
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.6,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.8,
+            "W": 2,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.8,
+            "W": 2,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P2",
+            "reason": "score",
+            "S": 1.0,
+            "W": 4,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P1",
+            "reason": "score",
+            "S": 1.0,
+            "W": 4,
+            "CW": 0
+          },
+          {
+            "t": 10,
+            "pid": "P3",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 9,
+            "CW": 0
+          },
+          {
+            "t": 12,
+            "pid": "P4",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 11,
+            "CW": 0
+          },
+          {
+            "t": 14,
+            "pid": "P5",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 12,
+            "CW": 0
+          },
+          {
+            "t": 16,
+            "pid": "P6",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 14,
+            "CW": 0
+          },
+          {
+            "t": 18,
+            "pid": "P7",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 15,
+            "CW": 0
+          },
+          {
+            "t": 19,
+            "pid": "P8",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 16,
+            "CW": 0
+          },
+          {
+            "t": 20,
+            "pid": "P3",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 17,
+            "CW": 0
+          }
+        ]
+      },
+      {
+        "case": "S_r50",
+        "w": 0.1,
+        "protect": true,
+        "J": 7.6125,
+        "urgent_avg_resp": 1.0,
+        "all_avg_turn": 14.375,
+        "normal_max_cw": 14,
+        "finish_t": 21,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 1,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 21,
+            "turn": 21,
+            "max_cw": 11
+          },
+          "P2": {
+            "arrival": 0,
+            "urgency": 1,
+            "first_run": 2,
+            "resp": 2,
+            "finish": 10,
+            "turn": 10,
+            "max_cw": 4
+          },
+          "P3": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 4,
+            "resp": 3,
+            "finish": 19,
+            "turn": 18,
+            "max_cw": 12
+          },
+          "P4": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 10,
+            "resp": 9,
+            "finish": 12,
+            "turn": 11,
+            "max_cw": 9
+          },
+          "P5": {
+            "arrival": 2,
+            "urgency": 0,
+            "first_run": 12,
+            "resp": 10,
+            "finish": 14,
+            "turn": 12,
+            "max_cw": 10
+          },
+          "P6": {
+            "arrival": 2,
+            "urgency": 0,
+            "first_run": 14,
+            "resp": 12,
+            "finish": 16,
+            "turn": 14,
+            "max_cw": 12
+          },
+          "P7": {
+            "arrival": 3,
+            "urgency": 0,
+            "first_run": 16,
+            "resp": 13,
+            "finish": 17,
+            "turn": 14,
+            "max_cw": 13
+          },
+          "P8": {
+            "arrival": 3,
+            "urgency": 0,
+            "first_run": 17,
+            "resp": 14,
+            "finish": 18,
+            "turn": 15,
+            "max_cw": 14
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.1,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.55,
+            "W": 2,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.675,
+            "W": 3,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P1",
+            "reason": "score",
+            "S": 1.0,
+            "W": 4,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P2",
+            "reason": "score",
+            "S": 1.0,
+            "W": 6,
+            "CW": 0
+          },
+          {
+            "t": 10,
+            "pid": "P4",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 9,
+            "CW": 0
+          },
+          {
+            "t": 12,
+            "pid": "P5",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 10,
+            "CW": 0
+          },
+          {
+            "t": 14,
+            "pid": "P6",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 12,
+            "CW": 0
+          },
+          {
+            "t": 16,
+            "pid": "P7",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 13,
+            "CW": 0
+          },
+          {
+            "t": 17,
+            "pid": "P8",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 14,
+            "CW": 0
+          },
+          {
+            "t": 18,
+            "pid": "P3",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 15,
+            "CW": 0
+          },
+          {
+            "t": 19,
+            "pid": "P1",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 15,
+            "CW": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "S_r75",
+    "use": "scan",
+    "runs": [
+      {
+        "case": "S_r75",
+        "w": 0.6,
+        "protect": true,
+        "J": 8.8958,
+        "urgent_avg_resp": 4.6667,
+        "all_avg_turn": 13.875,
+        "normal_max_cw": 12,
+        "finish_t": 21,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 1,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 21,
+            "turn": 21,
+            "max_cw": 9
+          },
+          "P2": {
+            "arrival": 0,
+            "urgency": 1,
+            "first_run": 2,
+            "resp": 2,
+            "finish": 18,
+            "turn": 18,
+            "max_cw": 12
+          },
+          "P3": {
+            "arrival": 1,
+            "urgency": 1,
+            "first_run": 4,
+            "resp": 3,
+            "finish": 19,
+            "turn": 18,
+            "max_cw": 12
+          },
+          "P4": {
+            "arrival": 1,
+            "urgency": 1,
+            "first_run": 6,
+            "resp": 5,
+            "finish": 8,
+            "turn": 7,
+            "max_cw": 5
+          },
+          "P5": {
+            "arrival": 2,
+            "urgency": 1,
+            "first_run": 10,
+            "resp": 8,
+            "finish": 12,
+            "turn": 10,
+            "max_cw": 8
+          },
+          "P6": {
+            "arrival": 2,
+            "urgency": 1,
+            "first_run": 12,
+            "resp": 10,
+            "finish": 14,
+            "turn": 12,
+            "max_cw": 10
+          },
+          "P7": {
+            "arrival": 3,
+            "urgency": 0,
+            "first_run": 14,
+            "resp": 11,
+            "finish": 15,
+            "turn": 12,
+            "max_cw": 11
+          },
+          "P8": {
+            "arrival": 3,
+            "urgency": 0,
+            "first_run": 15,
+            "resp": 12,
+            "finish": 16,
+            "turn": 13,
+            "max_cw": 12
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.6,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.8,
+            "W": 2,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.9,
+            "W": 3,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P4",
+            "reason": "score",
+            "S": 1.0,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P1",
+            "reason": "score",
+            "S": 1.0,
+            "W": 6,
+            "CW": 0
+          },
+          {
+            "t": 10,
+            "pid": "P5",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 8,
+            "CW": 0
+          },
+          {
+            "t": 12,
+            "pid": "P6",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 10,
+            "CW": 0
+          },
+          {
+            "t": 14,
+            "pid": "P7",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 11,
+            "CW": 0
+          },
+          {
+            "t": 15,
+            "pid": "P8",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 12,
+            "CW": 0
+          },
+          {
+            "t": 16,
+            "pid": "P2",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 14,
+            "CW": 0
+          },
+          {
+            "t": 18,
+            "pid": "P3",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 15,
+            "CW": 0
+          },
+          {
+            "t": 19,
+            "pid": "P1",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 15,
+            "CW": 0
+          }
+        ]
+      },
+      {
+        "case": "S_r75",
+        "w": 0.1,
+        "protect": true,
+        "J": 8.8958,
+        "urgent_avg_resp": 4.6667,
+        "all_avg_turn": 13.875,
+        "normal_max_cw": 12,
+        "finish_t": 21,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 1,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 21,
+            "turn": 21,
+            "max_cw": 9
+          },
+          "P2": {
+            "arrival": 0,
+            "urgency": 1,
+            "first_run": 2,
+            "resp": 2,
+            "finish": 18,
+            "turn": 18,
+            "max_cw": 12
+          },
+          "P3": {
+            "arrival": 1,
+            "urgency": 1,
+            "first_run": 4,
+            "resp": 3,
+            "finish": 19,
+            "turn": 18,
+            "max_cw": 12
+          },
+          "P4": {
+            "arrival": 1,
+            "urgency": 1,
+            "first_run": 6,
+            "resp": 5,
+            "finish": 8,
+            "turn": 7,
+            "max_cw": 5
+          },
+          "P5": {
+            "arrival": 2,
+            "urgency": 1,
+            "first_run": 10,
+            "resp": 8,
+            "finish": 12,
+            "turn": 10,
+            "max_cw": 8
+          },
+          "P6": {
+            "arrival": 2,
+            "urgency": 1,
+            "first_run": 12,
+            "resp": 10,
+            "finish": 14,
+            "turn": 12,
+            "max_cw": 10
+          },
+          "P7": {
+            "arrival": 3,
+            "urgency": 0,
+            "first_run": 14,
+            "resp": 11,
+            "finish": 15,
+            "turn": 12,
+            "max_cw": 11
+          },
+          "P8": {
+            "arrival": 3,
+            "urgency": 0,
+            "first_run": 15,
+            "resp": 12,
+            "finish": 16,
+            "turn": 13,
+            "max_cw": 12
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.1,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.55,
+            "W": 2,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.775,
+            "W": 3,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P4",
+            "reason": "score",
+            "S": 1.0,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P1",
+            "reason": "score",
+            "S": 1.0,
+            "W": 6,
+            "CW": 0
+          },
+          {
+            "t": 10,
+            "pid": "P5",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 8,
+            "CW": 0
+          },
+          {
+            "t": 12,
+            "pid": "P6",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 10,
+            "CW": 0
+          },
+          {
+            "t": 14,
+            "pid": "P7",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 11,
+            "CW": 0
+          },
+          {
+            "t": 15,
+            "pid": "P8",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 12,
+            "CW": 0
+          },
+          {
+            "t": 16,
+            "pid": "P2",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 14,
+            "CW": 0
+          },
+          {
+            "t": 18,
+            "pid": "P3",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 15,
+            "CW": 0
+          },
+          {
+            "t": 19,
+            "pid": "P1",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 15,
+            "CW": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "S_r100",
+    "use": "scan",
+    "runs": [
+      {
+        "case": "S_r100",
+        "w": 0.6,
+        "protect": true,
+        "J": 7.35,
+        "urgent_avg_resp": 6.375,
+        "all_avg_turn": 13.875,
+        "normal_max_cw": 0,
+        "finish_t": 21,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 1,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 21,
+            "turn": 21,
+            "max_cw": 9
+          },
+          "P2": {
+            "arrival": 0,
+            "urgency": 1,
+            "first_run": 2,
+            "resp": 2,
+            "finish": 18,
+            "turn": 18,
+            "max_cw": 12
+          },
+          "P3": {
+            "arrival": 1,
+            "urgency": 1,
+            "first_run": 4,
+            "resp": 3,
+            "finish": 19,
+            "turn": 18,
+            "max_cw": 12
+          },
+          "P4": {
+            "arrival": 1,
+            "urgency": 1,
+            "first_run": 6,
+            "resp": 5,
+            "finish": 8,
+            "turn": 7,
+            "max_cw": 5
+          },
+          "P5": {
+            "arrival": 2,
+            "urgency": 1,
+            "first_run": 10,
+            "resp": 8,
+            "finish": 12,
+            "turn": 10,
+            "max_cw": 8
+          },
+          "P6": {
+            "arrival": 2,
+            "urgency": 1,
+            "first_run": 12,
+            "resp": 10,
+            "finish": 14,
+            "turn": 12,
+            "max_cw": 10
+          },
+          "P7": {
+            "arrival": 3,
+            "urgency": 1,
+            "first_run": 14,
+            "resp": 11,
+            "finish": 15,
+            "turn": 12,
+            "max_cw": 11
+          },
+          "P8": {
+            "arrival": 3,
+            "urgency": 1,
+            "first_run": 15,
+            "resp": 12,
+            "finish": 16,
+            "turn": 13,
+            "max_cw": 12
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.6,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.8,
+            "W": 2,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.9,
+            "W": 3,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P4",
+            "reason": "score",
+            "S": 1.0,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P1",
+            "reason": "score",
+            "S": 1.0,
+            "W": 6,
+            "CW": 0
+          },
+          {
+            "t": 10,
+            "pid": "P5",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 8,
+            "CW": 0
+          },
+          {
+            "t": 12,
+            "pid": "P6",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 10,
+            "CW": 0
+          },
+          {
+            "t": 14,
+            "pid": "P7",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 11,
+            "CW": 0
+          },
+          {
+            "t": 15,
+            "pid": "P8",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 12,
+            "CW": 0
+          },
+          {
+            "t": 16,
+            "pid": "P2",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 14,
+            "CW": 0
+          },
+          {
+            "t": 18,
+            "pid": "P3",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 15,
+            "CW": 0
+          },
+          {
+            "t": 19,
+            "pid": "P1",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 15,
+            "CW": 0
+          }
+        ]
+      },
+      {
+        "case": "S_r100",
+        "w": 0.1,
+        "protect": true,
+        "J": 7.35,
+        "urgent_avg_resp": 6.375,
+        "all_avg_turn": 13.875,
+        "normal_max_cw": 0,
+        "finish_t": 21,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 1,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 21,
+            "turn": 21,
+            "max_cw": 9
+          },
+          "P2": {
+            "arrival": 0,
+            "urgency": 1,
+            "first_run": 2,
+            "resp": 2,
+            "finish": 18,
+            "turn": 18,
+            "max_cw": 12
+          },
+          "P3": {
+            "arrival": 1,
+            "urgency": 1,
+            "first_run": 4,
+            "resp": 3,
+            "finish": 19,
+            "turn": 18,
+            "max_cw": 12
+          },
+          "P4": {
+            "arrival": 1,
+            "urgency": 1,
+            "first_run": 6,
+            "resp": 5,
+            "finish": 8,
+            "turn": 7,
+            "max_cw": 5
+          },
+          "P5": {
+            "arrival": 2,
+            "urgency": 1,
+            "first_run": 10,
+            "resp": 8,
+            "finish": 12,
+            "turn": 10,
+            "max_cw": 8
+          },
+          "P6": {
+            "arrival": 2,
+            "urgency": 1,
+            "first_run": 12,
+            "resp": 10,
+            "finish": 14,
+            "turn": 12,
+            "max_cw": 10
+          },
+          "P7": {
+            "arrival": 3,
+            "urgency": 1,
+            "first_run": 14,
+            "resp": 11,
+            "finish": 15,
+            "turn": 12,
+            "max_cw": 11
+          },
+          "P8": {
+            "arrival": 3,
+            "urgency": 1,
+            "first_run": 15,
+            "resp": 12,
+            "finish": 16,
+            "turn": 13,
+            "max_cw": 12
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.1,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.55,
+            "W": 2,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.775,
+            "W": 3,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P4",
+            "reason": "score",
+            "S": 1.0,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P1",
+            "reason": "score",
+            "S": 1.0,
+            "W": 6,
+            "CW": 0
+          },
+          {
+            "t": 10,
+            "pid": "P5",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 8,
+            "CW": 0
+          },
+          {
+            "t": 12,
+            "pid": "P6",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 10,
+            "CW": 0
+          },
+          {
+            "t": 14,
+            "pid": "P7",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 11,
+            "CW": 0
+          },
+          {
+            "t": 15,
+            "pid": "P8",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 12,
+            "CW": 0
+          },
+          {
+            "t": 16,
+            "pid": "P2",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 14,
+            "CW": 0
+          },
+          {
+            "t": 18,
+            "pid": "P3",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 15,
+            "CW": 0
+          },
+          {
+            "t": 19,
+            "pid": "P1",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 15,
+            "CW": 0
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "C_AB_mech",
+    "use": "mechanism",
+    "runs": [
+      {
+        "case": "C_AB",
+        "w": 0.0,
+        "protect": true,
+        "J": 1.55,
+        "urgent_avg_resp": 0.0,
+        "all_avg_turn": 4.5,
+        "normal_max_cw": 1,
+        "finish_t": 7,
+        "per_proc": {
+          "A": {
+            "arrival": 0,
+            "urgency": 1,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 7,
+            "turn": 7,
+            "max_cw": 1
+          },
+          "B": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 2,
+            "resp": 1,
+            "finish": 3,
+            "turn": 2,
+            "max_cw": 1
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "A",
+            "reason": "score",
+            "S": 0.0,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "B",
+            "reason": "score",
+            "S": 0.25,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 3,
+            "pid": "A",
+            "reason": "score",
+            "S": 0.25,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 5,
+            "pid": "A",
+            "reason": "score",
+            "S": 0.25,
+            "W": 1,
+            "CW": 0
+          }
+        ],
+        "label": "w=0 开保护"
+      },
+      {
+        "case": "C_AB",
+        "w": 1.0,
+        "protect": true,
+        "J": 2.8,
+        "urgent_avg_resp": 0.0,
+        "all_avg_turn": 6.0,
+        "normal_max_cw": 5,
+        "finish_t": 7,
+        "per_proc": {
+          "A": {
+            "arrival": 0,
+            "urgency": 1,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 6,
+            "turn": 6,
+            "max_cw": 0
+          },
+          "B": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 6,
+            "resp": 5,
+            "finish": 7,
+            "turn": 6,
+            "max_cw": 5
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "A",
+            "reason": "score",
+            "S": 1.0,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "A",
+            "reason": "score",
+            "S": 1.0,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "A",
+            "reason": "score",
+            "S": 1.0,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "B",
+            "reason": "score",
+            "S": 0.0,
+            "W": 5,
+            "CW": 0
+          }
+        ],
+        "label": "w=1 开保护"
+      },
+      {
+        "case": "C_AB",
+        "w": 0.6,
+        "protect": false,
+        "J": 2.8,
+        "urgent_avg_resp": 0.0,
+        "all_avg_turn": 6.0,
+        "normal_max_cw": 5,
+        "finish_t": 7,
+        "per_proc": {
+          "A": {
+            "arrival": 0,
+            "urgency": 1,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 6,
+            "turn": 6,
+            "max_cw": 0
+          },
+          "B": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 6,
+            "resp": 5,
+            "finish": 7,
+            "turn": 6,
+            "max_cw": 5
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "A",
+            "reason": "score",
+            "S": 0.6,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "A",
+            "reason": "score",
+            "S": 0.6,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "A",
+            "reason": "score",
+            "S": 0.6,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "B",
+            "reason": "score",
+            "S": 0.4,
+            "W": 5,
+            "CW": 0
+          }
+        ],
+        "label": "w=0.6 关保护"
+      },
+      {
+        "case": "C_AB",
+        "w": 0.1,
+        "protect": false,
+        "J": 1.55,
+        "urgent_avg_resp": 0.0,
+        "all_avg_turn": 4.5,
+        "normal_max_cw": 1,
+        "finish_t": 7,
+        "per_proc": {
+          "A": {
+            "arrival": 0,
+            "urgency": 1,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 7,
+            "turn": 7,
+            "max_cw": 1
+          },
+          "B": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 2,
+            "resp": 1,
+            "finish": 3,
+            "turn": 2,
+            "max_cw": 1
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "A",
+            "reason": "score",
+            "S": 0.1,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "B",
+            "reason": "score",
+            "S": 0.225,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 3,
+            "pid": "A",
+            "reason": "score",
+            "S": 0.325,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 5,
+            "pid": "A",
+            "reason": "score",
+            "S": 0.325,
+            "W": 1,
+            "CW": 0
+          }
+        ],
+        "label": "w=0.1 关保护"
+      }
+    ]
+  },
+  {
+    "id": "H_pressure_mech",
+    "use": "mechanism",
+    "runs": [
+      {
+        "case": "H_pressure",
+        "w": 0.6,
+        "protect": true,
+        "J": 7.1042,
+        "urgent_avg_resp": 2.3333,
+        "all_avg_turn": 13.125,
+        "normal_max_cw": 10,
+        "finish_t": 41,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 41,
+            "turn": 41,
+            "max_cw": 10
+          },
+          "P2": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 10,
+            "resp": 9,
+            "finish": 39,
+            "turn": 38,
+            "max_cw": 9
+          },
+          "P3": {
+            "arrival": 1,
+            "urgency": 1,
+            "first_run": 2,
+            "resp": 1,
+            "finish": 4,
+            "turn": 3,
+            "max_cw": 1
+          },
+          "P4": {
+            "arrival": 3,
+            "urgency": 1,
+            "first_run": 4,
+            "resp": 1,
+            "finish": 6,
+            "turn": 3,
+            "max_cw": 1
+          },
+          "P5": {
+            "arrival": 5,
+            "urgency": 1,
+            "first_run": 6,
+            "resp": 1,
+            "finish": 8,
+            "turn": 3,
+            "max_cw": 1
+          },
+          "P6": {
+            "arrival": 7,
+            "urgency": 1,
+            "first_run": 8,
+            "resp": 1,
+            "finish": 10,
+            "turn": 3,
+            "max_cw": 1
+          },
+          "P7": {
+            "arrival": 9,
+            "urgency": 1,
+            "first_run": 14,
+            "resp": 5,
+            "finish": 16,
+            "turn": 7,
+            "max_cw": 5
+          },
+          "P8": {
+            "arrival": 11,
+            "urgency": 1,
+            "first_run": 16,
+            "resp": 5,
+            "finish": 18,
+            "turn": 7,
+            "max_cw": 5
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.0,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.7,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P4",
+            "reason": "score",
+            "S": 0.7,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P5",
+            "reason": "score",
+            "S": 0.7,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P6",
+            "reason": "score",
+            "S": 0.7,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 10,
+            "pid": "P2",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 9,
+            "CW": 0
+          },
+          {
+            "t": 12,
+            "pid": "P1",
+            "reason": "protect",
+            "S": 0.4,
+            "W": 10,
+            "CW": 0
+          },
+          {
+            "t": 14,
+            "pid": "P7",
+            "reason": "score",
+            "S": 1.0,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 16,
+            "pid": "P8",
+            "reason": "score",
+            "S": 1.0,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 18,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 15,
+            "CW": 0
+          },
+          {
+            "t": 20,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 16,
+            "CW": 0
+          },
+          {
+            "t": 22,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 17,
+            "CW": 0
+          },
+          {
+            "t": 24,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 18,
+            "CW": 0
+          },
+          {
+            "t": 26,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 19,
+            "CW": 0
+          },
+          {
+            "t": 28,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 20,
+            "CW": 0
+          },
+          {
+            "t": 30,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 21,
+            "CW": 0
+          },
+          {
+            "t": 32,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 22,
+            "CW": 0
+          },
+          {
+            "t": 34,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 23,
+            "CW": 0
+          },
+          {
+            "t": 36,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 24,
+            "CW": 0
+          },
+          {
+            "t": 38,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 25,
+            "CW": 0
+          },
+          {
+            "t": 39,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 25,
+            "CW": 0
+          }
+        ],
+        "label": "w=0.6 开保护"
+      },
+      {
+        "case": "H_pressure",
+        "w": 0.6,
+        "protect": false,
+        "J": 6.9375,
+        "urgent_avg_resp": 1.0,
+        "all_avg_turn": 12.125,
+        "normal_max_cw": 14,
+        "finish_t": 41,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 41,
+            "turn": 41,
+            "max_cw": 14
+          },
+          "P2": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 14,
+            "resp": 13,
+            "finish": 39,
+            "turn": 38,
+            "max_cw": 13
+          },
+          "P3": {
+            "arrival": 1,
+            "urgency": 1,
+            "first_run": 2,
+            "resp": 1,
+            "finish": 4,
+            "turn": 3,
+            "max_cw": 1
+          },
+          "P4": {
+            "arrival": 3,
+            "urgency": 1,
+            "first_run": 4,
+            "resp": 1,
+            "finish": 6,
+            "turn": 3,
+            "max_cw": 1
+          },
+          "P5": {
+            "arrival": 5,
+            "urgency": 1,
+            "first_run": 6,
+            "resp": 1,
+            "finish": 8,
+            "turn": 3,
+            "max_cw": 1
+          },
+          "P6": {
+            "arrival": 7,
+            "urgency": 1,
+            "first_run": 8,
+            "resp": 1,
+            "finish": 10,
+            "turn": 3,
+            "max_cw": 1
+          },
+          "P7": {
+            "arrival": 9,
+            "urgency": 1,
+            "first_run": 10,
+            "resp": 1,
+            "finish": 12,
+            "turn": 3,
+            "max_cw": 1
+          },
+          "P8": {
+            "arrival": 11,
+            "urgency": 1,
+            "first_run": 12,
+            "resp": 1,
+            "finish": 14,
+            "turn": 3,
+            "max_cw": 1
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.0,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.7,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P4",
+            "reason": "score",
+            "S": 0.7,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P5",
+            "reason": "score",
+            "S": 0.7,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P6",
+            "reason": "score",
+            "S": 0.7,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 10,
+            "pid": "P7",
+            "reason": "score",
+            "S": 0.7,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 12,
+            "pid": "P8",
+            "reason": "score",
+            "S": 0.7,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 14,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 13,
+            "CW": 0
+          },
+          {
+            "t": 16,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 14,
+            "CW": 0
+          },
+          {
+            "t": 18,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 15,
+            "CW": 0
+          },
+          {
+            "t": 20,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 16,
+            "CW": 0
+          },
+          {
+            "t": 22,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 17,
+            "CW": 0
+          },
+          {
+            "t": 24,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 18,
+            "CW": 0
+          },
+          {
+            "t": 26,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 19,
+            "CW": 0
+          },
+          {
+            "t": 28,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 20,
+            "CW": 0
+          },
+          {
+            "t": 30,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 21,
+            "CW": 0
+          },
+          {
+            "t": 32,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 22,
+            "CW": 0
+          },
+          {
+            "t": 34,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 23,
+            "CW": 0
+          },
+          {
+            "t": 36,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 24,
+            "CW": 0
+          },
+          {
+            "t": 38,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.4,
+            "W": 25,
+            "CW": 0
+          },
+          {
+            "t": 39,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.4,
+            "W": 25,
+            "CW": 0
+          }
+        ],
+        "label": "w=0.6 关保护"
+      },
+      {
+        "case": "H_pressure",
+        "w": 0.1,
+        "protect": true,
+        "J": 9.1208,
+        "urgent_avg_resp": 5.6667,
+        "all_avg_turn": 15.625,
+        "normal_max_cw": 8,
+        "finish_t": 41,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 41,
+            "turn": 41,
+            "max_cw": 8
+          },
+          "P2": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 4,
+            "resp": 3,
+            "finish": 39,
+            "turn": 38,
+            "max_cw": 8
+          },
+          "P3": {
+            "arrival": 1,
+            "urgency": 1,
+            "first_run": 2,
+            "resp": 1,
+            "finish": 4,
+            "turn": 3,
+            "max_cw": 1
+          },
+          "P4": {
+            "arrival": 3,
+            "urgency": 1,
+            "first_run": 8,
+            "resp": 5,
+            "finish": 10,
+            "turn": 7,
+            "max_cw": 5
+          },
+          "P5": {
+            "arrival": 5,
+            "urgency": 1,
+            "first_run": 10,
+            "resp": 5,
+            "finish": 12,
+            "turn": 7,
+            "max_cw": 5
+          },
+          "P6": {
+            "arrival": 7,
+            "urgency": 1,
+            "first_run": 12,
+            "resp": 5,
+            "finish": 14,
+            "turn": 7,
+            "max_cw": 5
+          },
+          "P7": {
+            "arrival": 9,
+            "urgency": 1,
+            "first_run": 18,
+            "resp": 9,
+            "finish": 20,
+            "turn": 11,
+            "max_cw": 9
+          },
+          "P8": {
+            "arrival": 11,
+            "urgency": 1,
+            "first_run": 20,
+            "resp": 9,
+            "finish": 22,
+            "turn": 11,
+            "max_cw": 9
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.0,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.325,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.675,
+            "W": 3,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 4,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P4",
+            "reason": "score",
+            "S": 1.0,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 10,
+            "pid": "P5",
+            "reason": "score",
+            "S": 1.0,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 12,
+            "pid": "P6",
+            "reason": "score",
+            "S": 1.0,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 14,
+            "pid": "P2",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 11,
+            "CW": 0
+          },
+          {
+            "t": 16,
+            "pid": "P1",
+            "reason": "protect",
+            "S": 0.9,
+            "W": 12,
+            "CW": 0
+          },
+          {
+            "t": 18,
+            "pid": "P7",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 9,
+            "CW": 0
+          },
+          {
+            "t": 20,
+            "pid": "P8",
+            "reason": "protect",
+            "S": 1.0,
+            "W": 9,
+            "CW": 0
+          },
+          {
+            "t": 22,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.9,
+            "W": 17,
+            "CW": 0
+          },
+          {
+            "t": 24,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 18,
+            "CW": 0
+          },
+          {
+            "t": 26,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.9,
+            "W": 19,
+            "CW": 0
+          },
+          {
+            "t": 28,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 20,
+            "CW": 0
+          },
+          {
+            "t": 30,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.9,
+            "W": 21,
+            "CW": 0
+          },
+          {
+            "t": 32,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 22,
+            "CW": 0
+          },
+          {
+            "t": 34,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.9,
+            "W": 23,
+            "CW": 0
+          },
+          {
+            "t": 36,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 24,
+            "CW": 0
+          },
+          {
+            "t": 38,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.9,
+            "W": 25,
+            "CW": 0
+          },
+          {
+            "t": 39,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 25,
+            "CW": 0
+          }
+        ],
+        "label": "w=0.1 开保护"
+      },
+      {
+        "case": "H_pressure",
+        "w": 0.1,
+        "protect": false,
+        "J": 8.9542,
+        "urgent_avg_resp": 4.3333,
+        "all_avg_turn": 14.625,
+        "normal_max_cw": 12,
+        "finish_t": 41,
+        "per_proc": {
+          "P1": {
+            "arrival": 0,
+            "urgency": 0,
+            "first_run": 0,
+            "resp": 0,
+            "finish": 41,
+            "turn": 41,
+            "max_cw": 12
+          },
+          "P2": {
+            "arrival": 1,
+            "urgency": 0,
+            "first_run": 4,
+            "resp": 3,
+            "finish": 39,
+            "turn": 38,
+            "max_cw": 12
+          },
+          "P3": {
+            "arrival": 1,
+            "urgency": 1,
+            "first_run": 2,
+            "resp": 1,
+            "finish": 4,
+            "turn": 3,
+            "max_cw": 1
+          },
+          "P4": {
+            "arrival": 3,
+            "urgency": 1,
+            "first_run": 8,
+            "resp": 5,
+            "finish": 10,
+            "turn": 7,
+            "max_cw": 5
+          },
+          "P5": {
+            "arrival": 5,
+            "urgency": 1,
+            "first_run": 10,
+            "resp": 5,
+            "finish": 12,
+            "turn": 7,
+            "max_cw": 5
+          },
+          "P6": {
+            "arrival": 7,
+            "urgency": 1,
+            "first_run": 12,
+            "resp": 5,
+            "finish": 14,
+            "turn": 7,
+            "max_cw": 5
+          },
+          "P7": {
+            "arrival": 9,
+            "urgency": 1,
+            "first_run": 14,
+            "resp": 5,
+            "finish": 16,
+            "turn": 7,
+            "max_cw": 5
+          },
+          "P8": {
+            "arrival": 11,
+            "urgency": 1,
+            "first_run": 16,
+            "resp": 5,
+            "finish": 18,
+            "turn": 7,
+            "max_cw": 5
+          }
+        },
+        "decisions": [
+          {
+            "t": 0,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.0,
+            "W": 0,
+            "CW": 0
+          },
+          {
+            "t": 2,
+            "pid": "P3",
+            "reason": "score",
+            "S": 0.325,
+            "W": 1,
+            "CW": 0
+          },
+          {
+            "t": 4,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.675,
+            "W": 3,
+            "CW": 0
+          },
+          {
+            "t": 6,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 4,
+            "CW": 0
+          },
+          {
+            "t": 8,
+            "pid": "P4",
+            "reason": "score",
+            "S": 1.0,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 10,
+            "pid": "P5",
+            "reason": "score",
+            "S": 1.0,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 12,
+            "pid": "P6",
+            "reason": "score",
+            "S": 1.0,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 14,
+            "pid": "P7",
+            "reason": "score",
+            "S": 1.0,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 16,
+            "pid": "P8",
+            "reason": "score",
+            "S": 1.0,
+            "W": 5,
+            "CW": 0
+          },
+          {
+            "t": 18,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.9,
+            "W": 15,
+            "CW": 0
+          },
+          {
+            "t": 20,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 16,
+            "CW": 0
+          },
+          {
+            "t": 22,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.9,
+            "W": 17,
+            "CW": 0
+          },
+          {
+            "t": 24,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 18,
+            "CW": 0
+          },
+          {
+            "t": 26,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.9,
+            "W": 19,
+            "CW": 0
+          },
+          {
+            "t": 28,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 20,
+            "CW": 0
+          },
+          {
+            "t": 30,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.9,
+            "W": 21,
+            "CW": 0
+          },
+          {
+            "t": 32,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 22,
+            "CW": 0
+          },
+          {
+            "t": 34,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.9,
+            "W": 23,
+            "CW": 0
+          },
+          {
+            "t": 36,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 24,
+            "CW": 0
+          },
+          {
+            "t": 38,
+            "pid": "P2",
+            "reason": "score",
+            "S": 0.9,
+            "W": 25,
+            "CW": 0
+          },
+          {
+            "t": 39,
+            "pid": "P1",
+            "reason": "score",
+            "S": 0.9,
+            "W": 25,
+            "CW": 0
+          }
+        ],
+        "label": "w=0.1 关保护"
+      }
+    ]
+  }
+]

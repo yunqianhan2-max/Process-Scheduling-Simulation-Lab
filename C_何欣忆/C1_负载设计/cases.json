@@ -1,0 +1,240 @@
+{
+  "version": 1,
+  "owner": "何欣忆 (C)",
+  "model": {
+    "score": "S = w*U + (1-w)*min(W/4,1)",
+    "quantum_tick": 2,
+    "protect_cw_threshold_tick": 8,
+    "ref_wait_tick": 4,
+    "burst_format": "[cpu1, io1, cpu2, io2, ..., cpuN]；偶数下标为 CPU 段，奇数下标为 I/O 段，长度必须为奇数",
+    "event_order": "先结算完成/阻塞/片满，再接纳同刻到达与唤醒，最后派发"
+  },
+  "uses": {
+    "classroom": "课堂手算与单步讲解",
+    "train": "交李昕洋做离线 PSO / 网格寻优的训练集",
+    "holdout": "C 组独立留出测试，测试前不得参与选参",
+    "scan": "C5 趋势图：固定其他生成参数，仅改变紧急任务比例",
+    "mechanism": "机制对照：端点权重与关闭久候保护"
+  },
+  "seeds": {
+    "classroom": 20261201,
+    "train": 20261202,
+    "holdout": 20261203,
+    "scan": 20261204,
+    "mechanism": 20261205
+  },
+  "cases": [
+    {
+      "id": "C_AB",
+      "use": "classroom",
+      "seed": 20261201,
+      "title": "课堂手算双进程",
+      "expect": "w=0.6 时紧急 A 连跑三段，普通 B 首次运行于 6；w=0.1 时 B 在 2 首次运行，A 周转由 6 变为 7。两组均在 7 结束。",
+      "processes": [
+        {"pid": "A", "arrival": 0, "urgency": 1, "burst": [6]},
+        {"pid": "B", "arrival": 1, "urgency": 0, "burst": [1]}
+      ]
+    },
+    {
+      "id": "T_mixed",
+      "use": "train",
+      "seed": 20261202,
+      "title": "长短混合（训练）",
+      "expect": "长普通任务 P1 先到，短任务与紧急任务后到；w 增大时短普通任务 P2 的首次响应被推后。",
+      "processes": [
+        {"pid": "P1", "arrival": 0, "urgency": 0, "burst": [10]},
+        {"pid": "P2", "arrival": 1, "urgency": 0, "burst": [2]},
+        {"pid": "P3", "arrival": 3, "urgency": 1, "burst": [2]},
+        {"pid": "P4", "arrival": 4, "urgency": 0, "burst": [3]}
+      ]
+    },
+    {
+      "id": "T_burst",
+      "use": "train",
+      "seed": 20261202,
+      "title": "急单突发（训练）",
+      "expect": "两个普通任务先运行，t=2 起连续到达 3 个紧急任务；观察普通任务连续就绪等待是否被推高、是否触发 8 tick 保护。",
+      "processes": [
+        {"pid": "P1", "arrival": 0, "urgency": 0, "burst": [9]},
+        {"pid": "P2", "arrival": 0, "urgency": 0, "burst": [7]},
+        {"pid": "P3", "arrival": 2, "urgency": 1, "burst": [2]},
+        {"pid": "P4", "arrival": 3, "urgency": 1, "burst": [2]},
+        {"pid": "P5", "arrival": 4, "urgency": 1, "burst": [2]},
+        {"pid": "P6", "arrival": 6, "urgency": 0, "burst": [4]}
+      ]
+    },
+    {
+      "id": "T_io",
+      "use": "train",
+      "seed": 20261202,
+      "title": "I/O 唤醒（训练）",
+      "expect": "P1 两次阻塞再唤醒：累计等待 W 持续累加，本次连续等待 CW 在唤醒后归零；可核对周转 = CPU + I/O + 就绪等待。",
+      "processes": [
+        {"pid": "P1", "arrival": 0, "urgency": 0, "burst": [2, 2, 2]},
+        {"pid": "P2", "arrival": 1, "urgency": 1, "burst": [3]},
+        {"pid": "P3", "arrival": 2, "urgency": 0, "burst": [3]},
+        {"pid": "P4", "arrival": 5, "urgency": 0, "burst": [2]}
+      ]
+    },
+    {
+      "id": "T_pressure",
+      "use": "train",
+      "seed": 20261202,
+      "title": "持续高压（训练）",
+      "expect": "两个长普通任务与连续紧急流争用；普通任务连续等待超过 8 tick 后进入保护范围，但触发与实际获派之间存在间隔。",
+      "processes": [
+        {"pid": "P1", "arrival": 0, "urgency": 0, "burst": [14]},
+        {"pid": "P2", "arrival": 0, "urgency": 0, "burst": [14]},
+        {"pid": "P3", "arrival": 1, "urgency": 1, "burst": [2]},
+        {"pid": "P4", "arrival": 3, "urgency": 1, "burst": [2]},
+        {"pid": "P5", "arrival": 5, "urgency": 1, "burst": [2]},
+        {"pid": "P6", "arrival": 7, "urgency": 1, "burst": [2]},
+        {"pid": "P7", "arrival": 9, "urgency": 1, "burst": [2]}
+      ]
+    },
+    {
+      "id": "H_mixed",
+      "use": "holdout",
+      "seed": 20261203,
+      "title": "长短混合（留出）",
+      "expect": "与 T_mixed 不同实例；检查紧急任务比例变化下三项指标的独立复现。",
+      "processes": [
+        {"pid": "P1", "arrival": 0, "urgency": 0, "burst": [8]},
+        {"pid": "P2", "arrival": 2, "urgency": 0, "burst": [3]},
+        {"pid": "P3", "arrival": 2, "urgency": 1, "burst": [2]},
+        {"pid": "P4", "arrival": 5, "urgency": 0, "burst": [4]},
+        {"pid": "P5", "arrival": 7, "urgency": 1, "burst": [1]}
+      ]
+    },
+    {
+      "id": "H_burst",
+      "use": "holdout",
+      "seed": 20261203,
+      "title": "急单突发（留出）",
+      "expect": "连续 4 个紧急任务压住两个普通任务；测量关保护时普通任务最长连续等待。",
+      "processes": [
+        {"pid": "P1", "arrival": 0, "urgency": 0, "burst": [11]},
+        {"pid": "P2", "arrival": 1, "urgency": 0, "burst": [6]},
+        {"pid": "P3", "arrival": 3, "urgency": 1, "burst": [2]},
+        {"pid": "P4", "arrival": 4, "urgency": 1, "burst": [2]},
+        {"pid": "P5", "arrival": 5, "urgency": 1, "burst": [2]},
+        {"pid": "P6", "arrival": 6, "urgency": 1, "burst": [2]}
+      ]
+    },
+    {
+      "id": "H_io",
+      "use": "holdout",
+      "seed": 20261203,
+      "title": "I/O 唤醒（留出）",
+      "expect": "与 T_io 不同的段长与到达组合；核对唤醒后 CW 重置与 W 累加。",
+      "processes": [
+        {"pid": "P1", "arrival": 0, "urgency": 0, "burst": [2, 3, 2]},
+        {"pid": "P2", "arrival": 1, "urgency": 1, "burst": [4]},
+        {"pid": "P3", "arrival": 3, "urgency": 0, "burst": [2]},
+        {"pid": "P4", "arrival": 6, "urgency": 1, "burst": [2]}
+      ]
+    },
+    {
+      "id": "H_pressure",
+      "use": "holdout",
+      "seed": 20261203,
+      "title": "持续高压（留出）",
+      "expect": "两个长普通任务与 6 个紧急任务；记录触发保护后实际获派的间隔与真实最长等待。",
+      "processes": [
+        {"pid": "P1", "arrival": 0, "urgency": 0, "burst": [16]},
+        {"pid": "P2", "arrival": 1, "urgency": 0, "burst": [13]},
+        {"pid": "P3", "arrival": 1, "urgency": 1, "burst": [2]},
+        {"pid": "P4", "arrival": 3, "urgency": 1, "burst": [2]},
+        {"pid": "P5", "arrival": 5, "urgency": 1, "burst": [2]},
+        {"pid": "P6", "arrival": 7, "urgency": 1, "burst": [2]},
+        {"pid": "P7", "arrival": 9, "urgency": 1, "burst": [2]},
+        {"pid": "P8", "arrival": 11, "urgency": 1, "burst": [2]}
+      ]
+    },
+    {
+      "id": "S_r0",
+      "use": "scan",
+      "seed": 20261204,
+      "title": "紧急比例 0%",
+      "expect": "趋势图端点：全普通任务，紧急平均响应无样本。",
+      "processes": [
+        {"pid": "P1", "arrival": 0, "urgency": 0, "burst": [6]},
+        {"pid": "P2", "arrival": 0, "urgency": 0, "burst": [4]},
+        {"pid": "P3", "arrival": 1, "urgency": 0, "burst": [3]},
+        {"pid": "P4", "arrival": 1, "urgency": 0, "burst": [2]},
+        {"pid": "P5", "arrival": 2, "urgency": 0, "burst": [2]},
+        {"pid": "P6", "arrival": 2, "urgency": 0, "burst": [2]},
+        {"pid": "P7", "arrival": 3, "urgency": 0, "burst": [1]},
+        {"pid": "P8", "arrival": 3, "urgency": 0, "burst": [1]}
+      ]
+    },
+    {
+      "id": "S_r25",
+      "use": "scan",
+      "seed": 20261204,
+      "title": "紧急比例 25%",
+      "expect": "仅编号 P1、P2 为紧急，其余参数与 S_r0 完全一致。",
+      "processes": [
+        {"pid": "P1", "arrival": 0, "urgency": 1, "burst": [6]},
+        {"pid": "P2", "arrival": 0, "urgency": 0, "burst": [4]},
+        {"pid": "P3", "arrival": 1, "urgency": 0, "burst": [3]},
+        {"pid": "P4", "arrival": 1, "urgency": 0, "burst": [2]},
+        {"pid": "P5", "arrival": 2, "urgency": 0, "burst": [2]},
+        {"pid": "P6", "arrival": 2, "urgency": 0, "burst": [2]},
+        {"pid": "P7", "arrival": 3, "urgency": 0, "burst": [1]},
+        {"pid": "P8", "arrival": 3, "urgency": 0, "burst": [1]}
+      ]
+    },
+    {
+      "id": "S_r50",
+      "use": "scan",
+      "seed": 20261204,
+      "title": "紧急比例 50%",
+      "expect": "前 4 个为紧急，其余参数与 S_r0 完全一致。",
+      "processes": [
+        {"pid": "P1", "arrival": 0, "urgency": 1, "burst": [6]},
+        {"pid": "P2", "arrival": 0, "urgency": 1, "burst": [4]},
+        {"pid": "P3", "arrival": 1, "urgency": 0, "burst": [3]},
+        {"pid": "P4", "arrival": 1, "urgency": 0, "burst": [2]},
+        {"pid": "P5", "arrival": 2, "urgency": 0, "burst": [2]},
+        {"pid": "P6", "arrival": 2, "urgency": 0, "burst": [2]},
+        {"pid": "P7", "arrival": 3, "urgency": 0, "burst": [1]},
+        {"pid": "P8", "arrival": 3, "urgency": 0, "burst": [1]}
+      ]
+    },
+    {
+      "id": "S_r75",
+      "use": "scan",
+      "seed": 20261204,
+      "title": "紧急比例 75%",
+      "expect": "前 6 个为紧急，其余参数与 S_r0 完全一致。",
+      "processes": [
+        {"pid": "P1", "arrival": 0, "urgency": 1, "burst": [6]},
+        {"pid": "P2", "arrival": 0, "urgency": 1, "burst": [4]},
+        {"pid": "P3", "arrival": 1, "urgency": 1, "burst": [3]},
+        {"pid": "P4", "arrival": 1, "urgency": 1, "burst": [2]},
+        {"pid": "P5", "arrival": 2, "urgency": 1, "burst": [2]},
+        {"pid": "P6", "arrival": 2, "urgency": 1, "burst": [2]},
+        {"pid": "P7", "arrival": 3, "urgency": 0, "burst": [1]},
+        {"pid": "P8", "arrival": 3, "urgency": 0, "burst": [1]}
+      ]
+    },
+    {
+      "id": "S_r100",
+      "use": "scan",
+      "seed": 20261204,
+      "title": "紧急比例 100%",
+      "expect": "趋势图端点：全紧急任务，普通任务最大连续等待为 0。",
+      "processes": [
+        {"pid": "P1", "arrival": 0, "urgency": 1, "burst": [6]},
+        {"pid": "P2", "arrival": 0, "urgency": 1, "burst": [4]},
+        {"pid": "P3", "arrival": 1, "urgency": 1, "burst": [3]},
+        {"pid": "P4", "arrival": 1, "urgency": 1, "burst": [2]},
+        {"pid": "P5", "arrival": 2, "urgency": 1, "burst": [2]},
+        {"pid": "P6", "arrival": 2, "urgency": 1, "burst": [2]},
+        {"pid": "P7", "arrival": 3, "urgency": 1, "burst": [1]},
+        {"pid": "P8", "arrival": 3, "urgency": 1, "burst": [1]}
+      ]
+    }
+  ]
+}
