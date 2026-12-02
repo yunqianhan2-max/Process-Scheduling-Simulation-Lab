@@ -1,0 +1,10 @@
+﻿run_id,case,strategy,unit,sample_count,urgent_count,normal_count,urgent_avg_resp,all_avg_turn,normal_max_cw,J,all_identity_ok
+C_AB_weighted_w06,C_AB,weighted,tick,2,1,1,0.0,6.0,5,2.8,True
+C_AB_weighted_w01,C_AB,weighted,tick,2,1,1,0.0,4.5,1,1.55,True
+C_AB_mlfq_mlfq,C_AB,mlfq,tick,2,1,1,0.0,4.5,1,1.55,True
+T_io_weighted_w06,T_io,weighted,tick,4,1,3,1.0,7.25,4,3.475,True
+S_r0_weighted_w06,S_r0,weighted,tick,8,0,8,0.0,13.875,12,6.5625,True
+S_r25_weighted_w06,S_r25,weighted,tick,8,1,7,0.0,14.0,14,7.0,True
+S_r50_weighted_w06,S_r50,weighted,tick,8,2,6,1.0,14.25,16,7.975,True
+S_r75_weighted_w06,S_r75,weighted,tick,8,6,2,4.6667,13.875,12,8.8958,True
+S_r100_weighted_w06,S_r100,weighted,tick,8,8,0,6.375,13.875,0,7.35,True

@@ -1,0 +1,116 @@
+{
+  "version": 1,
+  "owner": "何欣忆 (C)",
+  "task": "C3 统计与可导出图表的样例输入",
+  "note": "场景来自 C1/cases.json 与工作台；-event_logs.json 是本模块生成的样例日志，正式实验用 A2 引擎日志替换。",
+  "handcheck_expected": {
+    "C_AB_weighted_w06": {"urgent_avg_resp": 0.0, "all_avg_turn": 6.0, "normal_max_cw": 5, "J": 2.8},
+    "C_AB_weighted_w01": {"urgent_avg_resp": 0.0, "all_avg_turn": 4.5, "normal_max_cw": 1, "J": 1.55}
+  },
+  "runs": [
+    {
+      "case": "C_AB", "title": "课堂样例 w=0.6", "strategy": "weighted",
+      "w": 0.6, "protect": true, "seed": 20261201,
+      "processes": [
+        {"pid": "A", "arrival": 0, "urgency": 1, "burst": [6]},
+        {"pid": "B", "arrival": 1, "urgency": 0, "burst": [1]}
+      ]
+    },
+    {
+      "case": "C_AB", "title": "课堂样例 w=0.1", "strategy": "weighted",
+      "w": 0.1, "protect": true, "seed": 20261201,
+      "processes": [
+        {"pid": "A", "arrival": 0, "urgency": 1, "burst": [6]},
+        {"pid": "B", "arrival": 1, "urgency": 0, "burst": [1]}
+      ]
+    },
+    {
+      "case": "C_AB", "title": "课堂样例 MLFQ", "strategy": "mlfq",
+      "boost": false, "seed": 20261201,
+      "processes": [
+        {"pid": "A", "arrival": 0, "urgency": 1, "burst": [6]},
+        {"pid": "B", "arrival": 1, "urgency": 0, "burst": [1]}
+      ]
+    },
+    {
+      "case": "T_io", "title": "I/O 唤醒", "strategy": "weighted",
+      "w": 0.6, "protect": true, "seed": 20261202,
+      "processes": [
+        {"pid": "P1", "arrival": 0, "urgency": 0, "burst": [2, 2, 2]},
+        {"pid": "P2", "arrival": 1, "urgency": 1, "burst": [3]},
+        {"pid": "P3", "arrival": 2, "urgency": 0, "burst": [3]},
+        {"pid": "P4", "arrival": 5, "urgency": 0, "burst": [2]}
+      ]
+    },
+    {
+      "case": "S_r0", "title": "紧急比例 0%", "strategy": "weighted",
+      "w": 0.6, "protect": true, "seed": 20261204,
+      "processes": [
+        {"pid": "P1", "arrival": 0, "urgency": 0, "burst": [6]},
+        {"pid": "P2", "arrival": 0, "urgency": 0, "burst": [4]},
+        {"pid": "P3", "arrival": 1, "urgency": 0, "burst": [3]},
+        {"pid": "P4", "arrival": 1, "urgency": 0, "burst": [2]},
+        {"pid": "P5", "arrival": 2, "urgency": 0, "burst": [2]},
+        {"pid": "P6", "arrival": 2, "urgency": 0, "burst": [2]},
+        {"pid": "P7", "arrival": 3, "urgency": 0, "burst": [1]},
+        {"pid": "P8", "arrival": 3, "urgency": 0, "burst": [1]}
+      ]
+    },
+    {
+      "case": "S_r25", "title": "紧急比例 25%", "strategy": "weighted",
+      "w": 0.6, "protect": true, "seed": 20261204,
+      "processes": [
+        {"pid": "P1", "arrival": 0, "urgency": 1, "burst": [6]},
+        {"pid": "P2", "arrival": 0, "urgency": 0, "burst": [4]},
+        {"pid": "P3", "arrival": 1, "urgency": 0, "burst": [3]},
+        {"pid": "P4", "arrival": 1, "urgency": 0, "burst": [2]},
+        {"pid": "P5", "arrival": 2, "urgency": 0, "burst": [2]},
+        {"pid": "P6", "arrival": 2, "urgency": 0, "burst": [2]},
+        {"pid": "P7", "arrival": 3, "urgency": 0, "burst": [1]},
+        {"pid": "P8", "arrival": 3, "urgency": 0, "burst": [1]}
+      ]
+    },
+    {
+      "case": "S_r50", "title": "紧急比例 50%", "strategy": "weighted",
+      "w": 0.6, "protect": true, "seed": 20261204,
+      "processes": [
+        {"pid": "P1", "arrival": 0, "urgency": 1, "burst": [6]},
+        {"pid": "P2", "arrival": 0, "urgency": 1, "burst": [4]},
+        {"pid": "P3", "arrival": 1, "urgency": 0, "burst": [3]},
+        {"pid": "P4", "arrival": 1, "urgency": 0, "burst": [2]},
+        {"pid": "P5", "arrival": 2, "urgency": 0, "burst": [2]},
+        {"pid": "P6", "arrival": 2, "urgency": 0, "burst": [2]},
+        {"pid": "P7", "arrival": 3, "urgency": 0, "burst": [1]},
+        {"pid": "P8", "arrival": 3, "urgency": 0, "burst": [1]}
+      ]
+    },
+    {
+      "case": "S_r75", "title": "紧急比例 75%", "strategy": "weighted",
+      "w": 0.6, "protect": true, "seed": 20261204,
+      "processes": [
+        {"pid": "P1", "arrival": 0, "urgency": 1, "burst": [6]},
+        {"pid": "P2", "arrival": 0, "urgency": 1, "burst": [4]},
+        {"pid": "P3", "arrival": 1, "urgency": 1, "burst": [3]},
+        {"pid": "P4", "arrival": 1, "urgency": 1, "burst": [2]},
+        {"pid": "P5", "arrival": 2, "urgency": 1, "burst": [2]},
+        {"pid": "P6", "arrival": 2, "urgency": 1, "burst": [2]},
+        {"pid": "P7", "arrival": 3, "urgency": 0, "burst": [1]},
+        {"pid": "P8", "arrival": 3, "urgency": 0, "burst": [1]}
+      ]
+    },
+    {
+      "case": "S_r100", "title": "紧急比例 100%", "strategy": "weighted",
+      "w": 0.6, "protect": true, "seed": 20261204,
+      "processes": [
+        {"pid": "P1", "arrival": 0, "urgency": 1, "burst": [6]},
+        {"pid": "P2", "arrival": 0, "urgency": 1, "burst": [4]},
+        {"pid": "P3", "arrival": 1, "urgency": 1, "burst": [3]},
+        {"pid": "P4", "arrival": 1, "urgency": 1, "burst": [2]},
+        {"pid": "P5", "arrival": 2, "urgency": 1, "burst": [2]},
+        {"pid": "P6", "arrival": 2, "urgency": 1, "burst": [2]},
+        {"pid": "P7", "arrival": 3, "urgency": 1, "burst": [1]},
+        {"pid": "P8", "arrival": 3, "urgency": 1, "burst": [1]}
+      ]
+    }
+  ]
+}

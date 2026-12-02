@@ -1,0 +1,2807 @@
+[
+  {
+    "meta": {
+      "run_id": "C_AB_weighted_w06",
+      "case": "C_AB",
+      "title": "课堂样例 w=0.6",
+      "strategy": "weighted",
+      "params": {
+        "w": 0.6,
+        "protect": true,
+        "quantum": 2,
+        "ref_wait": 4,
+        "protect_threshold": 8
+      },
+      "seed": 20261201,
+      "unit": "tick",
+      "code_version": "C3-v1-2026-12-02",
+      "x_axis": "tick（整数时刻）",
+      "sample_count": 2,
+      "end_tick": 7
+    },
+    "processes": [
+      {
+        "pid": "A",
+        "arrival": 0,
+        "urgency": 1,
+        "segments": [
+          6
+        ],
+        "cpu_intervals": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      {
+        "pid": "B",
+        "arrival": 1,
+        "urgency": 0,
+        "segments": [
+          1
+        ],
+        "cpu_intervals": [
+          [
+            6,
+            7
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            1,
+            6
+          ]
+        ]
+      }
+    ],
+    "events": [
+      {
+        "t": 0,
+        "kind": "arrival",
+        "pid": "A"
+      },
+      {
+        "t": 0,
+        "kind": "dispatch",
+        "pid": "A",
+        "reason": "score",
+        "level": null,
+        "score": 0.6
+      },
+      {
+        "t": 1,
+        "kind": "arrival",
+        "pid": "B"
+      },
+      {
+        "t": 1,
+        "kind": "slice_full",
+        "pid": "A",
+        "level": null
+      },
+      {
+        "t": 2,
+        "kind": "dispatch",
+        "pid": "A",
+        "reason": "score",
+        "level": null,
+        "score": 0.6
+      },
+      {
+        "t": 3,
+        "kind": "slice_full",
+        "pid": "A",
+        "level": null
+      },
+      {
+        "t": 4,
+        "kind": "dispatch",
+        "pid": "A",
+        "reason": "score",
+        "level": null,
+        "score": 0.6
+      },
+      {
+        "t": 5,
+        "kind": "finish",
+        "pid": "A"
+      },
+      {
+        "t": 6,
+        "kind": "dispatch",
+        "pid": "B",
+        "reason": "score",
+        "level": null,
+        "score": 0.4
+      },
+      {
+        "t": 6,
+        "kind": "finish",
+        "pid": "B"
+      }
+    ]
+  },
+  {
+    "meta": {
+      "run_id": "C_AB_weighted_w01",
+      "case": "C_AB",
+      "title": "课堂样例 w=0.1",
+      "strategy": "weighted",
+      "params": {
+        "w": 0.1,
+        "protect": true,
+        "quantum": 2,
+        "ref_wait": 4,
+        "protect_threshold": 8
+      },
+      "seed": 20261201,
+      "unit": "tick",
+      "code_version": "C3-v1-2026-12-02",
+      "x_axis": "tick（整数时刻）",
+      "sample_count": 2,
+      "end_tick": 7
+    },
+    "processes": [
+      {
+        "pid": "A",
+        "arrival": 0,
+        "urgency": 1,
+        "segments": [
+          6
+        ],
+        "cpu_intervals": [
+          [
+            0,
+            2
+          ],
+          [
+            3,
+            5
+          ],
+          [
+            5,
+            7
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            5,
+            5
+          ]
+        ]
+      },
+      {
+        "pid": "B",
+        "arrival": 1,
+        "urgency": 0,
+        "segments": [
+          1
+        ],
+        "cpu_intervals": [
+          [
+            2,
+            3
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    ],
+    "events": [
+      {
+        "t": 0,
+        "kind": "arrival",
+        "pid": "A"
+      },
+      {
+        "t": 0,
+        "kind": "dispatch",
+        "pid": "A",
+        "reason": "score",
+        "level": null,
+        "score": 0.1
+      },
+      {
+        "t": 1,
+        "kind": "arrival",
+        "pid": "B"
+      },
+      {
+        "t": 1,
+        "kind": "slice_full",
+        "pid": "A",
+        "level": null
+      },
+      {
+        "t": 2,
+        "kind": "dispatch",
+        "pid": "B",
+        "reason": "score",
+        "level": null,
+        "score": 0.225
+      },
+      {
+        "t": 2,
+        "kind": "finish",
+        "pid": "B"
+      },
+      {
+        "t": 3,
+        "kind": "dispatch",
+        "pid": "A",
+        "reason": "score",
+        "level": null,
+        "score": 0.325
+      },
+      {
+        "t": 4,
+        "kind": "slice_full",
+        "pid": "A",
+        "level": null
+      },
+      {
+        "t": 5,
+        "kind": "dispatch",
+        "pid": "A",
+        "reason": "score",
+        "level": null,
+        "score": 0.325
+      },
+      {
+        "t": 6,
+        "kind": "finish",
+        "pid": "A"
+      }
+    ]
+  },
+  {
+    "meta": {
+      "run_id": "C_AB_mlfq_mlfq",
+      "case": "C_AB",
+      "title": "课堂样例 MLFQ",
+      "strategy": "mlfq",
+      "params": {
+        "boost": false,
+        "boost_period": 20,
+        "slices": [
+          2,
+          4,
+          8
+        ]
+      },
+      "seed": 20261201,
+      "unit": "tick",
+      "code_version": "C3-v1-2026-12-02",
+      "x_axis": "tick（整数时刻）",
+      "sample_count": 2,
+      "end_tick": 7
+    },
+    "processes": [
+      {
+        "pid": "A",
+        "arrival": 0,
+        "urgency": 1,
+        "segments": [
+          6
+        ],
+        "cpu_intervals": [
+          [
+            0,
+            2
+          ],
+          [
+            3,
+            7
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      },
+      {
+        "pid": "B",
+        "arrival": 1,
+        "urgency": 0,
+        "segments": [
+          1
+        ],
+        "cpu_intervals": [
+          [
+            2,
+            3
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            1,
+            2
+          ]
+        ]
+      }
+    ],
+    "events": [
+      {
+        "t": 0,
+        "kind": "arrival",
+        "pid": "A"
+      },
+      {
+        "t": 0,
+        "kind": "dispatch",
+        "pid": "A",
+        "reason": "idle_dispatch",
+        "level": 0,
+        "score": null
+      },
+      {
+        "t": 1,
+        "kind": "arrival",
+        "pid": "B"
+      },
+      {
+        "t": 1,
+        "kind": "slice_full",
+        "pid": "A",
+        "level": 1
+      },
+      {
+        "t": 2,
+        "kind": "dispatch",
+        "pid": "B",
+        "reason": "idle_dispatch",
+        "level": 0,
+        "score": null
+      },
+      {
+        "t": 2,
+        "kind": "finish",
+        "pid": "B"
+      },
+      {
+        "t": 3,
+        "kind": "dispatch",
+        "pid": "A",
+        "reason": "idle_dispatch",
+        "level": 1,
+        "score": null
+      },
+      {
+        "t": 6,
+        "kind": "finish",
+        "pid": "A"
+      }
+    ]
+  },
+  {
+    "meta": {
+      "run_id": "T_io_weighted_w06",
+      "case": "T_io",
+      "title": "I/O 唤醒",
+      "strategy": "weighted",
+      "params": {
+        "w": 0.6,
+        "protect": true,
+        "quantum": 2,
+        "ref_wait": 4,
+        "protect_threshold": 8
+      },
+      "seed": 20261202,
+      "unit": "tick",
+      "code_version": "C3-v1-2026-12-02",
+      "x_axis": "tick（整数时刻）",
+      "sample_count": 4,
+      "end_tick": 12
+    },
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "segments": [
+          2,
+          2,
+          2
+        ],
+        "cpu_intervals": [
+          [
+            0,
+            2
+          ],
+          [
+            7,
+            9
+          ]
+        ],
+        "io_intervals": [
+          [
+            2,
+            4
+          ]
+        ],
+        "ready_intervals": [
+          [
+            0,
+            0
+          ],
+          [
+            4,
+            7
+          ]
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 1,
+        "urgency": 1,
+        "segments": [
+          3
+        ],
+        "cpu_intervals": [
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            5
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            1,
+            2
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 2,
+        "urgency": 0,
+        "segments": [
+          3
+        ],
+        "cpu_intervals": [
+          [
+            5,
+            7
+          ],
+          [
+            11,
+            12
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            2,
+            5
+          ],
+          [
+            7,
+            11
+          ]
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 5,
+        "urgency": 0,
+        "segments": [
+          2
+        ],
+        "cpu_intervals": [
+          [
+            9,
+            11
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            5,
+            9
+          ]
+        ]
+      }
+    ],
+    "events": [
+      {
+        "t": 0,
+        "kind": "arrival",
+        "pid": "P1"
+      },
+      {
+        "t": 0,
+        "kind": "dispatch",
+        "pid": "P1",
+        "reason": "score",
+        "level": null,
+        "score": 0.0
+      },
+      {
+        "t": 1,
+        "kind": "arrival",
+        "pid": "P2"
+      },
+      {
+        "t": 1,
+        "kind": "block",
+        "pid": "P1",
+        "wake_at": 4
+      },
+      {
+        "t": 2,
+        "kind": "arrival",
+        "pid": "P3"
+      },
+      {
+        "t": 2,
+        "kind": "dispatch",
+        "pid": "P2",
+        "reason": "score",
+        "level": null,
+        "score": 0.7
+      },
+      {
+        "t": 3,
+        "kind": "slice_full",
+        "pid": "P2",
+        "level": null
+      },
+      {
+        "t": 4,
+        "kind": "wakeup",
+        "pid": "P1"
+      },
+      {
+        "t": 4,
+        "kind": "dispatch",
+        "pid": "P2",
+        "reason": "score",
+        "level": null,
+        "score": 0.7
+      },
+      {
+        "t": 4,
+        "kind": "finish",
+        "pid": "P2"
+      },
+      {
+        "t": 5,
+        "kind": "arrival",
+        "pid": "P4"
+      },
+      {
+        "t": 5,
+        "kind": "dispatch",
+        "pid": "P3",
+        "reason": "score",
+        "level": null,
+        "score": 0.3
+      },
+      {
+        "t": 6,
+        "kind": "slice_full",
+        "pid": "P3",
+        "level": null
+      },
+      {
+        "t": 7,
+        "kind": "dispatch",
+        "pid": "P1",
+        "reason": "score",
+        "level": null,
+        "score": 0.3
+      },
+      {
+        "t": 8,
+        "kind": "finish",
+        "pid": "P1"
+      },
+      {
+        "t": 9,
+        "kind": "dispatch",
+        "pid": "P4",
+        "reason": "score",
+        "level": null,
+        "score": 0.4
+      },
+      {
+        "t": 10,
+        "kind": "finish",
+        "pid": "P4"
+      },
+      {
+        "t": 11,
+        "kind": "dispatch",
+        "pid": "P3",
+        "reason": "score",
+        "level": null,
+        "score": 0.4
+      },
+      {
+        "t": 11,
+        "kind": "finish",
+        "pid": "P3"
+      }
+    ]
+  },
+  {
+    "meta": {
+      "run_id": "S_r0_weighted_w06",
+      "case": "S_r0",
+      "title": "紧急比例 0%",
+      "strategy": "weighted",
+      "params": {
+        "w": 0.6,
+        "protect": true,
+        "quantum": 2,
+        "ref_wait": 4,
+        "protect_threshold": 8
+      },
+      "seed": 20261204,
+      "unit": "tick",
+      "code_version": "C3-v1-2026-12-02",
+      "x_axis": "tick（整数时刻）",
+      "sample_count": 8,
+      "end_tick": 21
+    },
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "segments": [
+          6
+        ],
+        "cpu_intervals": [
+          [
+            0,
+            2
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            19,
+            21
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            10,
+            19
+          ]
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 0,
+        "urgency": 0,
+        "segments": [
+          4
+        ],
+        "cpu_intervals": [
+          [
+            2,
+            4
+          ],
+          [
+            16,
+            18
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            16
+          ]
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 0,
+        "segments": [
+          3
+        ],
+        "cpu_intervals": [
+          [
+            4,
+            6
+          ],
+          [
+            18,
+            19
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            1,
+            4
+          ],
+          [
+            6,
+            18
+          ]
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 1,
+        "urgency": 0,
+        "segments": [
+          2
+        ],
+        "cpu_intervals": [
+          [
+            6,
+            8
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            1,
+            6
+          ]
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 2,
+        "urgency": 0,
+        "segments": [
+          2
+        ],
+        "cpu_intervals": [
+          [
+            10,
+            12
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            2,
+            10
+          ]
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 2,
+        "urgency": 0,
+        "segments": [
+          2
+        ],
+        "cpu_intervals": [
+          [
+            12,
+            14
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            2,
+            12
+          ]
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 3,
+        "urgency": 0,
+        "segments": [
+          1
+        ],
+        "cpu_intervals": [
+          [
+            14,
+            15
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            3,
+            14
+          ]
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 3,
+        "urgency": 0,
+        "segments": [
+          1
+        ],
+        "cpu_intervals": [
+          [
+            15,
+            16
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            3,
+            15
+          ]
+        ]
+      }
+    ],
+    "events": [
+      {
+        "t": 0,
+        "kind": "arrival",
+        "pid": "P1"
+      },
+      {
+        "t": 0,
+        "kind": "arrival",
+        "pid": "P2"
+      },
+      {
+        "t": 0,
+        "kind": "dispatch",
+        "pid": "P1",
+        "reason": "score",
+        "level": null,
+        "score": 0.0
+      },
+      {
+        "t": 1,
+        "kind": "arrival",
+        "pid": "P3"
+      },
+      {
+        "t": 1,
+        "kind": "arrival",
+        "pid": "P4"
+      },
+      {
+        "t": 1,
+        "kind": "slice_full",
+        "pid": "P1",
+        "level": null
+      },
+      {
+        "t": 2,
+        "kind": "arrival",
+        "pid": "P5"
+      },
+      {
+        "t": 2,
+        "kind": "arrival",
+        "pid": "P6"
+      },
+      {
+        "t": 2,
+        "kind": "dispatch",
+        "pid": "P2",
+        "reason": "score",
+        "level": null,
+        "score": 0.2
+      },
+      {
+        "t": 3,
+        "kind": "arrival",
+        "pid": "P7"
+      },
+      {
+        "t": 3,
+        "kind": "arrival",
+        "pid": "P8"
+      },
+      {
+        "t": 3,
+        "kind": "slice_full",
+        "pid": "P2",
+        "level": null
+      },
+      {
+        "t": 4,
+        "kind": "dispatch",
+        "pid": "P3",
+        "reason": "score",
+        "level": null,
+        "score": 0.3
+      },
+      {
+        "t": 5,
+        "kind": "slice_full",
+        "pid": "P3",
+        "level": null
+      },
+      {
+        "t": 6,
+        "kind": "dispatch",
+        "pid": "P4",
+        "reason": "score",
+        "level": null,
+        "score": 0.4
+      },
+      {
+        "t": 7,
+        "kind": "finish",
+        "pid": "P4"
+      },
+      {
+        "t": 8,
+        "kind": "dispatch",
+        "pid": "P1",
+        "reason": "score",
+        "level": null,
+        "score": 0.4
+      },
+      {
+        "t": 9,
+        "kind": "slice_full",
+        "pid": "P1",
+        "level": null
+      },
+      {
+        "t": 10,
+        "kind": "dispatch",
+        "pid": "P5",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 11,
+        "kind": "finish",
+        "pid": "P5"
+      },
+      {
+        "t": 12,
+        "kind": "dispatch",
+        "pid": "P6",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 13,
+        "kind": "finish",
+        "pid": "P6"
+      },
+      {
+        "t": 14,
+        "kind": "dispatch",
+        "pid": "P7",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 14,
+        "kind": "finish",
+        "pid": "P7"
+      },
+      {
+        "t": 15,
+        "kind": "dispatch",
+        "pid": "P8",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 15,
+        "kind": "finish",
+        "pid": "P8"
+      },
+      {
+        "t": 16,
+        "kind": "dispatch",
+        "pid": "P2",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 17,
+        "kind": "finish",
+        "pid": "P2"
+      },
+      {
+        "t": 18,
+        "kind": "dispatch",
+        "pid": "P3",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 18,
+        "kind": "finish",
+        "pid": "P3"
+      },
+      {
+        "t": 19,
+        "kind": "dispatch",
+        "pid": "P1",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 20,
+        "kind": "finish",
+        "pid": "P1"
+      }
+    ]
+  },
+  {
+    "meta": {
+      "run_id": "S_r25_weighted_w06",
+      "case": "S_r25",
+      "title": "紧急比例 25%",
+      "strategy": "weighted",
+      "params": {
+        "w": 0.6,
+        "protect": true,
+        "quantum": 2,
+        "ref_wait": 4,
+        "protect_threshold": 8
+      },
+      "seed": 20261204,
+      "unit": "tick",
+      "code_version": "C3-v1-2026-12-02",
+      "x_axis": "tick（整数时刻）",
+      "sample_count": 8,
+      "end_tick": 21
+    },
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 1,
+        "segments": [
+          6
+        ],
+        "cpu_intervals": [
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            4,
+            6
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            4,
+            4
+          ]
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 0,
+        "urgency": 0,
+        "segments": [
+          4
+        ],
+        "cpu_intervals": [
+          [
+            6,
+            8
+          ],
+          [
+            18,
+            20
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            0,
+            6
+          ],
+          [
+            8,
+            18
+          ]
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 0,
+        "segments": [
+          3
+        ],
+        "cpu_intervals": [
+          [
+            8,
+            10
+          ],
+          [
+            20,
+            21
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            1,
+            8
+          ],
+          [
+            10,
+            20
+          ]
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 1,
+        "urgency": 0,
+        "segments": [
+          2
+        ],
+        "cpu_intervals": [
+          [
+            10,
+            12
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            1,
+            10
+          ]
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 2,
+        "urgency": 0,
+        "segments": [
+          2
+        ],
+        "cpu_intervals": [
+          [
+            12,
+            14
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            2,
+            12
+          ]
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 2,
+        "urgency": 0,
+        "segments": [
+          2
+        ],
+        "cpu_intervals": [
+          [
+            14,
+            16
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            2,
+            14
+          ]
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 3,
+        "urgency": 0,
+        "segments": [
+          1
+        ],
+        "cpu_intervals": [
+          [
+            16,
+            17
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            3,
+            16
+          ]
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 3,
+        "urgency": 0,
+        "segments": [
+          1
+        ],
+        "cpu_intervals": [
+          [
+            17,
+            18
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            3,
+            17
+          ]
+        ]
+      }
+    ],
+    "events": [
+      {
+        "t": 0,
+        "kind": "arrival",
+        "pid": "P1"
+      },
+      {
+        "t": 0,
+        "kind": "arrival",
+        "pid": "P2"
+      },
+      {
+        "t": 0,
+        "kind": "dispatch",
+        "pid": "P1",
+        "reason": "score",
+        "level": null,
+        "score": 0.6
+      },
+      {
+        "t": 1,
+        "kind": "arrival",
+        "pid": "P3"
+      },
+      {
+        "t": 1,
+        "kind": "arrival",
+        "pid": "P4"
+      },
+      {
+        "t": 1,
+        "kind": "slice_full",
+        "pid": "P1",
+        "level": null
+      },
+      {
+        "t": 2,
+        "kind": "arrival",
+        "pid": "P5"
+      },
+      {
+        "t": 2,
+        "kind": "arrival",
+        "pid": "P6"
+      },
+      {
+        "t": 2,
+        "kind": "dispatch",
+        "pid": "P1",
+        "reason": "score",
+        "level": null,
+        "score": 0.6
+      },
+      {
+        "t": 3,
+        "kind": "arrival",
+        "pid": "P7"
+      },
+      {
+        "t": 3,
+        "kind": "arrival",
+        "pid": "P8"
+      },
+      {
+        "t": 3,
+        "kind": "slice_full",
+        "pid": "P1",
+        "level": null
+      },
+      {
+        "t": 4,
+        "kind": "dispatch",
+        "pid": "P1",
+        "reason": "score",
+        "level": null,
+        "score": 0.6
+      },
+      {
+        "t": 5,
+        "kind": "finish",
+        "pid": "P1"
+      },
+      {
+        "t": 6,
+        "kind": "dispatch",
+        "pid": "P2",
+        "reason": "score",
+        "level": null,
+        "score": 0.4
+      },
+      {
+        "t": 7,
+        "kind": "slice_full",
+        "pid": "P2",
+        "level": null
+      },
+      {
+        "t": 8,
+        "kind": "dispatch",
+        "pid": "P3",
+        "reason": "score",
+        "level": null,
+        "score": 0.4
+      },
+      {
+        "t": 9,
+        "kind": "slice_full",
+        "pid": "P3",
+        "level": null
+      },
+      {
+        "t": 10,
+        "kind": "dispatch",
+        "pid": "P4",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 11,
+        "kind": "finish",
+        "pid": "P4"
+      },
+      {
+        "t": 12,
+        "kind": "dispatch",
+        "pid": "P5",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 13,
+        "kind": "finish",
+        "pid": "P5"
+      },
+      {
+        "t": 14,
+        "kind": "dispatch",
+        "pid": "P6",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 15,
+        "kind": "finish",
+        "pid": "P6"
+      },
+      {
+        "t": 16,
+        "kind": "dispatch",
+        "pid": "P7",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 16,
+        "kind": "finish",
+        "pid": "P7"
+      },
+      {
+        "t": 17,
+        "kind": "dispatch",
+        "pid": "P8",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 17,
+        "kind": "finish",
+        "pid": "P8"
+      },
+      {
+        "t": 18,
+        "kind": "dispatch",
+        "pid": "P2",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 19,
+        "kind": "finish",
+        "pid": "P2"
+      },
+      {
+        "t": 20,
+        "kind": "dispatch",
+        "pid": "P3",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 20,
+        "kind": "finish",
+        "pid": "P3"
+      }
+    ]
+  },
+  {
+    "meta": {
+      "run_id": "S_r50_weighted_w06",
+      "case": "S_r50",
+      "title": "紧急比例 50%",
+      "strategy": "weighted",
+      "params": {
+        "w": 0.6,
+        "protect": true,
+        "quantum": 2,
+        "ref_wait": 4,
+        "protect_threshold": 8
+      },
+      "seed": 20261204,
+      "unit": "tick",
+      "code_version": "C3-v1-2026-12-02",
+      "x_axis": "tick（整数时刻）",
+      "sample_count": 8,
+      "end_tick": 21
+    },
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 1,
+        "segments": [
+          6
+        ],
+        "cpu_intervals": [
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            6
+          ],
+          [
+            8,
+            10
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            4
+          ],
+          [
+            6,
+            8
+          ]
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 0,
+        "urgency": 1,
+        "segments": [
+          4
+        ],
+        "cpu_intervals": [
+          [
+            2,
+            4
+          ],
+          [
+            6,
+            8
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            6
+          ]
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 0,
+        "segments": [
+          3
+        ],
+        "cpu_intervals": [
+          [
+            10,
+            12
+          ],
+          [
+            20,
+            21
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            1,
+            10
+          ],
+          [
+            12,
+            20
+          ]
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 1,
+        "urgency": 0,
+        "segments": [
+          2
+        ],
+        "cpu_intervals": [
+          [
+            12,
+            14
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            1,
+            12
+          ]
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 2,
+        "urgency": 0,
+        "segments": [
+          2
+        ],
+        "cpu_intervals": [
+          [
+            14,
+            16
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            2,
+            14
+          ]
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 2,
+        "urgency": 0,
+        "segments": [
+          2
+        ],
+        "cpu_intervals": [
+          [
+            16,
+            18
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            2,
+            16
+          ]
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 3,
+        "urgency": 0,
+        "segments": [
+          1
+        ],
+        "cpu_intervals": [
+          [
+            18,
+            19
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            3,
+            18
+          ]
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 3,
+        "urgency": 0,
+        "segments": [
+          1
+        ],
+        "cpu_intervals": [
+          [
+            19,
+            20
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            3,
+            19
+          ]
+        ]
+      }
+    ],
+    "events": [
+      {
+        "t": 0,
+        "kind": "arrival",
+        "pid": "P1"
+      },
+      {
+        "t": 0,
+        "kind": "arrival",
+        "pid": "P2"
+      },
+      {
+        "t": 0,
+        "kind": "dispatch",
+        "pid": "P1",
+        "reason": "score",
+        "level": null,
+        "score": 0.6
+      },
+      {
+        "t": 1,
+        "kind": "arrival",
+        "pid": "P3"
+      },
+      {
+        "t": 1,
+        "kind": "arrival",
+        "pid": "P4"
+      },
+      {
+        "t": 1,
+        "kind": "slice_full",
+        "pid": "P1",
+        "level": null
+      },
+      {
+        "t": 2,
+        "kind": "arrival",
+        "pid": "P5"
+      },
+      {
+        "t": 2,
+        "kind": "arrival",
+        "pid": "P6"
+      },
+      {
+        "t": 2,
+        "kind": "dispatch",
+        "pid": "P2",
+        "reason": "score",
+        "level": null,
+        "score": 0.8
+      },
+      {
+        "t": 3,
+        "kind": "arrival",
+        "pid": "P7"
+      },
+      {
+        "t": 3,
+        "kind": "arrival",
+        "pid": "P8"
+      },
+      {
+        "t": 3,
+        "kind": "slice_full",
+        "pid": "P2",
+        "level": null
+      },
+      {
+        "t": 4,
+        "kind": "dispatch",
+        "pid": "P1",
+        "reason": "score",
+        "level": null,
+        "score": 0.8
+      },
+      {
+        "t": 5,
+        "kind": "slice_full",
+        "pid": "P1",
+        "level": null
+      },
+      {
+        "t": 6,
+        "kind": "dispatch",
+        "pid": "P2",
+        "reason": "score",
+        "level": null,
+        "score": 1.0
+      },
+      {
+        "t": 7,
+        "kind": "finish",
+        "pid": "P2"
+      },
+      {
+        "t": 8,
+        "kind": "dispatch",
+        "pid": "P1",
+        "reason": "score",
+        "level": null,
+        "score": 1.0
+      },
+      {
+        "t": 9,
+        "kind": "finish",
+        "pid": "P1"
+      },
+      {
+        "t": 10,
+        "kind": "dispatch",
+        "pid": "P3",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 11,
+        "kind": "slice_full",
+        "pid": "P3",
+        "level": null
+      },
+      {
+        "t": 12,
+        "kind": "dispatch",
+        "pid": "P4",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 13,
+        "kind": "finish",
+        "pid": "P4"
+      },
+      {
+        "t": 14,
+        "kind": "dispatch",
+        "pid": "P5",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 15,
+        "kind": "finish",
+        "pid": "P5"
+      },
+      {
+        "t": 16,
+        "kind": "dispatch",
+        "pid": "P6",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 17,
+        "kind": "finish",
+        "pid": "P6"
+      },
+      {
+        "t": 18,
+        "kind": "dispatch",
+        "pid": "P7",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 18,
+        "kind": "finish",
+        "pid": "P7"
+      },
+      {
+        "t": 19,
+        "kind": "dispatch",
+        "pid": "P8",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 19,
+        "kind": "finish",
+        "pid": "P8"
+      },
+      {
+        "t": 20,
+        "kind": "dispatch",
+        "pid": "P3",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 20,
+        "kind": "finish",
+        "pid": "P3"
+      }
+    ]
+  },
+  {
+    "meta": {
+      "run_id": "S_r75_weighted_w06",
+      "case": "S_r75",
+      "title": "紧急比例 75%",
+      "strategy": "weighted",
+      "params": {
+        "w": 0.6,
+        "protect": true,
+        "quantum": 2,
+        "ref_wait": 4,
+        "protect_threshold": 8
+      },
+      "seed": 20261204,
+      "unit": "tick",
+      "code_version": "C3-v1-2026-12-02",
+      "x_axis": "tick（整数时刻）",
+      "sample_count": 8,
+      "end_tick": 21
+    },
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 1,
+        "segments": [
+          6
+        ],
+        "cpu_intervals": [
+          [
+            0,
+            2
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            19,
+            21
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            10,
+            19
+          ]
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 0,
+        "urgency": 1,
+        "segments": [
+          4
+        ],
+        "cpu_intervals": [
+          [
+            2,
+            4
+          ],
+          [
+            16,
+            18
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            16
+          ]
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 1,
+        "segments": [
+          3
+        ],
+        "cpu_intervals": [
+          [
+            4,
+            6
+          ],
+          [
+            18,
+            19
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            1,
+            4
+          ],
+          [
+            6,
+            18
+          ]
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 1,
+        "urgency": 1,
+        "segments": [
+          2
+        ],
+        "cpu_intervals": [
+          [
+            6,
+            8
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            1,
+            6
+          ]
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 2,
+        "urgency": 1,
+        "segments": [
+          2
+        ],
+        "cpu_intervals": [
+          [
+            10,
+            12
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            2,
+            10
+          ]
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 2,
+        "urgency": 1,
+        "segments": [
+          2
+        ],
+        "cpu_intervals": [
+          [
+            12,
+            14
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            2,
+            12
+          ]
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 3,
+        "urgency": 0,
+        "segments": [
+          1
+        ],
+        "cpu_intervals": [
+          [
+            14,
+            15
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            3,
+            14
+          ]
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 3,
+        "urgency": 0,
+        "segments": [
+          1
+        ],
+        "cpu_intervals": [
+          [
+            15,
+            16
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            3,
+            15
+          ]
+        ]
+      }
+    ],
+    "events": [
+      {
+        "t": 0,
+        "kind": "arrival",
+        "pid": "P1"
+      },
+      {
+        "t": 0,
+        "kind": "arrival",
+        "pid": "P2"
+      },
+      {
+        "t": 0,
+        "kind": "dispatch",
+        "pid": "P1",
+        "reason": "score",
+        "level": null,
+        "score": 0.6
+      },
+      {
+        "t": 1,
+        "kind": "arrival",
+        "pid": "P3"
+      },
+      {
+        "t": 1,
+        "kind": "arrival",
+        "pid": "P4"
+      },
+      {
+        "t": 1,
+        "kind": "slice_full",
+        "pid": "P1",
+        "level": null
+      },
+      {
+        "t": 2,
+        "kind": "arrival",
+        "pid": "P5"
+      },
+      {
+        "t": 2,
+        "kind": "arrival",
+        "pid": "P6"
+      },
+      {
+        "t": 2,
+        "kind": "dispatch",
+        "pid": "P2",
+        "reason": "score",
+        "level": null,
+        "score": 0.8
+      },
+      {
+        "t": 3,
+        "kind": "arrival",
+        "pid": "P7"
+      },
+      {
+        "t": 3,
+        "kind": "arrival",
+        "pid": "P8"
+      },
+      {
+        "t": 3,
+        "kind": "slice_full",
+        "pid": "P2",
+        "level": null
+      },
+      {
+        "t": 4,
+        "kind": "dispatch",
+        "pid": "P3",
+        "reason": "score",
+        "level": null,
+        "score": 0.9
+      },
+      {
+        "t": 5,
+        "kind": "slice_full",
+        "pid": "P3",
+        "level": null
+      },
+      {
+        "t": 6,
+        "kind": "dispatch",
+        "pid": "P4",
+        "reason": "score",
+        "level": null,
+        "score": 1.0
+      },
+      {
+        "t": 7,
+        "kind": "finish",
+        "pid": "P4"
+      },
+      {
+        "t": 8,
+        "kind": "dispatch",
+        "pid": "P1",
+        "reason": "score",
+        "level": null,
+        "score": 1.0
+      },
+      {
+        "t": 9,
+        "kind": "slice_full",
+        "pid": "P1",
+        "level": null
+      },
+      {
+        "t": 10,
+        "kind": "dispatch",
+        "pid": "P5",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 11,
+        "kind": "finish",
+        "pid": "P5"
+      },
+      {
+        "t": 12,
+        "kind": "dispatch",
+        "pid": "P6",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 13,
+        "kind": "finish",
+        "pid": "P6"
+      },
+      {
+        "t": 14,
+        "kind": "dispatch",
+        "pid": "P7",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 14,
+        "kind": "finish",
+        "pid": "P7"
+      },
+      {
+        "t": 15,
+        "kind": "dispatch",
+        "pid": "P8",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 15,
+        "kind": "finish",
+        "pid": "P8"
+      },
+      {
+        "t": 16,
+        "kind": "dispatch",
+        "pid": "P2",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 17,
+        "kind": "finish",
+        "pid": "P2"
+      },
+      {
+        "t": 18,
+        "kind": "dispatch",
+        "pid": "P3",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 18,
+        "kind": "finish",
+        "pid": "P3"
+      },
+      {
+        "t": 19,
+        "kind": "dispatch",
+        "pid": "P1",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 20,
+        "kind": "finish",
+        "pid": "P1"
+      }
+    ]
+  },
+  {
+    "meta": {
+      "run_id": "S_r100_weighted_w06",
+      "case": "S_r100",
+      "title": "紧急比例 100%",
+      "strategy": "weighted",
+      "params": {
+        "w": 0.6,
+        "protect": true,
+        "quantum": 2,
+        "ref_wait": 4,
+        "protect_threshold": 8
+      },
+      "seed": 20261204,
+      "unit": "tick",
+      "code_version": "C3-v1-2026-12-02",
+      "x_axis": "tick（整数时刻）",
+      "sample_count": 8,
+      "end_tick": 21
+    },
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 1,
+        "segments": [
+          6
+        ],
+        "cpu_intervals": [
+          [
+            0,
+            2
+          ],
+          [
+            8,
+            10
+          ],
+          [
+            19,
+            21
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            8
+          ],
+          [
+            10,
+            19
+          ]
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 0,
+        "urgency": 1,
+        "segments": [
+          4
+        ],
+        "cpu_intervals": [
+          [
+            2,
+            4
+          ],
+          [
+            16,
+            18
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            0,
+            2
+          ],
+          [
+            4,
+            16
+          ]
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 1,
+        "segments": [
+          3
+        ],
+        "cpu_intervals": [
+          [
+            4,
+            6
+          ],
+          [
+            18,
+            19
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            1,
+            4
+          ],
+          [
+            6,
+            18
+          ]
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 1,
+        "urgency": 1,
+        "segments": [
+          2
+        ],
+        "cpu_intervals": [
+          [
+            6,
+            8
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            1,
+            6
+          ]
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 2,
+        "urgency": 1,
+        "segments": [
+          2
+        ],
+        "cpu_intervals": [
+          [
+            10,
+            12
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            2,
+            10
+          ]
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 2,
+        "urgency": 1,
+        "segments": [
+          2
+        ],
+        "cpu_intervals": [
+          [
+            12,
+            14
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            2,
+            12
+          ]
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 3,
+        "urgency": 1,
+        "segments": [
+          1
+        ],
+        "cpu_intervals": [
+          [
+            14,
+            15
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            3,
+            14
+          ]
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 3,
+        "urgency": 1,
+        "segments": [
+          1
+        ],
+        "cpu_intervals": [
+          [
+            15,
+            16
+          ]
+        ],
+        "io_intervals": [],
+        "ready_intervals": [
+          [
+            3,
+            15
+          ]
+        ]
+      }
+    ],
+    "events": [
+      {
+        "t": 0,
+        "kind": "arrival",
+        "pid": "P1"
+      },
+      {
+        "t": 0,
+        "kind": "arrival",
+        "pid": "P2"
+      },
+      {
+        "t": 0,
+        "kind": "dispatch",
+        "pid": "P1",
+        "reason": "score",
+        "level": null,
+        "score": 0.6
+      },
+      {
+        "t": 1,
+        "kind": "arrival",
+        "pid": "P3"
+      },
+      {
+        "t": 1,
+        "kind": "arrival",
+        "pid": "P4"
+      },
+      {
+        "t": 1,
+        "kind": "slice_full",
+        "pid": "P1",
+        "level": null
+      },
+      {
+        "t": 2,
+        "kind": "arrival",
+        "pid": "P5"
+      },
+      {
+        "t": 2,
+        "kind": "arrival",
+        "pid": "P6"
+      },
+      {
+        "t": 2,
+        "kind": "dispatch",
+        "pid": "P2",
+        "reason": "score",
+        "level": null,
+        "score": 0.8
+      },
+      {
+        "t": 3,
+        "kind": "arrival",
+        "pid": "P7"
+      },
+      {
+        "t": 3,
+        "kind": "arrival",
+        "pid": "P8"
+      },
+      {
+        "t": 3,
+        "kind": "slice_full",
+        "pid": "P2",
+        "level": null
+      },
+      {
+        "t": 4,
+        "kind": "dispatch",
+        "pid": "P3",
+        "reason": "score",
+        "level": null,
+        "score": 0.9
+      },
+      {
+        "t": 5,
+        "kind": "slice_full",
+        "pid": "P3",
+        "level": null
+      },
+      {
+        "t": 6,
+        "kind": "dispatch",
+        "pid": "P4",
+        "reason": "score",
+        "level": null,
+        "score": 1.0
+      },
+      {
+        "t": 7,
+        "kind": "finish",
+        "pid": "P4"
+      },
+      {
+        "t": 8,
+        "kind": "dispatch",
+        "pid": "P1",
+        "reason": "score",
+        "level": null,
+        "score": 1.0
+      },
+      {
+        "t": 9,
+        "kind": "slice_full",
+        "pid": "P1",
+        "level": null
+      },
+      {
+        "t": 10,
+        "kind": "dispatch",
+        "pid": "P5",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 11,
+        "kind": "finish",
+        "pid": "P5"
+      },
+      {
+        "t": 12,
+        "kind": "dispatch",
+        "pid": "P6",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 13,
+        "kind": "finish",
+        "pid": "P6"
+      },
+      {
+        "t": 14,
+        "kind": "dispatch",
+        "pid": "P7",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 14,
+        "kind": "finish",
+        "pid": "P7"
+      },
+      {
+        "t": 15,
+        "kind": "dispatch",
+        "pid": "P8",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 15,
+        "kind": "finish",
+        "pid": "P8"
+      },
+      {
+        "t": 16,
+        "kind": "dispatch",
+        "pid": "P2",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 17,
+        "kind": "finish",
+        "pid": "P2"
+      },
+      {
+        "t": 18,
+        "kind": "dispatch",
+        "pid": "P3",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 18,
+        "kind": "finish",
+        "pid": "P3"
+      },
+      {
+        "t": 19,
+        "kind": "dispatch",
+        "pid": "P1",
+        "reason": "protect",
+        "level": null,
+        "score": null
+      },
+      {
+        "t": 20,
+        "kind": "finish",
+        "pid": "P1"
+      }
+    ]
+  }
+]

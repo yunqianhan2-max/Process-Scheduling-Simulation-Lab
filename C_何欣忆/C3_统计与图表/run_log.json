@@ -1,0 +1,51 @@
+{
+  "code_version": "C3-v1-2026-12-02",
+  "unit": "tick",
+  "runs": 9,
+  "handcheck_passed": true,
+  "checks": [
+    {
+      "run_id": "C_AB_weighted_w06",
+      "expected": {
+        "urgent_avg_resp": 0.0,
+        "all_avg_turn": 6.0,
+        "normal_max_cw": 5,
+        "J": 2.8
+      },
+      "actual": {
+        "urgent_avg_resp": 0.0,
+        "all_avg_turn": 6.0,
+        "normal_max_cw": 5,
+        "J": 2.8
+      },
+      "ok": true
+    },
+    {
+      "run_id": "C_AB_weighted_w01",
+      "expected": {
+        "urgent_avg_resp": 0.0,
+        "all_avg_turn": 4.5,
+        "normal_max_cw": 1,
+        "J": 1.55
+      },
+      "actual": {
+        "urgent_avg_resp": 0.0,
+        "all_avg_turn": 4.5,
+        "normal_max_cw": 1,
+        "J": 1.55
+      },
+      "ok": true
+    }
+  ],
+  "all_identity_ok": true,
+  "outputs": [
+    "event_logs.json",
+    "metrics.json",
+    "metrics.csv",
+    "per_process.csv",
+    "gantt_CAB.png",
+    "bars_metrics.png",
+    "trend_urgent_ratio.png"
+  ]
+}
+CSV: ['D:\\DaSanshang\\科创杯\\操作系统大赛\\Process-Scheduling-Simulation-Lab\\C_何欣忆\\C3_统计与图表\\exports\\metrics.csv', 'D:\\DaSanshang\\科创杯\\操作系统大赛\\Process-Scheduling-Simulation-Lab\\C_何欣忆\\C3_统计与图表\\exports\\per_process.csv']
