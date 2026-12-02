@@ -1,2 +1,9 @@
 # Auto detect text files and perform LF normalization
 * text=auto
+
+# Keep C deliverable manifests verifiable across operating systems.
+C_*/**/*.md text eol=lf
+C_*/**/*.py text eol=lf
+C_*/**/*.js text eol=lf
+C_*/**/*.json text eol=lf
+C_*/**/*.csv text eol=lf

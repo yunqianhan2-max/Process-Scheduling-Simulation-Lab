@@ -4,12 +4,12 @@
 C2 经典 MLFQ 独立验算器（何欣忆 / C 组）
 
 用途：独立实现三级 MLFQ，产出可复核的派发轨迹、队列快照与规则验算，
-      交给韩云倩联调、交给李昕洋核对数字。不调用 A 组引擎，不写平台代码。
+      交给韩云倩联调、交给李欣洋核对数字。不调用 A 组引擎，不写平台代码。
 
 规则（按工作台 C2 定案）：
   - 三级 Q0/Q1/Q2，层内配额 2/4/8 tick
   - 累计层内配额：进程在某层累计运行满该层配额才降级；被抢占时保留剩余配额
-  - 高层就绪可抢占：就绪队列最高层严格高于运行进程层级时抢占，被抢占者回本层队尾
+  - 高层就绪可抢占：就绪队列最高层严格高于运行进程层级时抢占，被抢占者回本层队首
   - 周期提升：默认每 20 tick 将全部进程提到 Q0 并清零配额；课堂样例关闭
   - I/O 唤醒：保留层级与剩余配额，连续就绪等待归零
   - 同层 FIFO，按本次入队先后（seq）排序
@@ -154,7 +154,7 @@ def simulate(case, boost=True, boost_period=20, slices=SLICES):
             old["state"] = "ready"
             old["cw"] = 0
             old["last_t"] = t
-            queues[old["level"]].append(old)
+            queues[old["level"]].insert(0, old)
             chosen = queues[hr].pop(0)
             chosen["state"] = "running"
             if chosen["first_run"] is None:

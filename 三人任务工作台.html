@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>三人任务工作台 · 进程调度仿真平台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f5ef;color:#202e2b;font:16px/1.6 "Microsoft YaHei",system-ui,sans-serif}main{max-width:1480px;margin:auto;padding:30px clamp(16px,4vw,68px) 60px}header{background:#163c37;color:#f8faf2;padding:26px clamp(18px,3vw,42px);border-radius:15px}h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3.4vw,48px);line-height:1.28;margin:8px 0}header p{color:#d7e6de}.meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px}.milestones{display:grid;grid-template-columns:repeat(4,1fr);border-bottom:1px solid #bdc7bc;margin-bottom:24px}.milestones div{padding:16px 10px}.milestones strong{display:block;font:600 19px/1.5 Consolas,monospace;color:#1f5346}.toolbar,.head,.controls{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.toolbar{justify-content:space-between;margin:16px 0}button,select,input,textarea{font:inherit;color:inherit}button,select{border:1px solid #aab8ae;background:white;border-radius:6px;padding:6px 10px;cursor:pointer}button.primary{background:#204e43;color:white}.board{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.lane{background:#fff;border:1px solid #c7cfc6;border-radius:10px;overflow:hidden;align-self:start}.laneheader{background:#e6ede4;padding:16px}.laneheader h3{font-size:19px}.laneheader input{margin:8px 0 0;background:#fbfcf8;border:1px solid #aab8ae;border-radius:4px;padding:3px 7px;max-width:100%;width:9em}.laneheader small{margin-left:10px}.task{padding:14px;border-top:1px solid #d9dfd6}.task summary{font-size:16px;font-weight:650;cursor:pointer;margin-top:5px}.task details p{margin-top:8px;font-size:14px}.task details b{color:#28584b}.task textarea{margin-top:4px;width:100%;min-height:48px;border:1px solid #b9c6bd;border-radius:5px;padding:6px}.head{justify-content:space-between;font-size:14px;color:#43564c}.head select{padding:2px 6px;font-size:14px}.head select[data-state="已完成"]{background:#dceee1}.head select[data-state="受阻"]{background:#ffe9d4}.summary{font-weight:600}.note{font-size:14px;color:#4e6057;margin:10px 0}.caption{font-size:14px}.brief{margin-top:22px;border-top:1px solid #b8c5bb;padding-top:12px}.brief summary{cursor:pointer;font-weight:650}.brief p{margin-top:8px}.warn{color:#8a3016}@media(max-width:880px){.board{grid-template-columns:1fr}.milestones{grid-template-columns:1fr 1fr}.milestones div{padding:10px 4px}}@media print{main{padding:0}.controls,.note,button{display:none}.board{display:block}.lane{break-before:page}.task{break-inside:avoid}.laneheader{background:white}.brief{break-before:page}}
+.daily{margin:20px 0;padding:16px;background:#eaf0e8;border-radius:8px}.daily h2{font-size:20px}.daily label{display:block;margin:8px 0}.daily ul{margin:0;padding-left:22px}.daily li{margin:5px 0}.daily a{color:#1c5846;font-weight:650}.steps{border:0;padding:0;margin:12px 0}.steps legend{font-weight:650;color:#28584b}.step{display:flex;align-items:flex-start;gap:7px;padding:5px 0;font-size:14px}.step input{margin-top:4px;flex:none}.step span{flex:1}.step:has(:checked) span{color:#51655a}.task:target{outline:2px solid #437555;outline-offset:-2px}
+</style>
+<main><header><div class="meta"><b>2026 华北区域赛 · 功能挑战赛道 · proj64《课程实践案例》 · B 级 · 教学型</b><span>2026 年 12 月 1—11 日</span></div><h1>三人任务工作台</h1><p>团队自建进程调度仿真教学平台</p><p>课堂问题：两个进程都已就绪，调度器为什么选它？学生先预测，再单步查看就绪队列与派发原因，最后用运行记录核对等待时间。</p></header>
+<section class="milestones" aria-label="关键节点"><div><strong>12 / 05</strong>组内报名目标</div><div><strong>12 / 06</strong>报名截止 · 平台联调</div><div><strong>12 / 08</strong>主实验与机制对照出结果</div><div><strong>12 / 11</strong>初赛作品提交</div></section>
+<details class="brief" open><summary>平台范围与评审验收</summary>
+<p>团队已确认自行模拟进程调度。组长候选版提供 RR 时间片对照、I/O 阻塞与唤醒、MLFQ 抢占三组经典实验，并保留云仓加权对照。课程实验指导书正式名称待补录。</p>
+<p><b>团队集成版 · 12 月 2 日　</b><a href="index.html">打开实验台</a>　<a href="README.md">实验与交接说明</a></p>
+<p>本机断网浏览器已核对回放与导出，9 项引擎测试通过。A1 待补课程出处并三人走读，A3 待核报名回执，A5 待正式冻结权重、统计模块与换机复测，A6 待全组材料、彩排与正式提交。</p>
+<p><b>基础功能完成度　</b>用同一份进程输入运行 RR 和 MLFQ，对照手算时间线检查到达、就绪、运行、阻塞和完成的时刻。（A2、C2、A4）</p>
+<p><b>特色与创新性　</b>用云仓订单的加急与久候解释加权派发。在同一负载的首次分歧处展示候选得分，再用对照数据说明哪类进程受益、代价由谁承担。（B2、B5、C5）</p>
+<p><b>教学实践价值　</b>让首次使用者预测时刻 2 由谁运行，单步验证后改变权重，并用响应时间解释两次结果。交付任务单、样例和复现步骤。（C4、C6）</p>
+<p><b>现场展示与文档规范　</b>在另一台电脑载入样例，现场回放一次调度分歧。文档说明设计、实现与实验结果，并标出对应的代码版本、配置和日志。（A5、B6、A6）</p></details>
+<details class="brief" open><summary>初赛范围与经典算法实验库</summary>
+<p><b>初赛主线　</b>用 RR 说明云仓加权派发改变了哪一次选择，用 MLFQ 比较基于 CPU 使用行为的反馈调度与显式加急、久候调度的指标取舍。正式比较四组：RR、MLFQ、云仓经验权重、云仓冻结权重。优化目标集中在加急响应和久候保护，同时报告全体周转。（A4、B2、B5、C4、C5）</p>
+<p><b>课堂实验库　</b>RR 和 MLFQ 已可运行。主线验证通过且排期允许时，优先补 FCFS，复用长作业先到、短作业后到的课堂样例，对照 FCFS、RR 和 MLFQ；后续可扩展 SJF、SRTF、优先级调度、MLQ 和 HRRN。扩展算法属于教学演示，不占初赛主实验和封版排期。</p>
+<p>扩展算法纳入平台的验收条件为一份可手算的负载、一条可回放的时间线，以及能解释的派发原因。SJF、SRTF、HRRN 要在样例中注明服务时间假设，SRTF 要覆盖到达及唤醒时的抢占检查，优先级调度要标明是否抢占，MLQ 要标明固定分队和队间规则。何欣忆准备样例和预期轨迹，韩云倩按排期复用引擎接入。</p></details>
+<section class="daily"><h2>当天做什么</h2><label>执行日期 <select id="planDay"></select></label><ul id="agenda"></ul></section>
+<div class="toolbar"><div><h2>任务分工</h2><div class="caption" id="counter"></div></div><div class="controls"><label>查看 <select id="filter"><option>全部状态</option><option>待开始</option><option>进行中</option><option>受阻</option><option>已完成</option></select></label><button id="export" class="primary">导出进度副本</button></div></div>
+<p class="note">点击任务名查看交付与验收，三位负责人分别维护状态及交付记录。进度保存在当前浏览器；传给组员时请导出最新副本，由下一位接续更新。</p><p id="notice" class="warn" role="status"></p>
+<section class="board" id="board" aria-label="三人分工"></section>
+<details class="brief" open><summary>模型与实验定案</summary>
+<p><b>云仓映射。</b>订单对应进程，单个拣单工位对应单核 CPU，加急订单对应显式服务等级。S＝wU＋(1−w)min(W/4,1)，U 为紧急标记（0 或 1），W 为累计就绪 tick。等待参考值 4、保护阈值 8 和经验权重 0.6 均为本队实验参数。</p>
+<p><b>派发时刻。</b>时间片为 2 tick，片内到达先入队。先结算完成、阻塞或片满，再接纳同刻到达与唤醒，最后派发。连续就绪达到 8 tick 优先，取其中连续等待最长者；并列按本次入队时刻及编号升序。最长等待仍要实测。策略只读已发生的事件和声明等级。</p>
+<p><b>离线寻优。</b>J＝0.5×紧急平均响应＋0.3×全体平均周转＋0.2×普通任务最大连续就绪等待。每个训练场景含两类进程，各场景等权、越小越好。主实验始终开保护、固定参数；PSO 在训练集选 w，测试前冻结。网格与粒子群分别记录仿真次数、用时和目标值。</p>
+<p><b>第一堂实验。</b>A 紧急，0 到达，需 6 tick；B 普通，1 到达，需 1 tick。人工 w=0.6 时，B 在 6 首次运行；课堂试调 w=0.1 时，B 在 2 首次运行。两组时刻 7 结束，A 周转从 6 变为 7。以上是手算验收值。</p>
+<p><b>首次分歧。</b>RR 与云仓策略固定同一进程输入、2 tick 时间片及派发时机，只改变从就绪队列选人的规则。记录首次选中不同进程的时刻、当时的候选和派发原因。MLFQ 使用自己的层级和抢占规则，在同一批留出负载上比较指标。</p>
+<p><b>机制对照。</b>在同一负载上固定权重，只切换久候保护；再固定开启保护，比较经验权重与训练后冻结的权重。记录紧急任务平均响应、全体平均周转、普通任务最长连续就绪等待，以及场景差值。保留持平和退化结果。w=0、w=1 可帮助课堂理解两个评分项。</p>
+<p><b>实验交付。</b>保存逐步日志、训练与测试配置、种子、代码版本、图表和导出数据，确保离线网页可复现课堂对照及至少一个留出场景。CPU 段长预测留作后续研究。</p>
+<p><b>资料。</b> <a href="https://course.educg.net/pages/contest/contest.jsp?contestCID=0&amp;contestID=0lrg4Bx0dd0&amp;my=false&amp;tabDocID=10661851">华北区域赛章程</a>　<a href="https://www.sciencedirect.com/science/article/pii/S0360835218306119">配送中心优先级调度实地研究</a>　<a href="https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf">OSTEP 调度教材</a>　<a href="https://doi.org/10.1109/ICNN.1995.488968">粒子群原始论文</a></p></details>
+<details id="history" class="brief" hidden><summary>旧版任务进度记录</summary><div id="historyBody"></div></details></main>
+<script type="application/json" id="seed">{"version":2,"copy":"initial","names":{"A":"韩云倩","B":"李欣洋","C":"何欣忆"},"updates":{"A1":{"status":"进行中","steps":{"1":true},"note":"docs/A1.md 已补题面、自行模拟范围、三个经典实验及接口核验。待补校内实验指导书出处、三人走读和账号内要求。"},"A2":{"status":"已完成","steps":{"0":true,"1":true,"2":true},"note":"engine.js、verify.cjs 与 README.md 已交付。RR、I/O 及空闲日志通过手算和自动测试。"},"A3":{"status":"进行中","note":"README.md 已列三人名单、赛题、报名材料及核对分工。队伍账号状态和回执待核。"},"A4":{"status":"已完成","steps":{"0":true,"1":true,"2":true},"note":"三类策略的联调实现已接入同一引擎。断网浏览器已验证双轴、共享游标、时刻 2 的 MLFQ 层级与加权得分；正式组员策略仍需合并核对。"},"A5":{"status":"进行中","steps":{"0":true},"note":"离线演示、冻结配置导入和回放已可用。C3 样例图表已入 main，待真实日志对接、B4 冻结权重及换机复测。"},"A6":{"status":"进行中","steps":{"0":true},"note":"现阶段源码、设计与验收说明、样例、测试已整理为组长候选包。待组员交付、全组封版、换机彩排和正式提交回执。"},"B2":{"status":"已完成","steps":{"0":true,"1":true,"2":true},"note":"已交付左右独立的久候保护开关与同权重对照预设。边界 7/8/9 tick、并列裁决及 I/O 唤醒后等待重置已用引擎回归验证。w=1、时间片 2 时，B 首次运行分别为 8 和 12。"},"B1":{"status":"已完成","steps":{"0":true,"1":true,"2":true},"note":"Python 评分函数已入 src/b_sched，手算、A1 字段和 C1 交叉核对已验收。"},"C1":{"status":"已完成","steps":{"0":true,"1":true,"2":true},"note":"课堂、训练、留出集及 B1 交叉核对记录已入 main。"},"C2":{"status":"已完成","steps":{"0":true,"1":true,"2":true},"note":"五场景六组配置已与主引擎核对；高层抢占恢复到原层队首。"},"C3":{"status":"已完成","steps":{"0":true,"1":true,"2":true},"note":"样例日志、统计脚本、CSV、JSON 及三类图已入 main。C4 接主引擎真实日志。"}}}</script>
+<script>
+"use strict";
+const roles=["组长 · 仿真引擎与平台集成","加权调度与仿生寻优","经典基线、实验与教学验证"];
+const tasks=[
+["A1", 2, "补齐课程实践来源与平台接口", "把已定赛题 proj64《课程实践案例》和老师的自建平台要求补入选题记录，写明作品承接本校哪项调度实验、学生在哪一步需要帮助。", "列出课程实验名称、平台自研模块及环境核对结果；三人用现有 A/B 样例走读一次派发记录和指标。"],
+["A2", 3, "交付单核引擎和 RR", "用离线 JavaScript 推进 CPU 与 I/O 事件。分离引擎输入和策略可读字段，RR 取 2 tick。", "李欣洋能接入评分函数；何欣忆能核对空闲、到达、阻塞和完成的轨迹。"],
+["A3", 5, "完成队伍报名", "核对三名队员、指导教师、题目与材料，预留一天处理报名。", "确认报名状态，登记回执位置。官方报名截止为 12 月 6 日。"],
+["A4", 6, "接通三类策略与单步回放", "在同一单核引擎接入三级 MLFQ、RR 和加权派发，由各侧同源事件记录驱动时间轴、队列及派发原因。", "用 A、B 样例在时刻 2 暂停；MLFQ 显示候选层级，加权策略显示两项分数与胜出原因。"],
+["A5", 9, "交付离线实验界面", "合并正式策略、久候保护开关、冻结权重与何欣忆的统计导出，完成 RR 与云仓首次分歧的现场回放。", "换机离线运行，PNG、CSV、JSON 能打开；从 JSON 重跑可复现时间轴、权重和保护开关。"],
+["A6", 11, "封版与初赛提交", "10 日组织全组合并、换机复测和彩排；11 日按区域赛要求交现阶段源码与设计实现文档，并核对指定托管平台。", "登记版本、提交时间和回执；原始数据、复现说明、课件及演示材料与该版本对应。"],
+["B1", 2, "交付评分规则和手算轨迹", "定义服务等级、累计就绪等待、连续就绪等待和同分规则；为 A、B 手算 w=0.6 与 0.1 的轨迹。", "交给韩云倩可调用接口，给何欣忆逐步预期；两组 B 的响应分别为 5 和 1 tick。"],
+["B2", 4, "实现加权派发与久候保护", "沿用 RR 的 2 tick 时间片与派发时机，按加权得分选人。开启保护时，连续就绪满 8 tick 的候选优先，取连续等待最长者。同分按本次入队先后、编号升序。", "提供可复现的保护开关，测试连续急任务到达、多任务同时触发及 I/O 唤醒；日志标明常规评分或保护派发。"],
+["B3", 5, "实现粒子群与网格校核", "在固定训练集上离线优化一个权重。经验值 0.6；网格步长 0.05；粒子群 12 个粒子、20 轮、5 个固定种子。", "同一种子可复跑；输出每轮最优代价、仿真次数和实际耗时；测试集未参与选参。"],
+["B4", 7, "冻结权重并交接配置", "在训练集按约定代价选权重；同代价取实际评估过的较小 w。将配置、训练记录与网格结果交给何欣忆。", "版本含训练场景、种子、J 分项和 w；韩云倩可载入冻结值回放。"],
+["B5", 8, "解释首次分歧和指标取舍", "用 RR 对照定位加权派发的首次分歧，用 MLFQ 对照解释三项指标的取舍，再核对保护开关与权重变化各自带来的影响。", "交一例可复核的事件链与指标差值；平局、退化及超出 8 tick 后才获派的情况按实记录。"],
+["B6", 10, "交付算法说明与代码", "写清业务映射、可见信息、事件顺序、搜索预算和边界；复核图表里的策略配置。", "从报告任一对照数值可找到场景、权重和日志。"],
+["C1", 2, "设计课堂样例与测试负载", "准备手算双进程、长短混合、急任务突发、I/O 唤醒和持续高压场景；训练、留出测试使用不同实例。", "交付固定输入、种子及手算答案；标记训练、测试和课堂用途。"],
+["C2", 4, "实现经典 MLFQ 并独立验算", "三级时间片 2/4/8 tick，累计层内配额，高层就绪可抢占；默认每 20 tick 提升，手算例关闭提升。", "与韩云倩联调；验证降级、提升和唤醒，逐进程验证周转等于 CPU、阻塞与就绪时间之和。"],
+["C3", 5, "实现统计与可导出图表", "从事件计算逐进程响应、周转和连续就绪等待，制作甘特图、并列柱状图、负载折线及 PNG、CSV、JSON 输出。", "一条轨迹手算和导出值相符；横轴、样本数、单位、参数及策略版本可查。"],
+["C4", 7, "准备批量对照与课堂任务单", "同输入试跑 RR、MLFQ、云仓经验权重、云仓冻结权重；为保护开关和权重选择分别准备对照配置。", "学生可在时刻 2 预测、单步解释，再用 CSV 核查。正式留出测试使用冻结配置。"],
+["C5", 8, "运行独立测试并生成结果", "对同一留出负载运行四组主实验及机制对照，记录各类任务样本量、三项指标、J 和逐场景差值。", "交真实 CSV、图和日志。按同一场景配对计算差值，纳入持平与退化结果。"],
+["C6", 10, "交付可复现实验与课堂演示", "组织首次使用者做预测、解释、改参和导出；整理任务单、报告图、演示提纲与录屏。", "韩云倩用交付包在另一台电脑复现，李欣洋核查数字；记录试用者解释及遇到的问题。"]
+],states=["待开始","进行中","受阻","已完成"];
+const workDetails = {
+  A1: {"input":"proj64 题面截图、项目 docs/A1.md 与 examples/classroom-ab.json","handoff":"交李欣洋、何欣忆更新后的选题记录及核对过的接口样例。","steps":[[1,"将 proj64 题面位置记入选题记录，在报名入口核对运行环境、提交材料和截止时间。"],[1,"打开已有 A/B 样例，核对输入字段与时刻 2 的派发记录，区分引擎私有的剩余段长与策略可读的就绪等待。"],[2,"和两位成员走读一次事件顺序，定下进程编号、时间单位、事件原因及规则版本。"],[1,"记录已确认的自行模拟范围、自研模块与教学难点，并从本校实验指导书补录正式实验名称和出处。"]]},
+  A2: {"input":"A1 的事件样例；C1 的课堂进程表","handoff":"把可直接调用的仿真入口、样例运行命令和日志交给两位成员。","steps":[[2,"从空 CPU 开始逐 tick 推进，记录到达、首次派发、片满和结束；先跑通单个纯 CPU 作业。"],[3,"接入阻塞和唤醒：一个进程在 0 到达、段长为 [1,2,1]，应在 1 阻塞、3 唤醒、4 完成。"],[3,"加入 RR；用课堂 A、B 检查 B 在 [2,3) 运行。把日志与空闲区间交给何欣忆核对。"]]},
+  A3: {"input":"题号、三人报名资料、指导教师信息","handoff":"韩云倩在备注登记报名状态及回执位置，供全组核对。","steps":[[3,"在报名系统逐项对照资料清单，列出缺件、所属人员和补交时间。"],[4,"核对姓名顺序、学校、题目和指导教师，再按系统要求准备材料。"],[5,"办理报名并回查系统状态；若需补件，把缺项和处理人记在本卡，6 日截止前复核。"]]},
+  A4: {"input":"A2 的引擎、B2 的加权策略、C2 的 MLFQ","handoff":"交给何欣忆一个能用真实事件播放的页面，交给李欣洋决策日志。","steps":[[4,"用同一进程输入运行三种策略，统一事件中的时刻、进程编号和原因字段。"],[5,"实现一个共用游标，同时刷新就绪队列、CPU、阻塞区和两条时间轴。"],[6,"单步停在时刻 2，对照 MLFQ 的层级和加权策略的候选得分，核查前进一步与回看时的记录。"]]},
+  A5: {"input":"A4 的回放页、B2 的保护开关、B4 的冻结权重与 C3 的图表导出","handoff":"交全组离线候选版、打开方法及能复现 RR 与云仓首次分歧的 JSON。","steps":[[7,"打通载入、编辑、开始、暂停、单步、复位；分别输入重复编号和负段长，检查错误能定位到输入行。"],[8,"接入正式策略、保护开关、冻结权重与结果导出，用同一运行标识关联图表、CSV、JSON 和策略版本，并记录权重与开关状态。"],[9,"在另一台电脑断网运行，导出后重新载入，逐项比对首次分歧时刻、B 的响应及总结束时刻。"]]},
+  A6: {"input":"A5 候选版、B6 算法说明、C6 实验包及赛题提交清单","handoff":"交指定平台；团队留存提交版本、时间、材料列表及回执。","steps":[[9,"按报名题面列出必交项，把源码、设计文档和演示资源对应到实际文件。"],[10,"组织换机彩排，复现一个手算场景和一个留出场景；记录最终版本及仍需说明的限制。"],[11,"按赛区要求提交并回查平台显示的版本和接收状态，登记回执位置。"]]},
+  B1: {"input":"题目用语、A1 字段草案；手算可以先开始","handoff":"交韩云倩候选字段与决策返回值，交何欣忆手算表。","steps":[[1,"列出 U、累计 W、本次连续等待、入队时刻；用一次阻塞再唤醒说明两个等待量何时累计或重置。"],[1,"写出时刻 2 的四个得分：w=0.6 时 A/B 为 0.60/0.10，w=0.1 时为 0.10/0.225。"],[2,"推演到时刻 7，标记每次片满、首次运行和完成，与何欣忆独立答案交叉核对。"]]},
+  B2: {"input":"B1 评分接口和 A1 事件顺序","handoff":"给韩云倩可接入的派发函数及保护开关，给何欣忆输入、预期胜者和原因。","steps":[[2,"保持 RR 的 2 tick 派发条件，实现常规评分与同分裁决，检查空队列、单候选及同分同刻入队。"],[3,"构造连续等待分别为 7、8、9 tick 的候选，核对保护资格边界和最长者优先；固定权重关闭保护，验证恢复常规评分。"],[4,"回放一次阻塞唤醒，确认连续就绪等待重新计时；日志记录候选得分、保护配置和最终胜者。"]]},
+  B3: {"input":"B2 策略、A2 引擎、C1 的训练集；统计先用手算表核对","handoff":"交五个种子、训练输入清单、搜索入口和一份搜索日志。","steps":[[3,"逐场景计算 J 的三个分项，校对单位和平均方法；场景必须同时含普通与紧急进程。"],[4,"枚举 0 到 1 的 21 个网格点，保存每个 w 的代价，再验证同输入重复运行得到同一结果。"],[5,"用 12 个粒子跑 20 轮、5 个固定种子；记录最佳值、实际评估次数和耗时，同一种子复跑一次。"]]},
+  B4: {"input":"B3 搜索入口和训练场景清单","handoff":"交韩云倩可加载配置，交何欣忆权重、搜索记录及版本。","steps":[[6,"仅在训练实例上汇总各次搜索结果，核对边界、并列解及三个代价分项。"],[6,"对照网格最低代价与粒子群结果，列出对应 w、仿真次数和耗时。"],[7,"按训练代价锁定粒子群实际评估过的 w，同代价取较小值；请两位接收者复跑一个训练实例。"]]},
+  B5: {"input":"B4 冻结配置和 C5 首批留出输出","handoff":"交两位组员可回放的首次分歧记录，以及能追溯到场景、事件和配置的指标解释。","steps":[[7,"准备记录场景号、策略配置、指标差值、首次分歧时刻、候选和派发原因。"],[8,"回查 RR 和云仓首次选中不同进程的时刻；用同一场景对照 MLFQ，注明哪些指标改善、持平或退化。"],[8,"固定权重核对保护开关的影响，开启保护后再核对换权重的影响；在高压场景记录保护触发到实际派发的间隔。"]]},
+  B6: {"input":"B5 案例、B3 搜索日志和 C5 图表","handoff":"将算法章节、配置索引与可复跑命令交韩云倩并请何欣忆核图。","steps":[[9,"写清评分、片满派发、保护和平分规则，附一段能手算的带时刻日志。"],[9,"用真实搜索记录补充网格比较、训练成本和退化场景，区分手算与测试结果。"],[10,"从报告抽一个数，沿图、CSV、配置追溯到运行日志，登记复核版本。"]]},
+  C1: {"input":"设计稿中的课堂 A、B；先手算，再与 B1 对表","handoff":"把课堂输入交韩云倩、训练输入交李欣洋，另存留出集清单。","steps":[[1,"独立画出两组 w 的 A、B 时间线，写下各自的响应、周转及结束时刻。"],[1,"为长短混合、急单突发、I/O 唤醒、高压等待各写一个预期能观察到的现象。"],[2,"生成固定训练和留出实例，检查编号、段长、到达时刻、两类样本数及种子，标明数据用途。"]]},
+  C2: {"input":"A1 事件格式；A2 完成前可用手工事件测试","handoff":"交韩云倩 MLFQ 策略、队列快照及预期轨迹。","steps":[[2,"实现 Q0/Q1/Q2 入队与 2/4/8 配额；用单长任务观察用满配额后逐层降级。"],[3,"测试高层抢占与 I/O 唤醒；核对被抢占进程的剩余配额和累计 CPU 段。"],[4,"用跨时刻 20 的场景检验提升；在关闭提升的课堂样例核对 B 首次运行于 2、完成于 3。"]]},
+  C3: {"input":"A1 的事件样例及 A2 的引擎日志","handoff":"交韩云倩图表与导出入口，交李欣洋经手算验证的统计结果。","steps":[[3,"计算首次派发减到达、完成减到达、最长连续就绪等待；用含 I/O 的进程核对各状态用时之和。"],[4,"用样例日志绘制甘特图和指标柱状图，折线图接收一系列负载结果；标出单位、策略及样本数。"],[5,"导出并打开 PNG、CSV 和 JSON，把同一进程在三份输出中的时刻和指标对齐。"]]},
+  C4: {"input":"A4 三策略入口、B2 的保护开关、B3 搜索接口与 C1 场景清单","handoff":"交全组批跑入口、对照配置与课堂任务单；正式留出测试使用 B4 的冻结权重。","steps":[[5,"用课堂输入试跑四组接口，调试阶段给寻优组用显式标注的临时权重。"],[6,"让学生先预测时刻 2 的胜者，再单步解释，以 CSV 核对 B 响应的差值。"],[7,"接入冻结配置，核对 RR 和云仓同用 2 tick 时间片、云仓主实验均开保护。建立固定权重切换保护和固定开启保护切换权重的对照配置。"]]},
+  C5: {"input":"B4 冻结权重、C4 批跑入口和独立留出集","handoff":"交李欣洋原始事件用于解释，交韩云倩可重画的 CSV 和结果图。","steps":[[7,"固定策略清单、场景号、种子和结果命名，挑一个课堂样例预检统计列。"],[8,"每个留出实例运行四组主实验，同一负载复用 C4 的配置做机制对照，导出样本数、三项指标、J 和配对差值。"],[8,"绘制配对差值及紧急比例趋势图，趋势实验固定其他生成参数。保留持平与退化场景，将图表对应的日志交李欣洋。"]]},
+  C6: {"input":"C5 实测图表和 A5 离线候选版","handoff":"交韩云倩课堂任务单、复现步骤、报告配图和演示录屏。","steps":[[9,"请首次使用者预测、暂停、解释、改权重、导出，记录在哪一步需要提示。"],[10,"用同一版本重录演示，展示时刻 2 的分歧、久候保护与一次独立测试结果。"],[10,"让韩云倩照复现步骤换机运行，李欣洋逐项核对图表数值，将发现的问题及处理结果记入备注。"]]}
+};
+const seed=JSON.parse(document.getElementById("seed").textContent), key="os-cloud-scheduling-dec2026-v2-"+seed.copy;
+let data=structuredClone(seed);
+const notice=document.getElementById("notice");
+try{const saved=localStorage.getItem(key);if(saved){const x=JSON.parse(saved);if(x.version===2&&x.names&&x.updates)data=x}}catch{notice.textContent="浏览器存储不可用时，请导出进度副本保存。"}
+// Fill newly delivered records while respecting the team's saved notes, states and checkbox overrides.
+if(seed.copy==="initial"){
+ for(const [id,defaults] of Object.entries(seed.updates)){
+  const saved=data.updates[id];
+  data.updates[id]={...defaults,...saved,steps:{...defaults.steps,...saved?.steps}};
+ }
+}
+// Keep previous progress with its original task descriptions.
+if(seed.copy==="initial" && !data.history){
+ try {
+  const old=JSON.parse(localStorage.getItem("os-cloud-scheduling-dec2026-v1-initial"));
+  if(old?.version===1 && old.updates){
+   const titles={"A1": "确认题名与初赛范围", "A2": "交付最小仿真引擎", "A3": "完成队伍报名", "A4": "跑通分级与预测联调", "A5": "完成可操作的仿真平台", "A6": "封版与正式提交", "B1": "定义云仓因素与分级规则", "B2": "实现人工权重基线", "B3": "确定搜索与评价口径", "B4": "在开发负载上搜索权重", "B5": "完成分级权重对照实验", "B6": "交付规则与寻优报告", "C1": "定义负载与预测标签", "C2": "建立同级调度对照", "C3": "交付轻量预测接口", "C4": "接入同级预测排序", "C5": "完成预测收益对照实验", "C6": "交付实验包与演示材料"};
+   data.history=Object.entries(old.updates).map(([id,entry])=>[id,titles[id]||id,entry.status||states[0],entry.note||""]);
+   for(const id of ["A3","A5","A6"]) if(old.updates[id] && !localStorage.getItem(key)) data.updates[id]={...data.updates[id],...old.updates[id]};
+   save();
+  }
+ }catch{notice.textContent="如需查看旧进度，可打开此前导出的副本。"}
+}
+// Also normalize the previous spelling in saved notes and imported history.
+const savedText=JSON.stringify(data);
+const correctedText=savedText.replaceAll("李\u6615洋","李欣洋");
+if(correctedText!==savedText){data=JSON.parse(correctedText);save()}
+if(data.history?.length){
+ document.getElementById("history").hidden=false;
+ for(const record of data.history) document.getElementById("historyBody").append(make("p",record.filter(Boolean).join("　")));
+}
+function save(){try{localStorage.setItem(key,JSON.stringify(data))}catch{notice.textContent="当前更改仅在页面中，请导出副本保存。"}}
+function make(tag,txt,cls){const n=document.createElement(tag);if(txt!==undefined)n.textContent=txt;if(cls)n.className=cls;return n}
+function state(id){return data.updates[id]?.status||states[0]}
+const board=document.getElementById("board"),filter=document.getElementById("filter");
+function refresh(){const done=tasks.filter(t=>state(t[0])===states[3]).length;
+ document.getElementById("counter").textContent="已完成 "+done+" / "+tasks.length+" 项";
+ for(const el of board.querySelectorAll(".task"))el.hidden=filter.value!=="全部状态"&&state(el.dataset.id)!==filter.value;
+ for(const group of board.children){const items=[...group.querySelectorAll(".task")];group.querySelector("small").textContent=items.filter(el=>state(el.dataset.id)===states[3]).length+" / "+items.length+" 完成";group.querySelector(".empty").hidden=items.some(el=>!el.hidden);}
+}
+roles.forEach((role,i)=>{const code="ABC"[i],lane=make("section",undefined,"lane"),top=make("div",undefined,"laneheader");
+ top.append(make("h3",code+" · "+role));const person=make("input");person.setAttribute("aria-label",role+"负责人姓名");person.placeholder="填写负责人姓名";person.maxLength=40;person.value=data.names[code]||"";
+ person.oninput=()=>{data.names[code]=person.value;save();renderAgenda()};top.append(person,make("small"));lane.append(top);
+ for(const [id,day,title,action,accept] of tasks.filter(t=>t[0][0]===code)){
+ const row=make("article",undefined,"task");row.dataset.id=id;row.id="task-"+id;const h=make("div",undefined,"head"),sel=make("select");
+ sel.setAttribute("aria-label",title+"状态");for(const s of states)sel.append(make("option",s));sel.value=state(id);sel.dataset.state=sel.value;
+ function update(patch){data.updates[id]=Object.assign({},data.updates[id],patch);save()}
+ sel.onchange=()=>{update({status:sel.value});sel.dataset.state=sel.value;refresh()};
+ h.append(make("span",id+"　截至 12 月 "+day+" 日"),sel);const d=make("details");d.open=id.endsWith("1");d.append(make("summary",title));
+ const detail=workDetails[id];
+ function paragraph(label,body){const p=make("p");p.append(make("b",label),document.createTextNode(body));d.append(p)}
+ paragraph("任务　",action);paragraph("开工输入　",detail.input);
+ const steps=make("fieldset",undefined,"steps"),legend=make("legend");
+ steps.append(legend);
+ function stepCount(){legend.textContent="执行步骤　"+steps.querySelectorAll("input:checked").length+" / "+detail.steps.length}
+ detail.steps.forEach(([when,instruction],i)=>{
+  const label=make("label",undefined,"step"),box=make("input");box.type="checkbox";
+  box.checked=!!data.updates[id]?.steps?.[i];
+  box.onchange=()=>{
+   update({steps:{...data.updates[id]?.steps,[i]:box.checked}});
+   stepCount();renderAgenda();
+  };
+  label.append(box,make("span","12/"+when+"　"+instruction));steps.append(label);
+ });
+ stepCount();d.append(steps);paragraph("交给谁　",detail.handoff);paragraph("验收　",accept);
+ const label=make("label");label.append(make("span","进度与交付记录","caption"));const field=make("textarea");field.value=data.updates[id]?.note||"";field.setAttribute("aria-label",title+"进度记录");field.oninput=()=>update({note:field.value});label.append(field);d.append(label);row.append(h,d);lane.append(row)}
+ lane.append(make("p","此状态下暂无任务。","empty task-message"));board.append(lane)
+});filter.onchange=refresh;refresh();
+const planDay=document.getElementById("planDay"),agenda=document.getElementById("agenda");
+for(let day=1;day<=11;day++)planDay.add(new Option("12 月 "+day+" 日",String(day)));
+const dateParts=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Shanghai",year:"numeric",month:"2-digit",day:"2-digit"}).formatToParts(new Date());
+const today=Object.fromEntries(dateParts.map(part=>[part.type,part.value]));
+planDay.value=today.year==="2026" && today.month==="12" && Number(today.day)<=11?String(Number(today.day)):"1";
+function renderAgenda(){
+ agenda.replaceChildren();
+ for(const [id,,title] of tasks){
+  const lines=workDetails[id].steps;
+  const due=lines.flatMap(([day,instruction],i)=>day===Number(planDay.value)?[(data.updates[id]?.steps?.[i]?"✓ ":"")+instruction]:[]);
+  if(!due.length)continue;
+  const li=make("li"),link=make("a",(data.names[id[0]]||id[0])+" · "+id+" "+title);
+  link.href="#task-"+id;
+  link.onclick=()=>{filter.value="全部状态";refresh();document.getElementById("task-"+id).querySelector("details").open=true};
+  li.append(link,document.createTextNode("　"+due.join("　")));agenda.append(li);
+ }
+}
+planDay.onchange=renderAgenda;renderAgenda();
+document.getElementById("export").onclick=()=>{
+ const copy=document.documentElement.cloneNode(true);copy.querySelector("#board").replaceChildren();copy.querySelector("#historyBody").replaceChildren();copy.querySelector("#notice").textContent="";copy.querySelector("#counter").textContent="";
+ copy.querySelector("#planDay").replaceChildren();copy.querySelector("#agenda").replaceChildren();
+ const snapshot={...data,copy:Date.now().toString(36)+"-"+Math.random().toString(36).slice(2,8)};
+ copy.querySelector("#seed").textContent=JSON.stringify(snapshot).replace(/</g,"\\u003c");
+ const url=URL.createObjectURL(new Blob(["<!doctype html>\n",copy.outerHTML],{type:"text/html;charset=utf-8"}));const link=make("a");link.href=url;link.download="三人任务工作台-"+snapshot.copy+".html";link.click();setTimeout(()=>URL.revokeObjectURL(url),5000)
+};
+</script></html>

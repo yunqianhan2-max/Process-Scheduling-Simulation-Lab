@@ -175,7 +175,7 @@ def generate_log(case, strategy="weighted", w=0.6, protect=True, boost=True,
                 old["ready_since"] = t
                 old["last_t"] = t
                 old["cw"] = 0
-                queues[old["level"]].append(old)
+                queues[old["level"]].insert(0, old)
                 emit("preempt", old["pid"], level=old["level"],
                      quota_left=slices[old["level"]] - old["quota_used"])
                 chosen = queues[hr].pop(0)

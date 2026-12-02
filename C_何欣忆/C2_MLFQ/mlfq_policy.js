@@ -5,7 +5,7 @@
  * 时钟推进、CPU/I/O 段结算、进程状态由引擎负责。策略不读取剩余段长。
  *
  * 规则：Q0/Q1/Q2 配额 2/4/8；累计层内配额满额才降级；高层就绪可抢占，
- *       被抢占者回本层队尾且保留剩余配额；默认每 20 tick 提升；I/O 唤醒
+ *       被抢占者回本层队首且保留剩余配额；默认每 20 tick 提升；I/O 唤醒
  *       保留层级与配额；同层 FIFO。
  *
  * 引擎调用时序（与工作台事件顺序一致）：
@@ -129,7 +129,7 @@ function createPolicy(options) {
 
   function pick(runningPid, reason) {
     const hr = highestReady();
-    if (hr === null) return null;
+    if (hr === null || (runningPid != null && hr >= ensure(runningPid).level)) return null;
     const next = queues[hr].shift();
 
     const result = { pid: next, reason: reason || '空闲派发', level: hr };
@@ -137,12 +137,12 @@ function createPolicy(options) {
     if (runningPid && runningPid !== next) {
       const runningLevel = ensure(runningPid).level;
       if (hr < runningLevel) {
-        // 高层抢占：被抢占者回本层队尾，保留剩余配额
+        // 高层抢占：被抢占者回本层队首，保留剩余配额
         const m = ensure(runningPid);
         result.preempted = runningPid;
         result.preemptedLevel = runningLevel;
         result.preemptedQuotaLeft = SLICES[runningLevel] - m.quotaUsed;
-        queues[runningLevel].push(runningPid);
+        queues[runningLevel].unshift(runningPid);
         result.reason = '高层抢占';
       }
     }

@@ -1,0 +1,141 @@
+{
+  "ruleVersion": "weighted-v1",
+  "scenarioId": "classroom-ab",
+  "config": {
+    "cores": 1,
+    "contextSwitchTicks": 0,
+    "quantum": 2,
+    "waitReference": 4,
+    "protectionThreshold": 8
+  },
+  "processes": [
+    {
+      "id": "A",
+      "arrival": 0,
+      "urgent": 1,
+      "bursts": [6]
+    },
+    {
+      "id": "B",
+      "arrival": 1,
+      "urgent": 0,
+      "bursts": [1]
+    }
+  ],
+  "cases": [
+    {
+      "weight": 0.6,
+      "dispatchAt2": {
+        "tick": 2,
+        "type": "dispatch",
+        "trigger": "quantumExpired",
+        "previous": "A",
+        "candidates": [
+          {
+            "id": "B",
+            "urgent": 0,
+            "readySince": 1,
+            "readyTotal": 1,
+            "readyStreak": 1
+          },
+          {
+            "id": "A",
+            "urgent": 1,
+            "readySince": 2,
+            "readyTotal": 0,
+            "readyStreak": 0
+          }
+        ],
+        "scores": {
+          "B": 0.1,
+          "A": 0.6
+        },
+        "protectedIds": [],
+        "reason": "highestScore",
+        "selected": "A"
+      },
+      "timeline": [
+        [0, 2, "A"],
+        [2, 4, "A"],
+        [4, 6, "A"],
+        [6, 7, "B"]
+      ],
+      "metrics": {
+        "A": {
+          "firstRun": 0,
+          "finish": 6,
+          "response": 0,
+          "turnaround": 6,
+          "maxReadyStreak": 0
+        },
+        "B": {
+          "firstRun": 6,
+          "finish": 7,
+          "response": 5,
+          "turnaround": 6,
+          "maxReadyStreak": 5
+        },
+        "urgentMeanResponse": 0,
+        "meanTurnaround": 6,
+        "normalMaxReadyStreak": 5
+      }
+    },
+    {
+      "weight": 0.1,
+      "dispatchAt2": {
+        "tick": 2,
+        "type": "dispatch",
+        "trigger": "quantumExpired",
+        "previous": "A",
+        "candidates": [
+          {
+            "id": "B",
+            "urgent": 0,
+            "readySince": 1,
+            "readyTotal": 1,
+            "readyStreak": 1
+          },
+          {
+            "id": "A",
+            "urgent": 1,
+            "readySince": 2,
+            "readyTotal": 0,
+            "readyStreak": 0
+          }
+        ],
+        "scores": {
+          "B": 0.225,
+          "A": 0.1
+        },
+        "protectedIds": [],
+        "reason": "highestScore",
+        "selected": "B"
+      },
+      "timeline": [
+        [0, 2, "A"],
+        [2, 3, "B"],
+        [3, 5, "A"],
+        [5, 7, "A"]
+      ],
+      "metrics": {
+        "A": {
+          "firstRun": 0,
+          "finish": 7,
+          "response": 0,
+          "turnaround": 7,
+          "maxReadyStreak": 1
+        },
+        "B": {
+          "firstRun": 2,
+          "finish": 3,
+          "response": 1,
+          "turnaround": 2,
+          "maxReadyStreak": 1
+        },
+        "urgentMeanResponse": 0,
+        "meanTurnaround": 4.5,
+        "normalMaxReadyStreak": 1
+      }
+    }
+  ]
+}

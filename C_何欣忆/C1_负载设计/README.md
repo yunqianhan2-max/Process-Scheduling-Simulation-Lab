@@ -81,7 +81,7 @@ python handcheck.py > handcheck_results.json
 | 用途 | 场景 | 种子 | 说明 |
 |---|---|---|---|
 | 课堂 classroom | `C_AB` | 20261201 | 手算与单步讲解 |
-| 训练 train | `T_mixed`, `T_burst`, `T_io`, `T_pressure` | 20261202 | 交李昕洋做 PSO / 网格寻优 |
+| 训练 train | `T_mixed`, `T_burst`, `T_io`, `T_pressure` | 20261202 | 交李欣洋做 PSO / 网格寻优 |
 | 留出 holdout | `H_mixed`, `H_burst`, `H_io`, `H_pressure` | 20261203 | C 组独立评测，选参前不得使用 |
 | 趋势 scan | `S_r0`, `S_r25`, `S_r50`, `S_r75`, `S_r100` | 20261204 | 固定到达与段长，只改紧急比例 |
 | 机制 mechanism | `C_AB_mech`, `H_pressure_mech` | 20261205 | 端点权重与关闭保护 |
@@ -124,7 +124,7 @@ python handcheck.py > handcheck_results.json
 ## 6. 给组员的交接
 
 - **韩云倩（A）**：`C_AB` 输入可直接用于时刻 2 的单步回放；时刻 2 的两组得分见 1.1 / 1.2，可用来核对界面显示的两项分数与胜出原因。
-- **李昕洋（B）**：训练集为 `T_*` 四个场景，种子 20261202；J 的三个分项算法与 `handcheck.py` 一致，可用于核对你的代价函数。留出集 `H_*` 在权重冻结前不要打开。
+- **李欣洋（B）**：训练集为 `T_*` 四个场景，种子 20261202；J 的三个分项算法与 `handcheck.py` 一致，可用于核对你的代价函数。留出集 `H_*` 在权重冻结前不要打开。
 
 ## 7. 已知限制
 

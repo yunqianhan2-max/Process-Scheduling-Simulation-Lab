@@ -1,0 +1,396 @@
+{
+  "format": "schedule-replay-1",
+  "engine": "single-core-1.0",
+  "runId": "single-core-1.0-666f4226",
+  "settings": {
+    "processes": [
+      {
+        "id": "A",
+        "arrival": 0,
+        "bursts": [
+          6
+        ],
+        "urgent": 1
+      },
+      {
+        "id": "B",
+        "arrival": 1,
+        "bursts": [
+          1
+        ],
+        "urgent": 0
+      }
+    ],
+    "policies": [
+      "MLFQ",
+      "加权"
+    ],
+    "quanta": [
+      2,
+      2
+    ],
+    "boost": 0,
+    "source": "manual",
+    "weight": 0.6,
+    "frozen": null
+  },
+  "tick": 2,
+  "runs": [
+    {
+      "config": {
+        "policy": "MLFQ",
+        "quantum": 2,
+        "boost": 0,
+        "weight": 0.6
+      },
+      "timeline": [
+        [
+          0,
+          2,
+          "A"
+        ],
+        [
+          2,
+          3,
+          "B"
+        ],
+        [
+          3,
+          7,
+          "A"
+        ]
+      ],
+      "events": [
+        {
+          "tick": 0,
+          "type": "arrival",
+          "id": "A"
+        },
+        {
+          "tick": 0,
+          "type": "dispatch",
+          "previous": null,
+          "trigger": "idle",
+          "candidates": [
+            {
+              "id": "A",
+              "urgent": 1,
+              "level": 0,
+              "readySince": 0,
+              "readyStreak": 0,
+              "readyTotal": 0
+            }
+          ],
+          "selected": "A",
+          "reason": "highestQueue"
+        },
+        {
+          "tick": 1,
+          "type": "arrival",
+          "id": "B"
+        },
+        {
+          "tick": 2,
+          "type": "quantumExpired",
+          "id": "A"
+        },
+        {
+          "tick": 2,
+          "type": "dispatch",
+          "previous": "A",
+          "trigger": "quantumExpired",
+          "candidates": [
+            {
+              "id": "B",
+              "urgent": 0,
+              "level": 0,
+              "readySince": 1,
+              "readyStreak": 1,
+              "readyTotal": 1
+            },
+            {
+              "id": "A",
+              "urgent": 1,
+              "level": 1,
+              "readySince": 2,
+              "readyStreak": 0,
+              "readyTotal": 0
+            }
+          ],
+          "selected": "B",
+          "reason": "highestQueue"
+        },
+        {
+          "tick": 3,
+          "type": "complete",
+          "id": "B"
+        },
+        {
+          "tick": 3,
+          "type": "dispatch",
+          "previous": "B",
+          "trigger": "complete",
+          "candidates": [
+            {
+              "id": "A",
+              "urgent": 1,
+              "level": 1,
+              "readySince": 2,
+              "readyStreak": 1,
+              "readyTotal": 1
+            }
+          ],
+          "selected": "A",
+          "reason": "highestQueue"
+        },
+        {
+          "tick": 7,
+          "type": "complete",
+          "id": "A"
+        }
+      ],
+      "metrics": [
+        {
+          "id": "A",
+          "firstRun": 0,
+          "finish": 7,
+          "response": 0,
+          "turnaround": 7,
+          "readyTotal": 1,
+          "maxReadyStreak": 1
+        },
+        {
+          "id": "B",
+          "firstRun": 2,
+          "finish": 3,
+          "response": 1,
+          "turnaround": 2,
+          "readyTotal": 1,
+          "maxReadyStreak": 1
+        }
+      ],
+      "end": 7
+    },
+    {
+      "config": {
+        "policy": "加权",
+        "quantum": 2,
+        "boost": 0,
+        "weight": 0.6
+      },
+      "timeline": [
+        [
+          0,
+          2,
+          "A"
+        ],
+        [
+          2,
+          4,
+          "A"
+        ],
+        [
+          4,
+          6,
+          "A"
+        ],
+        [
+          6,
+          7,
+          "B"
+        ]
+      ],
+      "events": [
+        {
+          "tick": 0,
+          "type": "arrival",
+          "id": "A"
+        },
+        {
+          "tick": 0,
+          "type": "dispatch",
+          "previous": null,
+          "trigger": "idle",
+          "candidates": [
+            {
+              "id": "A",
+              "urgent": 1,
+              "level": 0,
+              "readySince": 0,
+              "readyStreak": 0,
+              "readyTotal": 0
+            }
+          ],
+          "selected": "A",
+          "reason": "highestScore",
+          "protectedIds": [],
+          "scores": {
+            "A": 0.6
+          },
+          "parts": {
+            "A": {
+              "urgent": 0.6,
+              "wait": 0
+            }
+          }
+        },
+        {
+          "tick": 1,
+          "type": "arrival",
+          "id": "B"
+        },
+        {
+          "tick": 2,
+          "type": "quantumExpired",
+          "id": "A"
+        },
+        {
+          "tick": 2,
+          "type": "dispatch",
+          "previous": "A",
+          "trigger": "quantumExpired",
+          "candidates": [
+            {
+              "id": "B",
+              "urgent": 0,
+              "level": 0,
+              "readySince": 1,
+              "readyStreak": 1,
+              "readyTotal": 1
+            },
+            {
+              "id": "A",
+              "urgent": 1,
+              "level": 0,
+              "readySince": 2,
+              "readyStreak": 0,
+              "readyTotal": 0
+            }
+          ],
+          "selected": "A",
+          "reason": "highestScore",
+          "protectedIds": [],
+          "scores": {
+            "B": 0.1,
+            "A": 0.6
+          },
+          "parts": {
+            "B": {
+              "urgent": 0,
+              "wait": 0.1
+            },
+            "A": {
+              "urgent": 0.6,
+              "wait": 0
+            }
+          }
+        },
+        {
+          "tick": 4,
+          "type": "quantumExpired",
+          "id": "A"
+        },
+        {
+          "tick": 4,
+          "type": "dispatch",
+          "previous": "A",
+          "trigger": "quantumExpired",
+          "candidates": [
+            {
+              "id": "B",
+              "urgent": 0,
+              "level": 0,
+              "readySince": 1,
+              "readyStreak": 3,
+              "readyTotal": 3
+            },
+            {
+              "id": "A",
+              "urgent": 1,
+              "level": 0,
+              "readySince": 4,
+              "readyStreak": 0,
+              "readyTotal": 0
+            }
+          ],
+          "selected": "A",
+          "reason": "highestScore",
+          "protectedIds": [],
+          "scores": {
+            "B": 0.30000000000000004,
+            "A": 0.6
+          },
+          "parts": {
+            "B": {
+              "urgent": 0,
+              "wait": 0.30000000000000004
+            },
+            "A": {
+              "urgent": 0.6,
+              "wait": 0
+            }
+          }
+        },
+        {
+          "tick": 6,
+          "type": "complete",
+          "id": "A"
+        },
+        {
+          "tick": 6,
+          "type": "dispatch",
+          "previous": "A",
+          "trigger": "complete",
+          "candidates": [
+            {
+              "id": "B",
+              "urgent": 0,
+              "level": 0,
+              "readySince": 1,
+              "readyStreak": 5,
+              "readyTotal": 5
+            }
+          ],
+          "selected": "B",
+          "reason": "highestScore",
+          "protectedIds": [],
+          "scores": {
+            "B": 0.4
+          },
+          "parts": {
+            "B": {
+              "urgent": 0,
+              "wait": 0.4
+            }
+          }
+        },
+        {
+          "tick": 7,
+          "type": "complete",
+          "id": "B"
+        }
+      ],
+      "metrics": [
+        {
+          "id": "A",
+          "firstRun": 0,
+          "finish": 6,
+          "response": 0,
+          "turnaround": 6,
+          "readyTotal": 0,
+          "maxReadyStreak": 0
+        },
+        {
+          "id": "B",
+          "firstRun": 6,
+          "finish": 7,
+          "response": 5,
+          "turnaround": 6,
+          "readyTotal": 5,
+          "maxReadyStreak": 5
+        }
+      ],
+      "end": 7
+    }
+  ]
+}
