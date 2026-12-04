@@ -19,3 +19,10 @@ decision = choose_weighted(candidates, {"weight": 0.6, "protection": True})
 ```
 
 B2 使用 B1 的 `scoring.py`，评分公式只维护一份实现。运行全部 B 组测试的命令见 [B1 README](../B1_评分规则与手算轨迹/README.md)。
+
+## B2 交付内容
+
+1. **算法实现**：`dispatch.py` 实现加权派发、同分裁决、8 tick 久候保护和保护开关。
+2. **A 组调用接口**：通过 `src/b_sched` 的 `choose_weighted(candidates, config)` 调用；候选字段、返回值和接入约定见 `B2_验收说明.md`。
+3. **测试与验收**：`test_dispatch.py` 有 6 项功能测试，`test_dispatch_boundaries.py` 有 7 项边界测试；B 组全部 20 项测试均通过。
+4. **复查资料**：`B2_验收说明.md` 记录规则、验收用例和运行方式，`MANIFEST.sha256` 用于核对本目录文件。
