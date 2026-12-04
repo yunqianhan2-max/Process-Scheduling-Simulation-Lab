@@ -1,0 +1,485 @@
+{
+  "source_file": "C_何欣忆/C1_负载设计/handcheck_results.json",
+  "source_sha256": "562edfe4598da23095b34f426b3a3f46e41a94d3e1524515e944ddd971686cf5",
+  "provenance": "C1 independent handcheck reference; only T_* training cases and w=0.6/0.1 are copied here.",
+  "cases": [
+    {
+      "id": "T_mixed",
+      "runs": [
+        {
+          "w": 0.6,
+          "J": 3.7,
+          "urgent_avg_resp": 1.0,
+          "all_avg_turn": 8.0,
+          "normal_max_cw": 4,
+          "finish_t": 17,
+          "per_proc": {
+            "P1": {
+              "arrival": 0,
+              "urgency": 0,
+              "first_run": 0,
+              "resp": 0,
+              "finish": 17,
+              "turn": 17,
+              "max_cw": 4
+            },
+            "P2": {
+              "arrival": 1,
+              "urgency": 0,
+              "first_run": 2,
+              "resp": 1,
+              "finish": 4,
+              "turn": 3,
+              "max_cw": 1
+            },
+            "P3": {
+              "arrival": 3,
+              "urgency": 1,
+              "first_run": 4,
+              "resp": 1,
+              "finish": 6,
+              "turn": 3,
+              "max_cw": 1
+            },
+            "P4": {
+              "arrival": 4,
+              "urgency": 0,
+              "first_run": 8,
+              "resp": 4,
+              "finish": 13,
+              "turn": 9,
+              "max_cw": 4
+            }
+          }
+        },
+        {
+          "w": 0.1,
+          "J": 4.85,
+          "urgent_avg_resp": 3.0,
+          "all_avg_turn": 8.5,
+          "normal_max_cw": 4,
+          "finish_t": 17,
+          "per_proc": {
+            "P1": {
+              "arrival": 0,
+              "urgency": 0,
+              "first_run": 0,
+              "resp": 0,
+              "finish": 17,
+              "turn": 17,
+              "max_cw": 4
+            },
+            "P2": {
+              "arrival": 1,
+              "urgency": 0,
+              "first_run": 2,
+              "resp": 1,
+              "finish": 4,
+              "turn": 3,
+              "max_cw": 1
+            },
+            "P3": {
+              "arrival": 3,
+              "urgency": 1,
+              "first_run": 6,
+              "resp": 3,
+              "finish": 8,
+              "turn": 5,
+              "max_cw": 3
+            },
+            "P4": {
+              "arrival": 4,
+              "urgency": 0,
+              "first_run": 8,
+              "resp": 4,
+              "finish": 13,
+              "turn": 9,
+              "max_cw": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T_burst",
+      "runs": [
+        {
+          "w": 0.6,
+          "J": 5.8,
+          "urgent_avg_resp": 1.0,
+          "all_avg_turn": 12.3333,
+          "normal_max_cw": 8,
+          "finish_t": 26,
+          "per_proc": {
+            "P1": {
+              "arrival": 0,
+              "urgency": 0,
+              "first_run": 0,
+              "resp": 0,
+              "finish": 26,
+              "turn": 26,
+              "max_cw": 8
+            },
+            "P2": {
+              "arrival": 0,
+              "urgency": 0,
+              "first_run": 8,
+              "resp": 8,
+              "finish": 25,
+              "turn": 25,
+              "max_cw": 8
+            },
+            "P3": {
+              "arrival": 2,
+              "urgency": 1,
+              "first_run": 2,
+              "resp": 0,
+              "finish": 4,
+              "turn": 2,
+              "max_cw": 0
+            },
+            "P4": {
+              "arrival": 3,
+              "urgency": 1,
+              "first_run": 4,
+              "resp": 1,
+              "finish": 6,
+              "turn": 3,
+              "max_cw": 1
+            },
+            "P5": {
+              "arrival": 4,
+              "urgency": 1,
+              "first_run": 6,
+              "resp": 2,
+              "finish": 8,
+              "turn": 4,
+              "max_cw": 2
+            },
+            "P6": {
+              "arrival": 6,
+              "urgency": 0,
+              "first_run": 12,
+              "resp": 6,
+              "finish": 20,
+              "turn": 14,
+              "max_cw": 6
+            }
+          }
+        },
+        {
+          "w": 0.1,
+          "J": 8.0667,
+          "urgent_avg_resp": 4.3333,
+          "all_avg_turn": 14.3333,
+          "normal_max_cw": 8,
+          "finish_t": 26,
+          "per_proc": {
+            "P1": {
+              "arrival": 0,
+              "urgency": 0,
+              "first_run": 0,
+              "resp": 0,
+              "finish": 26,
+              "turn": 26,
+              "max_cw": 8
+            },
+            "P2": {
+              "arrival": 0,
+              "urgency": 0,
+              "first_run": 2,
+              "resp": 2,
+              "finish": 25,
+              "turn": 25,
+              "max_cw": 8
+            },
+            "P3": {
+              "arrival": 2,
+              "urgency": 1,
+              "first_run": 4,
+              "resp": 2,
+              "finish": 6,
+              "turn": 4,
+              "max_cw": 2
+            },
+            "P4": {
+              "arrival": 3,
+              "urgency": 1,
+              "first_run": 8,
+              "resp": 5,
+              "finish": 10,
+              "turn": 7,
+              "max_cw": 5
+            },
+            "P5": {
+              "arrival": 4,
+              "urgency": 1,
+              "first_run": 10,
+              "resp": 6,
+              "finish": 12,
+              "turn": 8,
+              "max_cw": 6
+            },
+            "P6": {
+              "arrival": 6,
+              "urgency": 0,
+              "first_run": 14,
+              "resp": 8,
+              "finish": 22,
+              "turn": 16,
+              "max_cw": 8
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T_io",
+      "runs": [
+        {
+          "w": 0.6,
+          "J": 3.475,
+          "urgent_avg_resp": 1.0,
+          "all_avg_turn": 7.25,
+          "normal_max_cw": 4,
+          "finish_t": 12,
+          "per_proc": {
+            "P1": {
+              "arrival": 0,
+              "urgency": 0,
+              "first_run": 0,
+              "resp": 0,
+              "finish": 9,
+              "turn": 9,
+              "max_cw": 3
+            },
+            "P2": {
+              "arrival": 1,
+              "urgency": 1,
+              "first_run": 2,
+              "resp": 1,
+              "finish": 5,
+              "turn": 4,
+              "max_cw": 1
+            },
+            "P3": {
+              "arrival": 2,
+              "urgency": 0,
+              "first_run": 5,
+              "resp": 3,
+              "finish": 12,
+              "turn": 10,
+              "max_cw": 4
+            },
+            "P4": {
+              "arrival": 5,
+              "urgency": 0,
+              "first_run": 9,
+              "resp": 4,
+              "finish": 11,
+              "turn": 6,
+              "max_cw": 4
+            }
+          }
+        },
+        {
+          "w": 0.1,
+          "J": 3.825,
+          "urgent_avg_resp": 1.0,
+          "all_avg_turn": 7.75,
+          "normal_max_cw": 5,
+          "finish_t": 12,
+          "per_proc": {
+            "P1": {
+              "arrival": 0,
+              "urgency": 0,
+              "first_run": 0,
+              "resp": 0,
+              "finish": 9,
+              "turn": 9,
+              "max_cw": 3
+            },
+            "P2": {
+              "arrival": 1,
+              "urgency": 1,
+              "first_run": 2,
+              "resp": 1,
+              "finish": 7,
+              "turn": 6,
+              "max_cw": 2
+            },
+            "P3": {
+              "arrival": 2,
+              "urgency": 0,
+              "first_run": 4,
+              "resp": 2,
+              "finish": 12,
+              "turn": 10,
+              "max_cw": 5
+            },
+            "P4": {
+              "arrival": 5,
+              "urgency": 0,
+              "first_run": 9,
+              "resp": 4,
+              "finish": 11,
+              "turn": 6,
+              "max_cw": 4
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "T_pressure",
+      "runs": [
+        {
+          "w": 0.6,
+          "J": 7.0571,
+          "urgent_avg_resp": 2.6,
+          "all_avg_turn": 13.8571,
+          "normal_max_cw": 8,
+          "finish_t": 38,
+          "per_proc": {
+            "P1": {
+              "arrival": 0,
+              "urgency": 0,
+              "first_run": 0,
+              "resp": 0,
+              "finish": 36,
+              "turn": 36,
+              "max_cw": 8
+            },
+            "P2": {
+              "arrival": 0,
+              "urgency": 0,
+              "first_run": 8,
+              "resp": 8,
+              "finish": 38,
+              "turn": 38,
+              "max_cw": 8
+            },
+            "P3": {
+              "arrival": 1,
+              "urgency": 1,
+              "first_run": 2,
+              "resp": 1,
+              "finish": 4,
+              "turn": 3,
+              "max_cw": 1
+            },
+            "P4": {
+              "arrival": 3,
+              "urgency": 1,
+              "first_run": 4,
+              "resp": 1,
+              "finish": 6,
+              "turn": 3,
+              "max_cw": 1
+            },
+            "P5": {
+              "arrival": 5,
+              "urgency": 1,
+              "first_run": 6,
+              "resp": 1,
+              "finish": 8,
+              "turn": 3,
+              "max_cw": 1
+            },
+            "P6": {
+              "arrival": 7,
+              "urgency": 1,
+              "first_run": 12,
+              "resp": 5,
+              "finish": 14,
+              "turn": 7,
+              "max_cw": 5
+            },
+            "P7": {
+              "arrival": 9,
+              "urgency": 1,
+              "first_run": 14,
+              "resp": 5,
+              "finish": 16,
+              "turn": 7,
+              "max_cw": 5
+            }
+          }
+        },
+        {
+          "w": 0.1,
+          "J": 9.3429,
+          "urgent_avg_resp": 5.8,
+          "all_avg_turn": 16.1429,
+          "normal_max_cw": 8,
+          "finish_t": 38,
+          "per_proc": {
+            "P1": {
+              "arrival": 0,
+              "urgency": 0,
+              "first_run": 0,
+              "resp": 0,
+              "finish": 36,
+              "turn": 36,
+              "max_cw": 8
+            },
+            "P2": {
+              "arrival": 0,
+              "urgency": 0,
+              "first_run": 2,
+              "resp": 2,
+              "finish": 38,
+              "turn": 38,
+              "max_cw": 8
+            },
+            "P3": {
+              "arrival": 1,
+              "urgency": 1,
+              "first_run": 4,
+              "resp": 3,
+              "finish": 6,
+              "turn": 5,
+              "max_cw": 3
+            },
+            "P4": {
+              "arrival": 3,
+              "urgency": 1,
+              "first_run": 8,
+              "resp": 5,
+              "finish": 10,
+              "turn": 7,
+              "max_cw": 5
+            },
+            "P5": {
+              "arrival": 5,
+              "urgency": 1,
+              "first_run": 10,
+              "resp": 5,
+              "finish": 12,
+              "turn": 7,
+              "max_cw": 5
+            },
+            "P6": {
+              "arrival": 7,
+              "urgency": 1,
+              "first_run": 14,
+              "resp": 7,
+              "finish": 16,
+              "turn": 9,
+              "max_cw": 7
+            },
+            "P7": {
+              "arrival": 9,
+              "urgency": 1,
+              "first_run": 18,
+              "resp": 9,
+              "finish": 20,
+              "turn": 11,
+              "max_cw": 9
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

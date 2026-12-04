@@ -1,0 +1,32 @@
+run_id=20261204T144934861331Z_grid_primary
+input_sha256=44903f179b9e0365bef9e58dc9aed64ba42e39ece6c294e052382015787a90d0
+source_sha256=d60fff4ad9fe0ae19f7fe93e3f0d6a979c10ee5d103372ebf6ba4bcaa1c04c46
+training_cases=T_mixed,T_burst,T_io,T_pressure
+training_seed=20261202
+configuration={"algorithm_random_seed": null, "method": "deterministic_grid", "objective": "0.5*urgent_avg_response + 0.3*all_avg_turnaround + 0.2*normal_max_continuous_wait", "points": 21, "protection": true, "protection_threshold_tick": 8, "quantum_tick": 2, "reference_wait_tick": 4, "scenario_aggregation": "equal mean of the four per-scene J values", "step": 0.05, "tie_break": "exact rational J, then smaller weight", "weight_start": 0.0, "weight_stop": 1.0}
+w=0.00 mean_J=6.9342 exact=23299/3360
+w=0.05 mean_J=6.5211 exact=21911/3360
+w=0.10 mean_J=6.5211 exact=21911/3360
+w=0.15 mean_J=6.5211 exact=21911/3360
+w=0.20 mean_J=6.5211 exact=21911/3360
+w=0.25 mean_J=5.5723 exact=6241/1120
+w=0.30 mean_J=5.5723 exact=6241/1120
+w=0.35 mean_J=5.4640 exact=18359/3360
+w=0.40 mean_J=5.4640 exact=18359/3360
+w=0.45 mean_J=5.0080 exact=5609/1120
+w=0.50 mean_J=5.0080 exact=5609/1120
+w=0.55 mean_J=5.0080 exact=5609/1120
+w=0.60 mean_J=5.0080 exact=5609/1120
+w=0.65 mean_J=5.0080 exact=5609/1120
+w=0.70 mean_J=5.0080 exact=5609/1120
+w=0.75 mean_J=5.0080 exact=5609/1120
+w=0.80 mean_J=5.0080 exact=5609/1120
+w=0.85 mean_J=5.0080 exact=5609/1120
+w=0.90 mean_J=5.0080 exact=5609/1120
+w=0.95 mean_J=5.0080 exact=5609/1120
+w=1.00 mean_J=5.0080 exact=5609/1120
+weight_evaluations=21
+scenario_simulations=84
+elapsed_seconds=0.074839600
+best_weight=0.45
+best_mean_J=5.0080

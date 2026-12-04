@@ -1,0 +1,366 @@
+{
+  "experiment": "B3_A2_vs_C1_training_crosscheck",
+  "checked_at_utc": "2026-12-04T14:52:39.781924+00:00",
+  "c1_reference_file": "B_李欣洋/B3_粒子群与网格校核/reference/c1_train_reference.json",
+  "c1_reference_sha256": "9698be9f174fc30718101fc276e610b4eed858296cfe718b10a5bef701e948f7",
+  "c1_source_file": "C_何欣忆/C1_负载设计/handcheck_results.json",
+  "c1_source_sha256": "562edfe4598da23095b34f426b3a3f46e41a94d3e1524515e944ddd971686cf5",
+  "a2_grid_result": "B_李欣洋/B3_粒子群与网格校核/results/20261204T144934861331Z_grid_primary.json",
+  "case_ids": [
+    "T_mixed",
+    "T_burst",
+    "T_io",
+    "T_pressure"
+  ],
+  "weights": [
+    0.6,
+    0.1
+  ],
+  "holdout_cases_used": false,
+  "comparisons": [
+    {
+      "case_id": "T_mixed",
+      "weight": 0.6,
+      "c1": {
+        "J": 3.7,
+        "urgent_avg_resp": 1.0,
+        "all_avg_turn": 8.0,
+        "normal_max_cw": 4,
+        "finish_t": 17
+      },
+      "a2": {
+        "J": 3.7,
+        "urgent_avg_resp": 1.0,
+        "all_avg_turn": 8.0,
+        "normal_max_cw": 4,
+        "finish_t": 17
+      },
+      "checks": {
+        "J": true,
+        "urgent_average_response": true,
+        "all_average_turnaround": true,
+        "normal_max_continuous_wait": true,
+        "finish_time": true,
+        "per_process": true,
+        "P1.response": true,
+        "P1.turnaround": true,
+        "P1.max_ready_streak": true,
+        "P2.response": true,
+        "P2.turnaround": true,
+        "P2.max_ready_streak": true,
+        "P3.response": true,
+        "P3.turnaround": true,
+        "P3.max_ready_streak": true,
+        "P4.response": true,
+        "P4.turnaround": true,
+        "P4.max_ready_streak": true
+      },
+      "match": true
+    },
+    {
+      "case_id": "T_mixed",
+      "weight": 0.1,
+      "c1": {
+        "J": 4.85,
+        "urgent_avg_resp": 3.0,
+        "all_avg_turn": 8.5,
+        "normal_max_cw": 4,
+        "finish_t": 17
+      },
+      "a2": {
+        "J": 4.85,
+        "urgent_avg_resp": 3.0,
+        "all_avg_turn": 8.5,
+        "normal_max_cw": 4,
+        "finish_t": 17
+      },
+      "checks": {
+        "J": true,
+        "urgent_average_response": true,
+        "all_average_turnaround": true,
+        "normal_max_continuous_wait": true,
+        "finish_time": true,
+        "per_process": true,
+        "P1.response": true,
+        "P1.turnaround": true,
+        "P1.max_ready_streak": true,
+        "P2.response": true,
+        "P2.turnaround": true,
+        "P2.max_ready_streak": true,
+        "P3.response": true,
+        "P3.turnaround": true,
+        "P3.max_ready_streak": true,
+        "P4.response": true,
+        "P4.turnaround": true,
+        "P4.max_ready_streak": true
+      },
+      "match": true
+    },
+    {
+      "case_id": "T_burst",
+      "weight": 0.6,
+      "c1": {
+        "J": 5.8,
+        "urgent_avg_resp": 1.0,
+        "all_avg_turn": 12.3333,
+        "normal_max_cw": 8,
+        "finish_t": 26
+      },
+      "a2": {
+        "J": 5.8,
+        "urgent_avg_resp": 1.0,
+        "all_avg_turn": 12.333333333333334,
+        "normal_max_cw": 8,
+        "finish_t": 26
+      },
+      "checks": {
+        "J": true,
+        "urgent_average_response": true,
+        "all_average_turnaround": true,
+        "normal_max_continuous_wait": true,
+        "finish_time": true,
+        "per_process": true,
+        "P1.response": true,
+        "P1.turnaround": true,
+        "P1.max_ready_streak": true,
+        "P2.response": true,
+        "P2.turnaround": true,
+        "P2.max_ready_streak": true,
+        "P3.response": true,
+        "P3.turnaround": true,
+        "P3.max_ready_streak": true,
+        "P4.response": true,
+        "P4.turnaround": true,
+        "P4.max_ready_streak": true,
+        "P5.response": true,
+        "P5.turnaround": true,
+        "P5.max_ready_streak": true,
+        "P6.response": true,
+        "P6.turnaround": true,
+        "P6.max_ready_streak": true
+      },
+      "match": true
+    },
+    {
+      "case_id": "T_burst",
+      "weight": 0.1,
+      "c1": {
+        "J": 8.0667,
+        "urgent_avg_resp": 4.3333,
+        "all_avg_turn": 14.3333,
+        "normal_max_cw": 8,
+        "finish_t": 26
+      },
+      "a2": {
+        "J": 8.066666666666666,
+        "urgent_avg_resp": 4.333333333333333,
+        "all_avg_turn": 14.333333333333334,
+        "normal_max_cw": 8,
+        "finish_t": 26
+      },
+      "checks": {
+        "J": true,
+        "urgent_average_response": true,
+        "all_average_turnaround": true,
+        "normal_max_continuous_wait": true,
+        "finish_time": true,
+        "per_process": true,
+        "P1.response": true,
+        "P1.turnaround": true,
+        "P1.max_ready_streak": true,
+        "P2.response": true,
+        "P2.turnaround": true,
+        "P2.max_ready_streak": true,
+        "P3.response": true,
+        "P3.turnaround": true,
+        "P3.max_ready_streak": true,
+        "P4.response": true,
+        "P4.turnaround": true,
+        "P4.max_ready_streak": true,
+        "P5.response": true,
+        "P5.turnaround": true,
+        "P5.max_ready_streak": true,
+        "P6.response": true,
+        "P6.turnaround": true,
+        "P6.max_ready_streak": true
+      },
+      "match": true
+    },
+    {
+      "case_id": "T_io",
+      "weight": 0.6,
+      "c1": {
+        "J": 3.475,
+        "urgent_avg_resp": 1.0,
+        "all_avg_turn": 7.25,
+        "normal_max_cw": 4,
+        "finish_t": 12
+      },
+      "a2": {
+        "J": 3.475,
+        "urgent_avg_resp": 1.0,
+        "all_avg_turn": 7.25,
+        "normal_max_cw": 4,
+        "finish_t": 12
+      },
+      "checks": {
+        "J": true,
+        "urgent_average_response": true,
+        "all_average_turnaround": true,
+        "normal_max_continuous_wait": true,
+        "finish_time": true,
+        "per_process": true,
+        "P1.response": true,
+        "P1.turnaround": true,
+        "P1.max_ready_streak": true,
+        "P2.response": true,
+        "P2.turnaround": true,
+        "P2.max_ready_streak": true,
+        "P3.response": true,
+        "P3.turnaround": true,
+        "P3.max_ready_streak": true,
+        "P4.response": true,
+        "P4.turnaround": true,
+        "P4.max_ready_streak": true
+      },
+      "match": true
+    },
+    {
+      "case_id": "T_io",
+      "weight": 0.1,
+      "c1": {
+        "J": 3.825,
+        "urgent_avg_resp": 1.0,
+        "all_avg_turn": 7.75,
+        "normal_max_cw": 5,
+        "finish_t": 12
+      },
+      "a2": {
+        "J": 3.825,
+        "urgent_avg_resp": 1.0,
+        "all_avg_turn": 7.75,
+        "normal_max_cw": 5,
+        "finish_t": 12
+      },
+      "checks": {
+        "J": true,
+        "urgent_average_response": true,
+        "all_average_turnaround": true,
+        "normal_max_continuous_wait": true,
+        "finish_time": true,
+        "per_process": true,
+        "P1.response": true,
+        "P1.turnaround": true,
+        "P1.max_ready_streak": true,
+        "P2.response": true,
+        "P2.turnaround": true,
+        "P2.max_ready_streak": true,
+        "P3.response": true,
+        "P3.turnaround": true,
+        "P3.max_ready_streak": true,
+        "P4.response": true,
+        "P4.turnaround": true,
+        "P4.max_ready_streak": true
+      },
+      "match": true
+    },
+    {
+      "case_id": "T_pressure",
+      "weight": 0.6,
+      "c1": {
+        "J": 7.0571,
+        "urgent_avg_resp": 2.6,
+        "all_avg_turn": 13.8571,
+        "normal_max_cw": 8,
+        "finish_t": 38
+      },
+      "a2": {
+        "J": 7.057142857142857,
+        "urgent_avg_resp": 2.6,
+        "all_avg_turn": 13.857142857142858,
+        "normal_max_cw": 8,
+        "finish_t": 38
+      },
+      "checks": {
+        "J": true,
+        "urgent_average_response": true,
+        "all_average_turnaround": true,
+        "normal_max_continuous_wait": true,
+        "finish_time": true,
+        "per_process": true,
+        "P1.response": true,
+        "P1.turnaround": true,
+        "P1.max_ready_streak": true,
+        "P2.response": true,
+        "P2.turnaround": true,
+        "P2.max_ready_streak": true,
+        "P3.response": true,
+        "P3.turnaround": true,
+        "P3.max_ready_streak": true,
+        "P4.response": true,
+        "P4.turnaround": true,
+        "P4.max_ready_streak": true,
+        "P5.response": true,
+        "P5.turnaround": true,
+        "P5.max_ready_streak": true,
+        "P6.response": true,
+        "P6.turnaround": true,
+        "P6.max_ready_streak": true,
+        "P7.response": true,
+        "P7.turnaround": true,
+        "P7.max_ready_streak": true
+      },
+      "match": true
+    },
+    {
+      "case_id": "T_pressure",
+      "weight": 0.1,
+      "c1": {
+        "J": 9.3429,
+        "urgent_avg_resp": 5.8,
+        "all_avg_turn": 16.1429,
+        "normal_max_cw": 8,
+        "finish_t": 38
+      },
+      "a2": {
+        "J": 9.342857142857143,
+        "urgent_avg_resp": 5.8,
+        "all_avg_turn": 16.142857142857142,
+        "normal_max_cw": 8,
+        "finish_t": 38
+      },
+      "checks": {
+        "J": true,
+        "urgent_average_response": true,
+        "all_average_turnaround": true,
+        "normal_max_continuous_wait": true,
+        "finish_time": true,
+        "per_process": true,
+        "P1.response": true,
+        "P1.turnaround": true,
+        "P1.max_ready_streak": true,
+        "P2.response": true,
+        "P2.turnaround": true,
+        "P2.max_ready_streak": true,
+        "P3.response": true,
+        "P3.turnaround": true,
+        "P3.max_ready_streak": true,
+        "P4.response": true,
+        "P4.turnaround": true,
+        "P4.max_ready_streak": true,
+        "P5.response": true,
+        "P5.turnaround": true,
+        "P5.max_ready_streak": true,
+        "P6.response": true,
+        "P6.turnaround": true,
+        "P6.max_ready_streak": true,
+        "P7.response": true,
+        "P7.turnaround": true,
+        "P7.max_ready_streak": true
+      },
+      "match": true
+    }
+  ],
+  "all_match": true,
+  "run_log": "B_李欣洋/B3_粒子群与网格校核/logs/20261204T145239782804Z_c1_training_crosscheck.log"
+}

@@ -1,0 +1,5 @@
+same_training_input=True
+same_code=True
+compared_weight_points=21
+compared_scenario_simulations_per_run=84
+all_objectives_and_metrics_match=True

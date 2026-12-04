@@ -1,0 +1,223 @@
+{
+  "schema_version": 1,
+  "source_file": "C_何欣忆/C1_负载设计/cases.json",
+  "source_sha256": "d60fff4ad9fe0ae19f7fe93e3f0d6a979c10ee5d103372ebf6ba4bcaa1c04c46",
+  "purpose": "B3 training-only input; no holdout cases are included.",
+  "model": {
+    "score": "S = w*U + (1-w)*min(W/4,1)",
+    "quantum_tick": 2,
+    "protect_cw_threshold_tick": 8,
+    "ref_wait_tick": 4,
+    "burst_format": "[cpu1, io1, cpu2, io2, ..., cpuN]；偶数下标为 CPU 段，奇数下标为 I/O 段，长度必须为奇数",
+    "event_order": "先结算完成/阻塞/片满，再接纳同刻到达与唤醒，最后派发"
+  },
+  "train_seed": 20261202,
+  "cases": [
+    {
+      "id": "T_mixed",
+      "use": "train",
+      "seed": 20261202,
+      "title": "长短混合（训练）",
+      "expect": "长普通任务 P1 先到，短任务与紧急任务后到；w 增大时短普通任务 P2 的首次响应被推后。",
+      "processes": [
+        {
+          "pid": "P1",
+          "arrival": 0,
+          "urgency": 0,
+          "burst": [
+            10
+          ]
+        },
+        {
+          "pid": "P2",
+          "arrival": 1,
+          "urgency": 0,
+          "burst": [
+            2
+          ]
+        },
+        {
+          "pid": "P3",
+          "arrival": 3,
+          "urgency": 1,
+          "burst": [
+            2
+          ]
+        },
+        {
+          "pid": "P4",
+          "arrival": 4,
+          "urgency": 0,
+          "burst": [
+            3
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T_burst",
+      "use": "train",
+      "seed": 20261202,
+      "title": "急单突发（训练）",
+      "expect": "两个普通任务先运行，t=2 起连续到达 3 个紧急任务；观察普通任务连续就绪等待是否被推高、是否触发 8 tick 保护。",
+      "processes": [
+        {
+          "pid": "P1",
+          "arrival": 0,
+          "urgency": 0,
+          "burst": [
+            9
+          ]
+        },
+        {
+          "pid": "P2",
+          "arrival": 0,
+          "urgency": 0,
+          "burst": [
+            7
+          ]
+        },
+        {
+          "pid": "P3",
+          "arrival": 2,
+          "urgency": 1,
+          "burst": [
+            2
+          ]
+        },
+        {
+          "pid": "P4",
+          "arrival": 3,
+          "urgency": 1,
+          "burst": [
+            2
+          ]
+        },
+        {
+          "pid": "P5",
+          "arrival": 4,
+          "urgency": 1,
+          "burst": [
+            2
+          ]
+        },
+        {
+          "pid": "P6",
+          "arrival": 6,
+          "urgency": 0,
+          "burst": [
+            4
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T_io",
+      "use": "train",
+      "seed": 20261202,
+      "title": "I/O 唤醒（训练）",
+      "expect": "P1 两次阻塞再唤醒：累计等待 W 持续累加，本次连续等待 CW 在唤醒后归零；可核对周转 = CPU + I/O + 就绪等待。",
+      "processes": [
+        {
+          "pid": "P1",
+          "arrival": 0,
+          "urgency": 0,
+          "burst": [
+            2,
+            2,
+            2
+          ]
+        },
+        {
+          "pid": "P2",
+          "arrival": 1,
+          "urgency": 1,
+          "burst": [
+            3
+          ]
+        },
+        {
+          "pid": "P3",
+          "arrival": 2,
+          "urgency": 0,
+          "burst": [
+            3
+          ]
+        },
+        {
+          "pid": "P4",
+          "arrival": 5,
+          "urgency": 0,
+          "burst": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "T_pressure",
+      "use": "train",
+      "seed": 20261202,
+      "title": "持续高压（训练）",
+      "expect": "两个长普通任务与连续紧急流争用；普通任务连续等待超过 8 tick 后进入保护范围，但触发与实际获派之间存在间隔。",
+      "processes": [
+        {
+          "pid": "P1",
+          "arrival": 0,
+          "urgency": 0,
+          "burst": [
+            14
+          ]
+        },
+        {
+          "pid": "P2",
+          "arrival": 0,
+          "urgency": 0,
+          "burst": [
+            14
+          ]
+        },
+        {
+          "pid": "P3",
+          "arrival": 1,
+          "urgency": 1,
+          "burst": [
+            2
+          ]
+        },
+        {
+          "pid": "P4",
+          "arrival": 3,
+          "urgency": 1,
+          "burst": [
+            2
+          ]
+        },
+        {
+          "pid": "P5",
+          "arrival": 5,
+          "urgency": 1,
+          "burst": [
+            2
+          ]
+        },
+        {
+          "pid": "P6",
+          "arrival": 7,
+          "urgency": 1,
+          "burst": [
+            2
+          ]
+        },
+        {
+          "pid": "P7",
+          "arrival": 9,
+          "urgency": 1,
+          "burst": [
+            2
+          ]
+        }
+      ]
+    }
+  ]
+}
