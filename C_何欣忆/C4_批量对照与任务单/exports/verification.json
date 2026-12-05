@@ -1,0 +1,4750 @@
+{
+  "code_version": "C4-v1-2026-12-05",
+  "engine_version": "single-core-1.0",
+  "unit": "tick",
+  "runs": 42,
+  "frozen_weight": {
+    "weight": 0.5,
+    "status": "PENDING_B4",
+    "version": "TEMP_C4_PLACEHOLDER",
+    "is_temporary": true
+  },
+  "all_identity_ok": true,
+  "engine_metrics_match": true,
+  "handcheck_passed": true,
+  "cross_check": [
+    {
+      "run_id": "C_AB_RR",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "A",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 7,
+            "resp": 0,
+            "turn": 7,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 7,
+            "resp": 0,
+            "turn": 7,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "B",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 3,
+            "resp": 1,
+            "turn": 2,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 3,
+            "resp": 1,
+            "turn": 2,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "C_AB_MLFQ",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "A",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 7,
+            "resp": 0,
+            "turn": 7,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 7,
+            "resp": 0,
+            "turn": 7,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "B",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 3,
+            "resp": 1,
+            "turn": 2,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 3,
+            "resp": 1,
+            "turn": 2,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "C_AB_WEIGHT_MANUAL",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "A",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 6,
+            "resp": 0,
+            "turn": 6,
+            "ready_wait": 0,
+            "max_cw": 0
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 6,
+            "resp": 0,
+            "turn": 6,
+            "ready_wait": 0,
+            "max_cw": 0
+          }
+        },
+        {
+          "pid": "B",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 7,
+            "resp": 5,
+            "turn": 6,
+            "ready_wait": 5,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 7,
+            "resp": 5,
+            "turn": 6,
+            "ready_wait": 5,
+            "max_cw": 5
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "C_AB_WEIGHT_FROZEN",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "A",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 6,
+            "resp": 0,
+            "turn": 6,
+            "ready_wait": 0,
+            "max_cw": 0
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 6,
+            "resp": 0,
+            "turn": 6,
+            "ready_wait": 0,
+            "max_cw": 0
+          }
+        },
+        {
+          "pid": "B",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 7,
+            "resp": 5,
+            "turn": 6,
+            "ready_wait": 5,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 7,
+            "resp": 5,
+            "turn": 6,
+            "ready_wait": 5,
+            "max_cw": 5
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "T_mixed_RR",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 17,
+            "resp": 0,
+            "turn": 17,
+            "ready_wait": 7,
+            "max_cw": 4
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 17,
+            "resp": 0,
+            "turn": 17,
+            "ready_wait": 7,
+            "max_cw": 4
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 8,
+            "finish": 13,
+            "resp": 4,
+            "turn": 9,
+            "ready_wait": 6,
+            "max_cw": 4
+          },
+          "engine": {
+            "first_run": 8,
+            "finish": 13,
+            "resp": 4,
+            "turn": 9,
+            "ready_wait": 6,
+            "max_cw": 4
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "T_mixed_MLFQ",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 17,
+            "resp": 0,
+            "turn": 17,
+            "ready_wait": 7,
+            "max_cw": 6
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 17,
+            "resp": 0,
+            "turn": 17,
+            "ready_wait": 7,
+            "max_cw": 6
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 13,
+            "resp": 2,
+            "turn": 9,
+            "ready_wait": 6,
+            "max_cw": 4
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 13,
+            "resp": 2,
+            "turn": 9,
+            "ready_wait": 6,
+            "max_cw": 4
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "T_mixed_WEIGHT_MANUAL",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 17,
+            "resp": 0,
+            "turn": 17,
+            "ready_wait": 7,
+            "max_cw": 4
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 17,
+            "resp": 0,
+            "turn": 17,
+            "ready_wait": 7,
+            "max_cw": 4
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 8,
+            "finish": 13,
+            "resp": 4,
+            "turn": 9,
+            "ready_wait": 6,
+            "max_cw": 4
+          },
+          "engine": {
+            "first_run": 8,
+            "finish": 13,
+            "resp": 4,
+            "turn": 9,
+            "ready_wait": 6,
+            "max_cw": 4
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "T_mixed_WEIGHT_FROZEN",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 17,
+            "resp": 0,
+            "turn": 17,
+            "ready_wait": 7,
+            "max_cw": 4
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 17,
+            "resp": 0,
+            "turn": 17,
+            "ready_wait": 7,
+            "max_cw": 4
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 8,
+            "finish": 13,
+            "resp": 4,
+            "turn": 9,
+            "ready_wait": 6,
+            "max_cw": 4
+          },
+          "engine": {
+            "first_run": 8,
+            "finish": 13,
+            "resp": 4,
+            "turn": 9,
+            "ready_wait": 6,
+            "max_cw": 4
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "T_burst_RR",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 26,
+            "resp": 0,
+            "turn": 26,
+            "ready_wait": 17,
+            "max_cw": 8
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 26,
+            "resp": 0,
+            "turn": 26,
+            "ready_wait": 17,
+            "max_cw": 8
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 25,
+            "resp": 2,
+            "turn": 25,
+            "ready_wait": 18,
+            "max_cw": 6
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 25,
+            "resp": 2,
+            "turn": 25,
+            "ready_wait": 18,
+            "max_cw": 6
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 4,
+            "turn": 6,
+            "ready_wait": 4,
+            "max_cw": 4
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 4,
+            "turn": 6,
+            "ready_wait": 4,
+            "max_cw": 4
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          }
+        },
+        {
+          "pid": "P5",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 12,
+            "finish": 14,
+            "resp": 8,
+            "turn": 10,
+            "ready_wait": 8,
+            "max_cw": 8
+          },
+          "engine": {
+            "first_run": 12,
+            "finish": 14,
+            "resp": 8,
+            "turn": 10,
+            "ready_wait": 8,
+            "max_cw": 8
+          }
+        },
+        {
+          "pid": "P6",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 16,
+            "finish": 24,
+            "resp": 10,
+            "turn": 18,
+            "ready_wait": 14,
+            "max_cw": 10
+          },
+          "engine": {
+            "first_run": 16,
+            "finish": 24,
+            "resp": 10,
+            "turn": 18,
+            "ready_wait": 14,
+            "max_cw": 10
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "T_burst_MLFQ",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 26,
+            "resp": 0,
+            "turn": 26,
+            "ready_wait": 17,
+            "max_cw": 10
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 26,
+            "resp": 0,
+            "turn": 26,
+            "ready_wait": 17,
+            "max_cw": 10
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 25,
+            "resp": 2,
+            "turn": 25,
+            "ready_wait": 18,
+            "max_cw": 12
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 25,
+            "resp": 2,
+            "turn": 25,
+            "ready_wait": 18,
+            "max_cw": 12
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 2,
+            "turn": 4,
+            "ready_wait": 2,
+            "max_cw": 2
+          },
+          "engine": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 2,
+            "turn": 4,
+            "ready_wait": 2,
+            "max_cw": 2
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          }
+        },
+        {
+          "pid": "P5",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 4,
+            "turn": 6,
+            "ready_wait": 4,
+            "max_cw": 4
+          },
+          "engine": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 4,
+            "turn": 6,
+            "ready_wait": 4,
+            "max_cw": 4
+          }
+        },
+        {
+          "pid": "P6",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 10,
+            "finish": 22,
+            "resp": 4,
+            "turn": 16,
+            "ready_wait": 12,
+            "max_cw": 8
+          },
+          "engine": {
+            "first_run": 10,
+            "finish": 22,
+            "resp": 4,
+            "turn": 16,
+            "ready_wait": 12,
+            "max_cw": 8
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "T_burst_WEIGHT_MANUAL",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 26,
+            "resp": 0,
+            "turn": 26,
+            "ready_wait": 17,
+            "max_cw": 8
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 26,
+            "resp": 0,
+            "turn": 26,
+            "ready_wait": 17,
+            "max_cw": 8
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 8,
+            "finish": 25,
+            "resp": 8,
+            "turn": 25,
+            "ready_wait": 18,
+            "max_cw": 8
+          },
+          "engine": {
+            "first_run": 8,
+            "finish": 25,
+            "resp": 8,
+            "turn": 25,
+            "ready_wait": 18,
+            "max_cw": 8
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 0,
+            "turn": 2,
+            "ready_wait": 0,
+            "max_cw": 0
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 0,
+            "turn": 2,
+            "ready_wait": 0,
+            "max_cw": 0
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P5",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 2,
+            "turn": 4,
+            "ready_wait": 2,
+            "max_cw": 2
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 2,
+            "turn": 4,
+            "ready_wait": 2,
+            "max_cw": 2
+          }
+        },
+        {
+          "pid": "P6",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 12,
+            "finish": 20,
+            "resp": 6,
+            "turn": 14,
+            "ready_wait": 10,
+            "max_cw": 6
+          },
+          "engine": {
+            "first_run": 12,
+            "finish": 20,
+            "resp": 6,
+            "turn": 14,
+            "ready_wait": 10,
+            "max_cw": 6
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "T_burst_WEIGHT_FROZEN",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 26,
+            "resp": 0,
+            "turn": 26,
+            "ready_wait": 17,
+            "max_cw": 8
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 26,
+            "resp": 0,
+            "turn": 26,
+            "ready_wait": 17,
+            "max_cw": 8
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 8,
+            "finish": 25,
+            "resp": 8,
+            "turn": 25,
+            "ready_wait": 18,
+            "max_cw": 8
+          },
+          "engine": {
+            "first_run": 8,
+            "finish": 25,
+            "resp": 8,
+            "turn": 25,
+            "ready_wait": 18,
+            "max_cw": 8
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 0,
+            "turn": 2,
+            "ready_wait": 0,
+            "max_cw": 0
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 0,
+            "turn": 2,
+            "ready_wait": 0,
+            "max_cw": 0
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P5",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 2,
+            "turn": 4,
+            "ready_wait": 2,
+            "max_cw": 2
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 2,
+            "turn": 4,
+            "ready_wait": 2,
+            "max_cw": 2
+          }
+        },
+        {
+          "pid": "P6",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 12,
+            "finish": 20,
+            "resp": 6,
+            "turn": 14,
+            "ready_wait": 10,
+            "max_cw": 6
+          },
+          "engine": {
+            "first_run": 12,
+            "finish": 20,
+            "resp": 6,
+            "turn": 14,
+            "ready_wait": 10,
+            "max_cw": 6
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "T_io_RR",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 9,
+            "resp": 0,
+            "turn": 9,
+            "ready_wait": 3,
+            "max_cw": 3
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 9,
+            "resp": 0,
+            "turn": 9,
+            "ready_wait": 3,
+            "max_cw": 3
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 7,
+            "resp": 1,
+            "turn": 6,
+            "ready_wait": 3,
+            "max_cw": 2
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 7,
+            "resp": 1,
+            "turn": 6,
+            "ready_wait": 3,
+            "max_cw": 2
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 4,
+            "finish": 12,
+            "resp": 2,
+            "turn": 10,
+            "ready_wait": 7,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 4,
+            "finish": 12,
+            "resp": 2,
+            "turn": 10,
+            "ready_wait": 7,
+            "max_cw": 5
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 9,
+            "finish": 11,
+            "resp": 4,
+            "turn": 6,
+            "ready_wait": 4,
+            "max_cw": 4
+          },
+          "engine": {
+            "first_run": 9,
+            "finish": 11,
+            "resp": 4,
+            "turn": 6,
+            "ready_wait": 4,
+            "max_cw": 4
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "T_io_MLFQ",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 11,
+            "resp": 0,
+            "turn": 11,
+            "ready_wait": 5,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 11,
+            "resp": 0,
+            "turn": 11,
+            "ready_wait": 5,
+            "max_cw": 5
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 9,
+            "resp": 1,
+            "turn": 8,
+            "ready_wait": 5,
+            "max_cw": 4
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 9,
+            "resp": 1,
+            "turn": 8,
+            "ready_wait": 5,
+            "max_cw": 4
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 4,
+            "finish": 12,
+            "resp": 2,
+            "turn": 10,
+            "ready_wait": 7,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 4,
+            "finish": 12,
+            "resp": 2,
+            "turn": 10,
+            "ready_wait": 7,
+            "max_cw": 5
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "T_io_WEIGHT_MANUAL",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 9,
+            "resp": 0,
+            "turn": 9,
+            "ready_wait": 3,
+            "max_cw": 3
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 9,
+            "resp": 0,
+            "turn": 9,
+            "ready_wait": 3,
+            "max_cw": 3
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 5,
+            "resp": 1,
+            "turn": 4,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 5,
+            "resp": 1,
+            "turn": 4,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 5,
+            "finish": 12,
+            "resp": 3,
+            "turn": 10,
+            "ready_wait": 7,
+            "max_cw": 4
+          },
+          "engine": {
+            "first_run": 5,
+            "finish": 12,
+            "resp": 3,
+            "turn": 10,
+            "ready_wait": 7,
+            "max_cw": 4
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 9,
+            "finish": 11,
+            "resp": 4,
+            "turn": 6,
+            "ready_wait": 4,
+            "max_cw": 4
+          },
+          "engine": {
+            "first_run": 9,
+            "finish": 11,
+            "resp": 4,
+            "turn": 6,
+            "ready_wait": 4,
+            "max_cw": 4
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "T_io_WEIGHT_FROZEN",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 9,
+            "resp": 0,
+            "turn": 9,
+            "ready_wait": 3,
+            "max_cw": 3
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 9,
+            "resp": 0,
+            "turn": 9,
+            "ready_wait": 3,
+            "max_cw": 3
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 5,
+            "resp": 1,
+            "turn": 4,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 5,
+            "resp": 1,
+            "turn": 4,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 5,
+            "finish": 12,
+            "resp": 3,
+            "turn": 10,
+            "ready_wait": 7,
+            "max_cw": 4
+          },
+          "engine": {
+            "first_run": 5,
+            "finish": 12,
+            "resp": 3,
+            "turn": 10,
+            "ready_wait": 7,
+            "max_cw": 4
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 9,
+            "finish": 11,
+            "resp": 4,
+            "turn": 6,
+            "ready_wait": 4,
+            "max_cw": 4
+          },
+          "engine": {
+            "first_run": 9,
+            "finish": 11,
+            "resp": 4,
+            "turn": 6,
+            "ready_wait": 4,
+            "max_cw": 4
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "T_pressure_RR",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 36,
+            "resp": 0,
+            "turn": 36,
+            "ready_wait": 22,
+            "max_cw": 8
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 36,
+            "resp": 0,
+            "turn": 36,
+            "ready_wait": 22,
+            "max_cw": 8
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 38,
+            "resp": 2,
+            "turn": 38,
+            "ready_wait": 24,
+            "max_cw": 8
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 38,
+            "resp": 2,
+            "turn": 38,
+            "ready_wait": 24,
+            "max_cw": 8
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          },
+          "engine": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          }
+        },
+        {
+          "pid": "P5",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 12,
+            "finish": 14,
+            "resp": 7,
+            "turn": 9,
+            "ready_wait": 7,
+            "max_cw": 7
+          },
+          "engine": {
+            "first_run": 12,
+            "finish": 14,
+            "resp": 7,
+            "turn": 9,
+            "ready_wait": 7,
+            "max_cw": 7
+          }
+        },
+        {
+          "pid": "P6",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 14,
+            "finish": 16,
+            "resp": 7,
+            "turn": 9,
+            "ready_wait": 7,
+            "max_cw": 7
+          },
+          "engine": {
+            "first_run": 14,
+            "finish": 16,
+            "resp": 7,
+            "turn": 9,
+            "ready_wait": 7,
+            "max_cw": 7
+          }
+        },
+        {
+          "pid": "P7",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 18,
+            "finish": 20,
+            "resp": 9,
+            "turn": 11,
+            "ready_wait": 9,
+            "max_cw": 9
+          },
+          "engine": {
+            "first_run": 18,
+            "finish": 20,
+            "resp": 9,
+            "turn": 11,
+            "ready_wait": 9,
+            "max_cw": 9
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "T_pressure_MLFQ",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 34,
+            "resp": 0,
+            "turn": 34,
+            "ready_wait": 20,
+            "max_cw": 12
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 34,
+            "resp": 0,
+            "turn": 34,
+            "ready_wait": 20,
+            "max_cw": 12
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 38,
+            "resp": 2,
+            "turn": 38,
+            "ready_wait": 24,
+            "max_cw": 14
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 38,
+            "resp": 2,
+            "turn": 38,
+            "ready_wait": 24,
+            "max_cw": 14
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          },
+          "engine": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          }
+        },
+        {
+          "pid": "P5",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          },
+          "engine": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          }
+        },
+        {
+          "pid": "P6",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 10,
+            "finish": 12,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          },
+          "engine": {
+            "first_run": 10,
+            "finish": 12,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          }
+        },
+        {
+          "pid": "P7",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 12,
+            "finish": 14,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          },
+          "engine": {
+            "first_run": 12,
+            "finish": 14,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "T_pressure_WEIGHT_MANUAL",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 36,
+            "resp": 0,
+            "turn": 36,
+            "ready_wait": 22,
+            "max_cw": 8
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 36,
+            "resp": 0,
+            "turn": 36,
+            "ready_wait": 22,
+            "max_cw": 8
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 8,
+            "finish": 38,
+            "resp": 8,
+            "turn": 38,
+            "ready_wait": 24,
+            "max_cw": 8
+          },
+          "engine": {
+            "first_run": 8,
+            "finish": 38,
+            "resp": 8,
+            "turn": 38,
+            "ready_wait": 24,
+            "max_cw": 8
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P5",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P6",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 12,
+            "finish": 14,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 12,
+            "finish": 14,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          }
+        },
+        {
+          "pid": "P7",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 14,
+            "finish": 16,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 14,
+            "finish": 16,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "T_pressure_WEIGHT_FROZEN",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 36,
+            "resp": 0,
+            "turn": 36,
+            "ready_wait": 22,
+            "max_cw": 8
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 36,
+            "resp": 0,
+            "turn": 36,
+            "ready_wait": 22,
+            "max_cw": 8
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 8,
+            "finish": 38,
+            "resp": 8,
+            "turn": 38,
+            "ready_wait": 24,
+            "max_cw": 8
+          },
+          "engine": {
+            "first_run": 8,
+            "finish": 38,
+            "resp": 8,
+            "turn": 38,
+            "ready_wait": 24,
+            "max_cw": 8
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P5",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P6",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 12,
+            "finish": 14,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 12,
+            "finish": 14,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          }
+        },
+        {
+          "pid": "P7",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 14,
+            "finish": 16,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 14,
+            "finish": 16,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "H_mixed_RR",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 16,
+            "resp": 0,
+            "turn": 16,
+            "ready_wait": 8,
+            "max_cw": 4
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 16,
+            "resp": 0,
+            "turn": 16,
+            "ready_wait": 8,
+            "max_cw": 4
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 4,
+            "finish": 13,
+            "resp": 2,
+            "turn": 11,
+            "ready_wait": 8,
+            "max_cw": 6
+          },
+          "engine": {
+            "first_run": 4,
+            "finish": 13,
+            "resp": 2,
+            "turn": 11,
+            "ready_wait": 8,
+            "max_cw": 6
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 4,
+            "turn": 6,
+            "ready_wait": 4,
+            "max_cw": 4
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 4,
+            "turn": 6,
+            "ready_wait": 4,
+            "max_cw": 4
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 10,
+            "finish": 18,
+            "resp": 5,
+            "turn": 13,
+            "ready_wait": 9,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 10,
+            "finish": 18,
+            "resp": 5,
+            "turn": 13,
+            "ready_wait": 9,
+            "max_cw": 5
+          }
+        },
+        {
+          "pid": "P5",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 13,
+            "finish": 14,
+            "resp": 6,
+            "turn": 7,
+            "ready_wait": 6,
+            "max_cw": 6
+          },
+          "engine": {
+            "first_run": 13,
+            "finish": 14,
+            "resp": 6,
+            "turn": 7,
+            "ready_wait": 6,
+            "max_cw": 6
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "H_mixed_MLFQ",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 18,
+            "resp": 0,
+            "turn": 18,
+            "ready_wait": 10,
+            "max_cw": 7
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 18,
+            "resp": 0,
+            "turn": 18,
+            "ready_wait": 10,
+            "max_cw": 7
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 14,
+            "resp": 0,
+            "turn": 12,
+            "ready_wait": 9,
+            "max_cw": 9
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 14,
+            "resp": 0,
+            "turn": 12,
+            "ready_wait": 9,
+            "max_cw": 9
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 2,
+            "turn": 4,
+            "ready_wait": 2,
+            "max_cw": 2
+          },
+          "engine": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 2,
+            "turn": 4,
+            "ready_wait": 2,
+            "max_cw": 2
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 16,
+            "resp": 1,
+            "turn": 11,
+            "ready_wait": 7,
+            "max_cw": 6
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 16,
+            "resp": 1,
+            "turn": 11,
+            "ready_wait": 7,
+            "max_cw": 6
+          }
+        },
+        {
+          "pid": "P5",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 8,
+            "finish": 9,
+            "resp": 1,
+            "turn": 2,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 8,
+            "finish": 9,
+            "resp": 1,
+            "turn": 2,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "H_mixed_WEIGHT_MANUAL",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 18,
+            "resp": 0,
+            "turn": 18,
+            "ready_wait": 10,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 18,
+            "resp": 0,
+            "turn": 18,
+            "ready_wait": 10,
+            "max_cw": 5
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 14,
+            "resp": 4,
+            "turn": 12,
+            "ready_wait": 9,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 14,
+            "resp": 4,
+            "turn": 12,
+            "ready_wait": 9,
+            "max_cw": 5
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 0,
+            "turn": 2,
+            "ready_wait": 0,
+            "max_cw": 0
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 0,
+            "turn": 2,
+            "ready_wait": 0,
+            "max_cw": 0
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 9,
+            "finish": 16,
+            "resp": 4,
+            "turn": 11,
+            "ready_wait": 7,
+            "max_cw": 4
+          },
+          "engine": {
+            "first_run": 9,
+            "finish": 16,
+            "resp": 4,
+            "turn": 11,
+            "ready_wait": 7,
+            "max_cw": 4
+          }
+        },
+        {
+          "pid": "P5",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 8,
+            "finish": 9,
+            "resp": 1,
+            "turn": 2,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 8,
+            "finish": 9,
+            "resp": 1,
+            "turn": 2,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "H_mixed_WEIGHT_FROZEN",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 18,
+            "resp": 0,
+            "turn": 18,
+            "ready_wait": 10,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 18,
+            "resp": 0,
+            "turn": 18,
+            "ready_wait": 10,
+            "max_cw": 5
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 14,
+            "resp": 4,
+            "turn": 12,
+            "ready_wait": 9,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 14,
+            "resp": 4,
+            "turn": 12,
+            "ready_wait": 9,
+            "max_cw": 5
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 0,
+            "turn": 2,
+            "ready_wait": 0,
+            "max_cw": 0
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 0,
+            "turn": 2,
+            "ready_wait": 0,
+            "max_cw": 0
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 9,
+            "finish": 16,
+            "resp": 4,
+            "turn": 11,
+            "ready_wait": 7,
+            "max_cw": 4
+          },
+          "engine": {
+            "first_run": 9,
+            "finish": 16,
+            "resp": 4,
+            "turn": 11,
+            "ready_wait": 7,
+            "max_cw": 4
+          }
+        },
+        {
+          "pid": "P5",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 8,
+            "finish": 9,
+            "resp": 1,
+            "turn": 2,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 8,
+            "finish": 9,
+            "resp": 1,
+            "turn": 2,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "H_burst_RR",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 25,
+            "resp": 0,
+            "turn": 25,
+            "ready_wait": 14,
+            "max_cw": 8
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 25,
+            "resp": 0,
+            "turn": 25,
+            "ready_wait": 14,
+            "max_cw": 8
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 20,
+            "resp": 1,
+            "turn": 19,
+            "ready_wait": 13,
+            "max_cw": 8
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 20,
+            "resp": 1,
+            "turn": 19,
+            "ready_wait": 13,
+            "max_cw": 8
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 10,
+            "finish": 12,
+            "resp": 6,
+            "turn": 8,
+            "ready_wait": 6,
+            "max_cw": 6
+          },
+          "engine": {
+            "first_run": 10,
+            "finish": 12,
+            "resp": 6,
+            "turn": 8,
+            "ready_wait": 6,
+            "max_cw": 6
+          }
+        },
+        {
+          "pid": "P5",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 12,
+            "finish": 14,
+            "resp": 7,
+            "turn": 9,
+            "ready_wait": 7,
+            "max_cw": 7
+          },
+          "engine": {
+            "first_run": 12,
+            "finish": 14,
+            "resp": 7,
+            "turn": 9,
+            "ready_wait": 7,
+            "max_cw": 7
+          }
+        },
+        {
+          "pid": "P6",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 16,
+            "finish": 18,
+            "resp": 10,
+            "turn": 12,
+            "ready_wait": 10,
+            "max_cw": 10
+          },
+          "engine": {
+            "first_run": 16,
+            "finish": 18,
+            "resp": 10,
+            "turn": 12,
+            "ready_wait": 10,
+            "max_cw": 10
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "H_burst_MLFQ",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 25,
+            "resp": 0,
+            "turn": 25,
+            "ready_wait": 14,
+            "max_cw": 10
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 25,
+            "resp": 0,
+            "turn": 25,
+            "ready_wait": 14,
+            "max_cw": 10
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 20,
+            "resp": 1,
+            "turn": 19,
+            "ready_wait": 13,
+            "max_cw": 12
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 20,
+            "resp": 1,
+            "turn": 19,
+            "ready_wait": 13,
+            "max_cw": 12
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 2,
+            "turn": 4,
+            "ready_wait": 2,
+            "max_cw": 2
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 2,
+            "turn": 4,
+            "ready_wait": 2,
+            "max_cw": 2
+          }
+        },
+        {
+          "pid": "P5",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          },
+          "engine": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          }
+        },
+        {
+          "pid": "P6",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 10,
+            "finish": 12,
+            "resp": 4,
+            "turn": 6,
+            "ready_wait": 4,
+            "max_cw": 4
+          },
+          "engine": {
+            "first_run": 10,
+            "finish": 12,
+            "resp": 4,
+            "turn": 6,
+            "ready_wait": 4,
+            "max_cw": 4
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "H_burst_WEIGHT_MANUAL",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 25,
+            "resp": 0,
+            "turn": 25,
+            "ready_wait": 14,
+            "max_cw": 8
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 25,
+            "resp": 0,
+            "turn": 25,
+            "ready_wait": 14,
+            "max_cw": 8
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 20,
+            "resp": 1,
+            "turn": 19,
+            "ready_wait": 13,
+            "max_cw": 8
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 20,
+            "resp": 1,
+            "turn": 19,
+            "ready_wait": 13,
+            "max_cw": 8
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 2,
+            "turn": 4,
+            "ready_wait": 2,
+            "max_cw": 2
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 2,
+            "turn": 4,
+            "ready_wait": 2,
+            "max_cw": 2
+          }
+        },
+        {
+          "pid": "P5",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          },
+          "engine": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          }
+        },
+        {
+          "pid": "P6",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 14,
+            "finish": 16,
+            "resp": 8,
+            "turn": 10,
+            "ready_wait": 8,
+            "max_cw": 8
+          },
+          "engine": {
+            "first_run": 14,
+            "finish": 16,
+            "resp": 8,
+            "turn": 10,
+            "ready_wait": 8,
+            "max_cw": 8
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "H_burst_WEIGHT_FROZEN",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 25,
+            "resp": 0,
+            "turn": 25,
+            "ready_wait": 14,
+            "max_cw": 8
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 25,
+            "resp": 0,
+            "turn": 25,
+            "ready_wait": 14,
+            "max_cw": 8
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 20,
+            "resp": 1,
+            "turn": 19,
+            "ready_wait": 13,
+            "max_cw": 8
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 20,
+            "resp": 1,
+            "turn": 19,
+            "ready_wait": 13,
+            "max_cw": 8
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 2,
+            "turn": 4,
+            "ready_wait": 2,
+            "max_cw": 2
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 2,
+            "turn": 4,
+            "ready_wait": 2,
+            "max_cw": 2
+          }
+        },
+        {
+          "pid": "P5",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          },
+          "engine": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          }
+        },
+        {
+          "pid": "P6",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 14,
+            "finish": 16,
+            "resp": 8,
+            "turn": 10,
+            "ready_wait": 8,
+            "max_cw": 8
+          },
+          "engine": {
+            "first_run": 14,
+            "finish": 16,
+            "resp": 8,
+            "turn": 10,
+            "ready_wait": 8,
+            "max_cw": 8
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "H_io_RR",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 10,
+            "resp": 0,
+            "turn": 10,
+            "ready_wait": 3,
+            "max_cw": 3
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 10,
+            "resp": 0,
+            "turn": 10,
+            "ready_wait": 3,
+            "max_cw": 3
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 8,
+            "resp": 1,
+            "turn": 7,
+            "ready_wait": 3,
+            "max_cw": 2
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 8,
+            "resp": 1,
+            "turn": 7,
+            "ready_wait": 3,
+            "max_cw": 2
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 10,
+            "finish": 12,
+            "resp": 4,
+            "turn": 6,
+            "ready_wait": 4,
+            "max_cw": 4
+          },
+          "engine": {
+            "first_run": 10,
+            "finish": 12,
+            "resp": 4,
+            "turn": 6,
+            "ready_wait": 4,
+            "max_cw": 4
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "H_io_MLFQ",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 12,
+            "resp": 0,
+            "turn": 12,
+            "ready_wait": 5,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 12,
+            "resp": 0,
+            "turn": 12,
+            "ready_wait": 5,
+            "max_cw": 5
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 10,
+            "resp": 1,
+            "turn": 9,
+            "ready_wait": 5,
+            "max_cw": 4
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 10,
+            "resp": 1,
+            "turn": 9,
+            "ready_wait": 5,
+            "max_cw": 4
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 0,
+            "turn": 2,
+            "ready_wait": 0,
+            "max_cw": 0
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 0,
+            "turn": 2,
+            "ready_wait": 0,
+            "max_cw": 0
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "H_io_WEIGHT_MANUAL",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 12,
+            "resp": 0,
+            "turn": 12,
+            "ready_wait": 5,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 12,
+            "resp": 0,
+            "turn": 12,
+            "ready_wait": 5,
+            "max_cw": 5
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 6,
+            "resp": 1,
+            "turn": 5,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 6,
+            "resp": 1,
+            "turn": 5,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 0,
+            "turn": 2,
+            "ready_wait": 0,
+            "max_cw": 0
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 0,
+            "turn": 2,
+            "ready_wait": 0,
+            "max_cw": 0
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "H_io_WEIGHT_FROZEN",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 12,
+            "resp": 0,
+            "turn": 12,
+            "ready_wait": 5,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 12,
+            "resp": 0,
+            "turn": 12,
+            "ready_wait": 5,
+            "max_cw": 5
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 6,
+            "resp": 1,
+            "turn": 5,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 6,
+            "resp": 1,
+            "turn": 5,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 0,
+            "turn": 2,
+            "ready_wait": 0,
+            "max_cw": 0
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 0,
+            "turn": 2,
+            "ready_wait": 0,
+            "max_cw": 0
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "H_pressure_RR",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 41,
+            "resp": 0,
+            "turn": 41,
+            "ready_wait": 25,
+            "max_cw": 8
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 41,
+            "resp": 0,
+            "turn": 41,
+            "ready_wait": 25,
+            "max_cw": 8
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 39,
+            "resp": 1,
+            "turn": 38,
+            "ready_wait": 25,
+            "max_cw": 10
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 39,
+            "resp": 1,
+            "turn": 38,
+            "ready_wait": 25,
+            "max_cw": 10
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          },
+          "engine": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          }
+        },
+        {
+          "pid": "P5",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 12,
+            "finish": 14,
+            "resp": 7,
+            "turn": 9,
+            "ready_wait": 7,
+            "max_cw": 7
+          },
+          "engine": {
+            "first_run": 12,
+            "finish": 14,
+            "resp": 7,
+            "turn": 9,
+            "ready_wait": 7,
+            "max_cw": 7
+          }
+        },
+        {
+          "pid": "P6",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 14,
+            "finish": 16,
+            "resp": 7,
+            "turn": 9,
+            "ready_wait": 7,
+            "max_cw": 7
+          },
+          "engine": {
+            "first_run": 14,
+            "finish": 16,
+            "resp": 7,
+            "turn": 9,
+            "ready_wait": 7,
+            "max_cw": 7
+          }
+        },
+        {
+          "pid": "P7",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 18,
+            "finish": 20,
+            "resp": 9,
+            "turn": 11,
+            "ready_wait": 9,
+            "max_cw": 9
+          },
+          "engine": {
+            "first_run": 18,
+            "finish": 20,
+            "resp": 9,
+            "turn": 11,
+            "ready_wait": 9,
+            "max_cw": 9
+          }
+        },
+        {
+          "pid": "P8",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 20,
+            "finish": 22,
+            "resp": 9,
+            "turn": 11,
+            "ready_wait": 9,
+            "max_cw": 9
+          },
+          "engine": {
+            "first_run": 20,
+            "finish": 22,
+            "resp": 9,
+            "turn": 11,
+            "ready_wait": 9,
+            "max_cw": 9
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "H_pressure_MLFQ",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 41,
+            "resp": 0,
+            "turn": 41,
+            "ready_wait": 25,
+            "max_cw": 14
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 41,
+            "resp": 0,
+            "turn": 41,
+            "ready_wait": 25,
+            "max_cw": 14
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 37,
+            "resp": 1,
+            "turn": 36,
+            "ready_wait": 23,
+            "max_cw": 16
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 37,
+            "resp": 1,
+            "turn": 36,
+            "ready_wait": 23,
+            "max_cw": 16
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          },
+          "engine": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          }
+        },
+        {
+          "pid": "P5",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          },
+          "engine": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          }
+        },
+        {
+          "pid": "P6",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 10,
+            "finish": 12,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          },
+          "engine": {
+            "first_run": 10,
+            "finish": 12,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          }
+        },
+        {
+          "pid": "P7",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 12,
+            "finish": 14,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          },
+          "engine": {
+            "first_run": 12,
+            "finish": 14,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          }
+        },
+        {
+          "pid": "P8",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 14,
+            "finish": 16,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          },
+          "engine": {
+            "first_run": 14,
+            "finish": 16,
+            "resp": 3,
+            "turn": 5,
+            "ready_wait": 3,
+            "max_cw": 3
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "H_pressure_WEIGHT_MANUAL",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 41,
+            "resp": 0,
+            "turn": 41,
+            "ready_wait": 25,
+            "max_cw": 10
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 41,
+            "resp": 0,
+            "turn": 41,
+            "ready_wait": 25,
+            "max_cw": 10
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 10,
+            "finish": 39,
+            "resp": 9,
+            "turn": 38,
+            "ready_wait": 25,
+            "max_cw": 9
+          },
+          "engine": {
+            "first_run": 10,
+            "finish": 39,
+            "resp": 9,
+            "turn": 38,
+            "ready_wait": 25,
+            "max_cw": 9
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P5",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P6",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P7",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 14,
+            "finish": 16,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 14,
+            "finish": 16,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          }
+        },
+        {
+          "pid": "P8",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 16,
+            "finish": 18,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 16,
+            "finish": 18,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "H_pressure_WEIGHT_FROZEN",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 41,
+            "resp": 0,
+            "turn": 41,
+            "ready_wait": 25,
+            "max_cw": 10
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 41,
+            "resp": 0,
+            "turn": 41,
+            "ready_wait": 25,
+            "max_cw": 10
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 10,
+            "finish": 39,
+            "resp": 9,
+            "turn": 38,
+            "ready_wait": 25,
+            "max_cw": 9
+          },
+          "engine": {
+            "first_run": 10,
+            "finish": 39,
+            "resp": 9,
+            "turn": 38,
+            "ready_wait": 25,
+            "max_cw": 9
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P5",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P6",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P7",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 14,
+            "finish": 16,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 14,
+            "finish": 16,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          }
+        },
+        {
+          "pid": "P8",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 16,
+            "finish": 18,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 16,
+            "finish": 18,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "MECH_WEIGHT_SAME_W_ON",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "A",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 13,
+            "resp": 0,
+            "turn": 13,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 13,
+            "resp": 0,
+            "turn": 13,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "B",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 8,
+            "finish": 9,
+            "resp": 8,
+            "turn": 9,
+            "ready_wait": 8,
+            "max_cw": 8
+          },
+          "engine": {
+            "first_run": 8,
+            "finish": 9,
+            "resp": 8,
+            "turn": 9,
+            "ready_wait": 8,
+            "max_cw": 8
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "MECH_WEIGHT_SAME_W_OFF",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "A",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 12,
+            "resp": 0,
+            "turn": 12,
+            "ready_wait": 0,
+            "max_cw": 0
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 12,
+            "resp": 0,
+            "turn": 12,
+            "ready_wait": 0,
+            "max_cw": 0
+          }
+        },
+        {
+          "pid": "B",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 12,
+            "finish": 13,
+            "resp": 12,
+            "turn": 13,
+            "ready_wait": 12,
+            "max_cw": 12
+          },
+          "engine": {
+            "first_run": 12,
+            "finish": 13,
+            "resp": 12,
+            "turn": 13,
+            "ready_wait": 12,
+            "max_cw": 12
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "MECH_PROTECT_SAME_ON_w0.6",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "A",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 6,
+            "resp": 0,
+            "turn": 6,
+            "ready_wait": 0,
+            "max_cw": 0
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 6,
+            "resp": 0,
+            "turn": 6,
+            "ready_wait": 0,
+            "max_cw": 0
+          }
+        },
+        {
+          "pid": "B",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 7,
+            "resp": 5,
+            "turn": 6,
+            "ready_wait": 5,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 7,
+            "resp": 5,
+            "turn": 6,
+            "ready_wait": 5,
+            "max_cw": 5
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "MECH_PROTECT_SAME_ON_w0.1",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "A",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 7,
+            "resp": 0,
+            "turn": 7,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 7,
+            "resp": 0,
+            "turn": 7,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "B",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 3,
+            "resp": 1,
+            "turn": 2,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 3,
+            "resp": 1,
+            "turn": 2,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "MECH_LONG_PROTECT_ON",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 41,
+            "resp": 0,
+            "turn": 41,
+            "ready_wait": 25,
+            "max_cw": 10
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 41,
+            "resp": 0,
+            "turn": 41,
+            "ready_wait": 25,
+            "max_cw": 10
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 10,
+            "finish": 39,
+            "resp": 9,
+            "turn": 38,
+            "ready_wait": 25,
+            "max_cw": 9
+          },
+          "engine": {
+            "first_run": 10,
+            "finish": 39,
+            "resp": 9,
+            "turn": 38,
+            "ready_wait": 25,
+            "max_cw": 9
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P5",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P6",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P7",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 14,
+            "finish": 16,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 14,
+            "finish": 16,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          }
+        },
+        {
+          "pid": "P8",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 16,
+            "finish": 18,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          },
+          "engine": {
+            "first_run": 16,
+            "finish": 18,
+            "resp": 5,
+            "turn": 7,
+            "ready_wait": 5,
+            "max_cw": 5
+          }
+        }
+      ]
+    },
+    {
+      "run_id": "MECH_LONG_PROTECT_OFF",
+      "identity_ok": true,
+      "checks": [
+        {
+          "pid": "P1",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 0,
+            "finish": 41,
+            "resp": 0,
+            "turn": 41,
+            "ready_wait": 25,
+            "max_cw": 14
+          },
+          "engine": {
+            "first_run": 0,
+            "finish": 41,
+            "resp": 0,
+            "turn": 41,
+            "ready_wait": 25,
+            "max_cw": 14
+          }
+        },
+        {
+          "pid": "P2",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 14,
+            "finish": 39,
+            "resp": 13,
+            "turn": 38,
+            "ready_wait": 25,
+            "max_cw": 13
+          },
+          "engine": {
+            "first_run": 14,
+            "finish": 39,
+            "resp": 13,
+            "turn": 38,
+            "ready_wait": 25,
+            "max_cw": 13
+          }
+        },
+        {
+          "pid": "P3",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 2,
+            "finish": 4,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P4",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 4,
+            "finish": 6,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P5",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 6,
+            "finish": 8,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P6",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 8,
+            "finish": 10,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P7",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 10,
+            "finish": 12,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 10,
+            "finish": 12,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        },
+        {
+          "pid": "P8",
+          "ok": true,
+          "mismatches": [],
+          "c3": {
+            "first_run": 12,
+            "finish": 14,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          },
+          "engine": {
+            "first_run": 12,
+            "finish": 14,
+            "resp": 1,
+            "turn": 3,
+            "ready_wait": 1,
+            "max_cw": 1
+          }
+        }
+      ]
+    }
+  ],
+  "expected_check": [
+    {
+      "run_id": "C_AB_RR",
+      "checks": [
+        {
+          "key": "B_first",
+          "expected": 2,
+          "actual": 2,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "run_id": "C_AB_MLFQ",
+      "checks": [
+        {
+          "key": "B_first",
+          "expected": 2,
+          "actual": 2,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "run_id": "C_AB_WEIGHT_MANUAL",
+      "checks": [
+        {
+          "key": "B_resp",
+          "expected": 5,
+          "actual": 5,
+          "ok": true
+        },
+        {
+          "key": "A_turn",
+          "expected": 6,
+          "actual": 6,
+          "ok": true
+        },
+        {
+          "key": "end",
+          "expected": 7,
+          "actual": 7,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "run_id": "MECH_WEIGHT_SAME_W_ON",
+      "checks": [
+        {
+          "key": "B_first",
+          "expected": 8,
+          "actual": 8,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "run_id": "MECH_WEIGHT_SAME_W_OFF",
+      "checks": [
+        {
+          "key": "B_first",
+          "expected": 12,
+          "actual": 12,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "run_id": "MECH_PROTECT_SAME_ON_w0.6",
+      "checks": [
+        {
+          "key": "B_resp",
+          "expected": 5,
+          "actual": 5,
+          "ok": true
+        },
+        {
+          "key": "A_turn",
+          "expected": 6,
+          "actual": 6,
+          "ok": true
+        }
+      ]
+    },
+    {
+      "run_id": "MECH_PROTECT_SAME_ON_w0.1",
+      "checks": [
+        {
+          "key": "B_resp",
+          "expected": 1,
+          "actual": 1,
+          "ok": true
+        },
+        {
+          "key": "A_turn",
+          "expected": 7,
+          "actual": 7,
+          "ok": true
+        }
+      ]
+    }
+  ],
+  "outputs": [
+    "engine_raw.json",
+    "engine_logs.json",
+    "metrics.json",
+    "metrics.csv",
+    "per_process.csv",
+    "first_divergence.csv",
+    "gantt_CAB_four.png",
+    "bars_CAB_four.png"
+  ]
+}
