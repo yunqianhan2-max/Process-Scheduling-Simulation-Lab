@@ -55,16 +55,23 @@ class A2EngineBridge:
         self._process = None
         if process is None:
             return
-        if process.stdin is not None:
-            process.stdin.close()
+        error = ""
         try:
-            process.wait(timeout=5)
-        except subprocess.TimeoutExpired:
-            process.kill()
-            process.wait(timeout=5)
-        if process.returncode not in (0, None):
-            error = process.stderr.read().strip() if process.stderr is not None else ""
-            raise RuntimeError(f"A2 engine evaluator failed: {error}")
+            if process.stdin is not None and not process.stdin.closed:
+                process.stdin.close()
+            try:
+                process.wait(timeout=5)
+            except subprocess.TimeoutExpired:
+                process.kill()
+                process.wait(timeout=5)
+            if process.stderr is not None:
+                error = process.stderr.read().strip()
+            if process.returncode not in (0, None):
+                raise RuntimeError(f"A2 engine evaluator failed: {error}")
+        finally:
+            for stream in (process.stdin, process.stdout, process.stderr):
+                if stream is not None and not stream.closed:
+                    stream.close()
 
     def __exit__(self, exc_type: Any, exc: Any, traceback: Any) -> None:
         self.close()
