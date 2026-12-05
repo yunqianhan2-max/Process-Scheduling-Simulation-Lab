@@ -1,0 +1,35 @@
+run_id=20261205T094538822626Z_pso_seed_20261215
+seed=20261215
+input_sha256=44903f179b9e0365bef9e58dc9aed64ba42e39ece6c294e052382015787a90d0
+training_cases=T_mixed,T_burst,T_io,T_pressure
+training_seed=20261202
+configuration={"boundary_handling": "clip position to [0,1] and set velocity to 0 when crossed", "duplicate_positions": "evaluated and counted each time; no caching", "global_best_tie_break": "exact rational J, then smaller evaluated weight, then particle index", "method": "global_best_particle_swarm", "objective": "0.5*urgent_avg_response + 0.3*all_avg_turnaround + 0.2*normal_max_continuous_wait", "particle_count": 12, "personal_best_tie_break": "exact rational J, then smaller evaluated weight", "population_evaluations": 21, "position_initialization": "uniform on [0,1], draw from random.Random(seed)", "position_update": "x = x + v", "protection": true, "protection_threshold_tick": 8, "quantum_tick": 2, "random_draw_order": "particle index order; r1 then r2 for each particle; synchronous gbest per generation", "reference_wait_tick": 4, "scenario_aggregation": "equal mean of the four per-scene J values", "update_rounds_after_initial_evaluation": 20, "velocity_clamp": null, "velocity_formula": "v = 0.7*v + 1.5*r1*(pbest-x) + 1.5*r2*(gbest-x)", "velocity_initialization": "uniform on [-0.2,0.2], immediately after each position draw"}
+iteration=00 best_w=0.513047967289 best_J=5.0080 exact=5609/1120 weight_evaluations=12 scenario_simulations=48 round_elapsed_seconds=0.008082600 cumulative_elapsed_seconds=0.052392600
+iteration=01 best_w=0.513047967289 best_J=5.0080 exact=5609/1120 weight_evaluations=12 scenario_simulations=48 round_elapsed_seconds=0.003876600 cumulative_elapsed_seconds=0.056287100
+iteration=02 best_w=0.432856886982 best_J=5.0080 exact=5609/1120 weight_evaluations=12 scenario_simulations=48 round_elapsed_seconds=0.003643900 cumulative_elapsed_seconds=0.059945600
+iteration=03 best_w=0.432856886982 best_J=5.0080 exact=5609/1120 weight_evaluations=12 scenario_simulations=48 round_elapsed_seconds=0.003189200 cumulative_elapsed_seconds=0.063148800
+iteration=04 best_w=0.431913070355 best_J=5.0080 exact=5609/1120 weight_evaluations=12 scenario_simulations=48 round_elapsed_seconds=0.003188700 cumulative_elapsed_seconds=0.066354800
+iteration=05 best_w=0.431913070355 best_J=5.0080 exact=5609/1120 weight_evaluations=12 scenario_simulations=48 round_elapsed_seconds=0.003153300 cumulative_elapsed_seconds=0.069524100
+iteration=06 best_w=0.431913070355 best_J=5.0080 exact=5609/1120 weight_evaluations=12 scenario_simulations=48 round_elapsed_seconds=0.003399100 cumulative_elapsed_seconds=0.072937700
+iteration=07 best_w=0.431913070355 best_J=5.0080 exact=5609/1120 weight_evaluations=12 scenario_simulations=48 round_elapsed_seconds=0.002866800 cumulative_elapsed_seconds=0.075818900
+iteration=08 best_w=0.431278524897 best_J=5.0080 exact=5609/1120 weight_evaluations=12 scenario_simulations=48 round_elapsed_seconds=0.003298900 cumulative_elapsed_seconds=0.079133900
+iteration=09 best_w=0.431278524897 best_J=5.0080 exact=5609/1120 weight_evaluations=12 scenario_simulations=48 round_elapsed_seconds=0.003193700 cumulative_elapsed_seconds=0.082342100
+iteration=10 best_w=0.43033072566 best_J=5.0080 exact=5609/1120 weight_evaluations=12 scenario_simulations=48 round_elapsed_seconds=0.003059300 cumulative_elapsed_seconds=0.085416800
+iteration=11 best_w=0.43033072566 best_J=5.0080 exact=5609/1120 weight_evaluations=12 scenario_simulations=48 round_elapsed_seconds=0.003107100 cumulative_elapsed_seconds=0.088542100
+iteration=12 best_w=0.43033072566 best_J=5.0080 exact=5609/1120 weight_evaluations=12 scenario_simulations=48 round_elapsed_seconds=0.003208200 cumulative_elapsed_seconds=0.091765300
+iteration=13 best_w=0.43033072566 best_J=5.0080 exact=5609/1120 weight_evaluations=12 scenario_simulations=48 round_elapsed_seconds=0.002821600 cumulative_elapsed_seconds=0.094601500
+iteration=14 best_w=0.43033072566 best_J=5.0080 exact=5609/1120 weight_evaluations=12 scenario_simulations=48 round_elapsed_seconds=0.002689300 cumulative_elapsed_seconds=0.097306400
+iteration=15 best_w=0.43033072566 best_J=5.0080 exact=5609/1120 weight_evaluations=12 scenario_simulations=48 round_elapsed_seconds=0.003518300 cumulative_elapsed_seconds=0.100848300
+iteration=16 best_w=0.429979792766 best_J=5.0080 exact=5609/1120 weight_evaluations=12 scenario_simulations=48 round_elapsed_seconds=0.003128500 cumulative_elapsed_seconds=0.103991800
+iteration=17 best_w=0.429979792766 best_J=5.0080 exact=5609/1120 weight_evaluations=12 scenario_simulations=48 round_elapsed_seconds=0.003011600 cumulative_elapsed_seconds=0.107018200
+iteration=18 best_w=0.429979792766 best_J=5.0080 exact=5609/1120 weight_evaluations=12 scenario_simulations=48 round_elapsed_seconds=0.004096600 cumulative_elapsed_seconds=0.111130500
+iteration=19 best_w=0.429979792766 best_J=5.0080 exact=5609/1120 weight_evaluations=12 scenario_simulations=48 round_elapsed_seconds=0.003235000 cumulative_elapsed_seconds=0.114382200
+iteration=20 best_w=0.429979792766 best_J=5.0080 exact=5609/1120 weight_evaluations=12 scenario_simulations=48 round_elapsed_seconds=0.002624900 cumulative_elapsed_seconds=0.117024800
+weight_evaluations=252
+scenario_simulations=1008
+elapsed_seconds=0.125083200
+best_weight=0.429979792766
+best_mean_J=5.0080
+grid_best_weight=0.45
+grid_best_J=5.0080
+pso_matches_or_beats_grid=True

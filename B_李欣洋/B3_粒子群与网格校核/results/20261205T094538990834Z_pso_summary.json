@@ -1,0 +1,414 @@
+{
+  "schema_version": 1,
+  "experiment": "B3_particle_swarm_summary",
+  "run_id": "20261205T094538990834Z_pso_summary",
+  "timestamp_utc": "2026-12-05T09:45:38.990855+00:00",
+  "seeds": [
+    20261211,
+    20261212,
+    20261213,
+    20261214,
+    20261215
+  ],
+  "grid_baseline": {
+    "result_file": "B_李欣洋/B3_粒子群与网格校核/results/20261204T144934861331Z_grid_primary.json",
+    "input_sha256": "44903f179b9e0365bef9e58dc9aed64ba42e39ece6c294e052382015787a90d0",
+    "weight": 0.45,
+    "weight_text": "0.45",
+    "mean_J": {
+      "numerator": 5609,
+      "denominator": 1120,
+      "decimal": 5.008035714285715,
+      "display": "5.0080"
+    },
+    "weight_evaluations": 21,
+    "scenario_simulations": 84,
+    "elapsed_seconds": 0.07483960001263767
+  },
+  "counts": {
+    "seed_runs": 5,
+    "weight_evaluations": 1260,
+    "scenario_simulations": 5040
+  },
+  "sum_of_seed_search_seconds": 0.630103000003146,
+  "orchestration_seconds_excluding_result_file_writes": 1.1042937000165693,
+  "per_seed": [
+    {
+      "seed": 20261211,
+      "result_file": "B_李欣洋/B3_粒子群与网格校核/results/20261205T094537941994Z_pso_seed_20261211.json",
+      "weight": 0.4293394500543979,
+      "mean_J": {
+        "numerator": 5609,
+        "denominator": 1120,
+        "decimal": 5.008035714285715,
+        "display": "5.0080"
+      },
+      "elapsed_seconds": 0.1293236000055913,
+      "weight_evaluations": 252,
+      "scenario_simulations": 1008,
+      "matches_or_beats_grid": true
+    },
+    {
+      "seed": 20261212,
+      "result_file": "B_李欣洋/B3_粒子群与网格校核/results/20261205T094538167909Z_pso_seed_20261212.json",
+      "weight": 0.42859904384739983,
+      "mean_J": {
+        "numerator": 5609,
+        "denominator": 1120,
+        "decimal": 5.008035714285715,
+        "display": "5.0080"
+      },
+      "elapsed_seconds": 0.12768380000488833,
+      "weight_evaluations": 252,
+      "scenario_simulations": 1008,
+      "matches_or_beats_grid": true
+    },
+    {
+      "seed": 20261213,
+      "result_file": "B_李欣洋/B3_粒子群与网格校核/results/20261205T094538385845Z_pso_seed_20261213.json",
+      "weight": 0.42938200851952646,
+      "mean_J": {
+        "numerator": 5609,
+        "denominator": 1120,
+        "decimal": 5.008035714285715,
+        "display": "5.0080"
+      },
+      "elapsed_seconds": 0.12387270000181161,
+      "weight_evaluations": 252,
+      "scenario_simulations": 1008,
+      "matches_or_beats_grid": true
+    },
+    {
+      "seed": 20261214,
+      "result_file": "B_李欣洋/B3_粒子群与网格校核/results/20261205T094538603060Z_pso_seed_20261214.json",
+      "weight": 0.42866718624223143,
+      "mean_J": {
+        "numerator": 5609,
+        "denominator": 1120,
+        "decimal": 5.008035714285715,
+        "display": "5.0080"
+      },
+      "elapsed_seconds": 0.1241396999976132,
+      "weight_evaluations": 252,
+      "scenario_simulations": 1008,
+      "matches_or_beats_grid": true
+    },
+    {
+      "seed": 20261215,
+      "result_file": "B_李欣洋/B3_粒子群与网格校核/results/20261205T094538822626Z_pso_seed_20261215.json",
+      "weight": 0.4299797927664132,
+      "mean_J": {
+        "numerator": 5609,
+        "denominator": 1120,
+        "decimal": 5.008035714285715,
+        "display": "5.0080"
+      },
+      "elapsed_seconds": 0.12508319999324158,
+      "weight_evaluations": 252,
+      "scenario_simulations": 1008,
+      "matches_or_beats_grid": true
+    }
+  ],
+  "pso_best_across_all_seeds": {
+    "seed": 20261212,
+    "weight": 0.42859904384739983,
+    "mean_J": {
+      "numerator": 5609,
+      "denominator": 1120,
+      "decimal": 5.008035714285715,
+      "display": "5.0080"
+    },
+    "components": {
+      "urgent_average_response": {
+        "numerator": 7,
+        "denominator": 5,
+        "decimal": 1.4,
+        "display": "1.4000"
+      },
+      "all_average_turnaround": {
+        "numerator": 3481,
+        "denominator": 336,
+        "decimal": 10.360119047619047,
+        "display": "10.3601"
+      },
+      "normal_max_continuous_wait": {
+        "numerator": 6,
+        "denominator": 1,
+        "decimal": 6.0,
+        "display": "6.0000"
+      }
+    },
+    "scenes": [
+      {
+        "case_id": "T_mixed",
+        "urgent_count": 1,
+        "normal_count": 3,
+        "urgent_average_response": {
+          "numerator": 1,
+          "denominator": 1,
+          "decimal": 1.0,
+          "display": "1.0000"
+        },
+        "all_average_turnaround": {
+          "numerator": 8,
+          "denominator": 1,
+          "decimal": 8.0,
+          "display": "8.0000"
+        },
+        "normal_max_continuous_wait": 4,
+        "J": {
+          "numerator": 37,
+          "denominator": 10,
+          "decimal": 3.7,
+          "display": "3.7000"
+        },
+        "end": 17,
+        "per_process": [
+          {
+            "pid": "P1",
+            "urgency": 0,
+            "response": 0,
+            "turnaround": 17,
+            "max_ready_streak": 4
+          },
+          {
+            "pid": "P2",
+            "urgency": 0,
+            "response": 1,
+            "turnaround": 3,
+            "max_ready_streak": 1
+          },
+          {
+            "pid": "P3",
+            "urgency": 1,
+            "response": 1,
+            "turnaround": 3,
+            "max_ready_streak": 1
+          },
+          {
+            "pid": "P4",
+            "urgency": 0,
+            "response": 4,
+            "turnaround": 9,
+            "max_ready_streak": 4
+          }
+        ]
+      },
+      {
+        "case_id": "T_burst",
+        "urgent_count": 3,
+        "normal_count": 3,
+        "urgent_average_response": {
+          "numerator": 1,
+          "denominator": 1,
+          "decimal": 1.0,
+          "display": "1.0000"
+        },
+        "all_average_turnaround": {
+          "numerator": 37,
+          "denominator": 3,
+          "decimal": 12.333333333333334,
+          "display": "12.3333"
+        },
+        "normal_max_continuous_wait": 8,
+        "J": {
+          "numerator": 29,
+          "denominator": 5,
+          "decimal": 5.8,
+          "display": "5.8000"
+        },
+        "end": 26,
+        "per_process": [
+          {
+            "pid": "P1",
+            "urgency": 0,
+            "response": 0,
+            "turnaround": 26,
+            "max_ready_streak": 8
+          },
+          {
+            "pid": "P2",
+            "urgency": 0,
+            "response": 8,
+            "turnaround": 25,
+            "max_ready_streak": 8
+          },
+          {
+            "pid": "P3",
+            "urgency": 1,
+            "response": 0,
+            "turnaround": 2,
+            "max_ready_streak": 0
+          },
+          {
+            "pid": "P4",
+            "urgency": 1,
+            "response": 1,
+            "turnaround": 3,
+            "max_ready_streak": 1
+          },
+          {
+            "pid": "P5",
+            "urgency": 1,
+            "response": 2,
+            "turnaround": 4,
+            "max_ready_streak": 2
+          },
+          {
+            "pid": "P6",
+            "urgency": 0,
+            "response": 6,
+            "turnaround": 14,
+            "max_ready_streak": 6
+          }
+        ]
+      },
+      {
+        "case_id": "T_io",
+        "urgent_count": 1,
+        "normal_count": 3,
+        "urgent_average_response": {
+          "numerator": 1,
+          "denominator": 1,
+          "decimal": 1.0,
+          "display": "1.0000"
+        },
+        "all_average_turnaround": {
+          "numerator": 29,
+          "denominator": 4,
+          "decimal": 7.25,
+          "display": "7.2500"
+        },
+        "normal_max_continuous_wait": 4,
+        "J": {
+          "numerator": 139,
+          "denominator": 40,
+          "decimal": 3.475,
+          "display": "3.4750"
+        },
+        "end": 12,
+        "per_process": [
+          {
+            "pid": "P1",
+            "urgency": 0,
+            "response": 0,
+            "turnaround": 9,
+            "max_ready_streak": 3
+          },
+          {
+            "pid": "P2",
+            "urgency": 1,
+            "response": 1,
+            "turnaround": 4,
+            "max_ready_streak": 1
+          },
+          {
+            "pid": "P3",
+            "urgency": 0,
+            "response": 3,
+            "turnaround": 10,
+            "max_ready_streak": 4
+          },
+          {
+            "pid": "P4",
+            "urgency": 0,
+            "response": 4,
+            "turnaround": 6,
+            "max_ready_streak": 4
+          }
+        ]
+      },
+      {
+        "case_id": "T_pressure",
+        "urgent_count": 5,
+        "normal_count": 2,
+        "urgent_average_response": {
+          "numerator": 13,
+          "denominator": 5,
+          "decimal": 2.6,
+          "display": "2.6000"
+        },
+        "all_average_turnaround": {
+          "numerator": 97,
+          "denominator": 7,
+          "decimal": 13.857142857142858,
+          "display": "13.8571"
+        },
+        "normal_max_continuous_wait": 8,
+        "J": {
+          "numerator": 247,
+          "denominator": 35,
+          "decimal": 7.057142857142857,
+          "display": "7.0571"
+        },
+        "end": 38,
+        "per_process": [
+          {
+            "pid": "P1",
+            "urgency": 0,
+            "response": 0,
+            "turnaround": 36,
+            "max_ready_streak": 8
+          },
+          {
+            "pid": "P2",
+            "urgency": 0,
+            "response": 8,
+            "turnaround": 38,
+            "max_ready_streak": 8
+          },
+          {
+            "pid": "P3",
+            "urgency": 1,
+            "response": 1,
+            "turnaround": 3,
+            "max_ready_streak": 1
+          },
+          {
+            "pid": "P4",
+            "urgency": 1,
+            "response": 1,
+            "turnaround": 3,
+            "max_ready_streak": 1
+          },
+          {
+            "pid": "P5",
+            "urgency": 1,
+            "response": 1,
+            "turnaround": 3,
+            "max_ready_streak": 1
+          },
+          {
+            "pid": "P6",
+            "urgency": 1,
+            "response": 5,
+            "turnaround": 7,
+            "max_ready_streak": 5
+          },
+          {
+            "pid": "P7",
+            "urgency": 1,
+            "response": 5,
+            "turnaround": 7,
+            "max_ready_streak": 5
+          }
+        ]
+      }
+    ]
+  },
+  "mean_of_five_seed_best_J": {
+    "numerator": 5609,
+    "denominator": 1120,
+    "decimal": 5.008035714285715,
+    "display": "5.0080"
+  },
+  "seeds_matching_or_beating_grid": 5,
+  "pso_minus_grid_best_J": {
+    "numerator": 0,
+    "denominator": 1,
+    "decimal": 0.0,
+    "display": "0.0000"
+  },
+  "holdout_cases_used": false,
+  "run_log": "B_李欣洋/B3_粒子群与网格校核/logs/20261205T094538990834Z_pso_summary.log"
+}

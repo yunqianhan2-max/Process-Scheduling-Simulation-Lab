@@ -1,0 +1,7 @@
+seed=20261211
+same_training_input=True
+same_code=True
+weight_evaluations_per_run=252
+scenario_simulations_per_run=1008
+all_positions_metrics_and_best_values_match=True
+holdout_cases_used=False
