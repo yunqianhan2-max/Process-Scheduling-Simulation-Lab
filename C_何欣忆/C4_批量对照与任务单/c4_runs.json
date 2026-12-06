@@ -1,0 +1,68 @@
+{
+  "version": 1,
+  "owner": "何欣忆 (C)",
+  "engine": "single-core-1.0（A 组 engine.js，主引擎真实日志）",
+  "note": "C4 运行清单。四组策略固定同一进程输入、同一时间片与派发时机；冻结权重来自 frozen_weight.json，B4 交付前为显式临时值。",
+  "policies": {
+    "RR": {"policy": "RR", "quantum": 2},
+    "MLFQ": {"policy": "MLFQ", "quantum": 2, "boost": 20},
+    "WEIGHT_MANUAL": {"policy": "加权", "quantum": 2, "weight": 0.6, "protect": true, "weight_source": "manual"},
+    "WEIGHT_FROZEN": {"policy": "加权", "quantum": 2, "protect": true, "weight_source": "frozen"}
+  },
+  "main_experiment": [
+    {"case": "C_AB", "phase": "classroom", "use": ["RR", "MLFQ", "WEIGHT_MANUAL", "WEIGHT_FROZEN"]},
+    {"case": "T_mixed", "phase": "train", "use": ["RR", "MLFQ", "WEIGHT_MANUAL", "WEIGHT_FROZEN"]},
+    {"case": "T_burst", "phase": "train", "use": ["RR", "MLFQ", "WEIGHT_MANUAL", "WEIGHT_FROZEN"]},
+    {"case": "T_io", "phase": "train", "use": ["RR", "MLFQ", "WEIGHT_MANUAL", "WEIGHT_FROZEN"]},
+    {"case": "T_pressure", "phase": "train", "use": ["RR", "MLFQ", "WEIGHT_MANUAL", "WEIGHT_FROZEN"]},
+    {"case": "H_mixed", "phase": "holdout", "use": ["RR", "MLFQ", "WEIGHT_MANUAL", "WEIGHT_FROZEN"]},
+    {"case": "H_burst", "phase": "holdout", "use": ["RR", "MLFQ", "WEIGHT_MANUAL", "WEIGHT_FROZEN"]},
+    {"case": "H_io", "phase": "holdout", "use": ["RR", "MLFQ", "WEIGHT_MANUAL", "WEIGHT_FROZEN"]},
+    {"case": "H_pressure", "phase": "holdout", "use": ["RR", "MLFQ", "WEIGHT_MANUAL", "WEIGHT_FROZEN"]}
+  ],
+  "mechanism_contrast": [
+    {
+      "id": "MECH_WEIGHT_SAME_W", "phase": "mechanism",
+      "title": "固定权重切保护：w=1 保护开/关",
+      "case": "C_protect_w1",
+      "processes": [
+        {"pid": "A", "arrival": 0, "urgency": 1, "burst": [12]},
+        {"pid": "B", "arrival": 0, "urgency": 0, "burst": [1]}
+      ],
+      "runs": [
+        {"id": "MECH_WEIGHT_SAME_W_ON", "label": "w=1 保护开", "policy": "加权", "quantum": 2, "weight": 1.0, "protect": true, "weight_source": "manual"},
+        {"id": "MECH_WEIGHT_SAME_W_OFF", "label": "w=1 保护关", "policy": "加权", "quantum": 2, "weight": 1.0, "protect": false, "weight_source": "manual"}
+      ],
+      "expect": "与平台预设一致：保护开时 B 首次运行于 8，保护关时 B 首次运行于 12。"
+    },
+    {
+      "id": "MECH_PROTECT_SAME_ON", "phase": "mechanism",
+      "title": "固定保护切权重：保护开，w=0.6/0.1",
+      "case": "C_AB",
+      "runs": [
+        {"id": "MECH_PROTECT_SAME_ON_w0.6", "label": "w=0.6 保护开", "policy": "加权", "quantum": 2, "weight": 0.6, "protect": true, "weight_source": "manual"},
+        {"id": "MECH_PROTECT_SAME_ON_w0.1", "label": "w=0.1 保护开", "policy": "加权", "quantum": 2, "weight": 0.1, "protect": true, "weight_source": "manual"}
+      ],
+      "expect": "B 响应由 5 变为 1；A 周转由 6 变为 7。两组均开保护。"
+    },
+    {
+      "id": "MECH_LONG_PROTECT_ON", "phase": "mechanism",
+      "title": "持续高压：固定权重切保护",
+      "case": "H_pressure",
+      "runs": [
+        {"id": "MECH_LONG_PROTECT_ON", "label": "w=0.6 保护开", "policy": "加权", "quantum": 2, "weight": 0.6, "protect": true, "weight_source": "manual"},
+        {"id": "MECH_LONG_PROTECT_OFF", "label": "w=0.6 保护关", "policy": "加权", "quantum": 2, "weight": 0.6, "protect": false, "weight_source": "manual"}
+      ],
+      "expect": "保护开降低普通任务最长连续等待，但可能推高紧急平均响应；报告须同时展示三个分项。"
+    }
+  ],
+  "handcheck_expected": {
+    "C_AB_RR": {"B_first": 2},
+    "C_AB_MLFQ": {"B_first": 2},
+    "C_AB_WEIGHT_MANUAL": {"B_resp": 5, "A_turn": 6, "end": 7},
+    "MECH_PROTECT_SAME_ON_w0.6": {"B_resp": 5, "A_turn": 6},
+    "MECH_PROTECT_SAME_ON_w0.1": {"B_resp": 1, "A_turn": 7},
+    "MECH_WEIGHT_SAME_W_ON": {"B_first": 8},
+    "MECH_WEIGHT_SAME_W_OFF": {"B_first": 12}
+  }
+}
