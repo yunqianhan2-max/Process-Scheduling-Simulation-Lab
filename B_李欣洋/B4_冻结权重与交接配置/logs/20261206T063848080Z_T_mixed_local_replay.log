@@ -1,0 +1,7 @@
+run_id=20261206T063848080Z_T_mixed_local_replay
+case_id=T_mixed
+frozen_weight=0.42859904384739983
+version=B4-20261206-PSO-20261212
+engine_version=single-core-1.0
+matches_b3_per_process_result=true
+result=B_李欣洋/B4_冻结权重与交接配置/results/20261206T063848080Z_T_mixed_local_replay.json
