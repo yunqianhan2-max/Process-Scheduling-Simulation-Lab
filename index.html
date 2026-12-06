@@ -1,14 +1,159 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>进程调度实验台</title><style>
-:root{color-scheme:light;--ink:#18342e;--muted:#4b645c;--green:#165347;--line:#cbd8ce;--paper:#f4f5ee}*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Microsoft YaHei",system-ui,sans-serif}main{max-width:1320px;margin:auto;padding:24px clamp(12px,3vw,52px) 48px}header,.panel{border-radius:12px;padding:clamp(14px,2vw,24px)}header{background:#173e36;color:#f8fbf3}h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,4vw,44px)}header p{color:#cbded3}.panel{background:white;border:1px solid var(--line);margin-top:14px}h2{font-size:20px;margin-bottom:8px}h3{font-size:17px}.tools,.grid,.lanes{display:flex;gap:12px;flex-wrap:wrap;align-items:end}.grid,.lanes{display:grid;grid-template-columns:1fr 1fr;align-items:start}.lane{background:#f2f6f0;padding:12px;border-radius:6px}.tools{margin:9px 0}.tools label{display:grid;gap:3px;font-size:14px}select,input,button,textarea{font:inherit;color:inherit}button,input,select,textarea{border:1px solid #a4b8aa;border-radius:5px;padding:5px 9px;background:white}button{cursor:pointer}button.primary{background:var(--green);color:white}button:disabled{opacity:.5;cursor:default}.short{width:6em}textarea{width:100%;min-height:100px;font:14px/1.5 Consolas,monospace}summary{cursor:pointer;color:var(--green);font-weight:650}details{margin:10px 0}input[type=range]{flex:1;min-width:110px}.meta,.help{font-size:14px;color:var(--muted)}.error{color:#96350d}.lane p{overflow-wrap:anywhere;margin:3px 0}canvas{width:100%;height:auto;display:block}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:5px 8px;text-align:left;border-bottom:1px solid var(--line)}.scroll{overflow:auto}.files input{max-width:225px}.mono{font-variant-numeric:tabular-nums}@media(max-width:680px){.grid,.lanes{grid-template-columns:1fr}.tools{gap:7px}main{padding:10px}.panel{padding:12px}}
-</style></head><body><main>
-<header><p>proj64 · 课程实践案例</p><h1>进程调度实验台</h1><p>单核 CPU · 离线模拟 · 双策略同步回放</p></header>
-<section class="panel"><h2>实验设置</h2><div class="tools"><label>选择课堂实验<select id="preset"></select></label></div><p id="question"></p>
-<details><summary>编辑进程与载入文件</summary><label for="rows">进程列表（JSON 数组）</label><textarea id="rows" spellcheck="false"></textarea><p class="help">arrival 为到达时刻，urgent 为紧急标记（0 或 1），bursts 依次为 CPU、I/O、CPU 段长，单位 tick。</p><div class="tools files"><label>导入进程样例或回放 JSON<input type="file" id="load" accept=".json"></label><label>导入冻结权重 JSON<input type="file" id="loadWeight" accept=".json"></label></div></details>
-<div class="grid" id="settings"></div><div class="tools"><label>加权策略的权重来源<select id="source"><option value="manual">人工设置</option><option value="frozen" disabled>冻结配置（待导入）</option></select></label><label>紧急权重 w<input class="short" type="number" id="weight" min="0" max="1" step="any"></label><label>MLFQ 提升周期（0 关闭）<input class="short" type="number" id="boost" min="0" step="1"></label><button class="primary" id="apply">应用并复位</button></div><p id="message" role="status"></p></section>
-<section class="panel"><h2>调度回放</h2><div class="tools"><button id="play" class="primary">开始</button><button id="pause">暂停</button><button id="prev">上一步</button><button id="next">单步</button><button id="reset">复位</button><input type="range" id="cursor" min="0" value="0" aria-label="回放时刻"><output id="time" class="mono"></output></div>
-<canvas id="chart" width="1120" height="156" aria-label="双策略 CPU 时间线"></canvas><div class="lanes" id="lanes"></div></section>
-<section class="panel"><h2>实验结果</h2><p class="meta" id="run"></p><div class="scroll"><table><thead><tr><th>策略</th><th>进程</th><th>首次运行</th><th>完成</th><th>响应</th><th>周转</th><th>累计就绪</th><th>最长连续就绪</th></tr></thead><tbody id="metrics"></tbody></table></div><div class="tools"><button id="png">导出时间线 PNG</button><button id="csv">导出指标 CSV</button><button id="json">导出可回放 JSON</button></div></section>
-</main><script src="engine.js"></script><script src="lab.js"></script></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>进程调度实验台</title>
+  <link rel="stylesheet" href="fonts/digits.css">
+  <link rel="stylesheet" href="platform.css">
+</head>
+<body>
+<header class="mast"><div class="mast-inner">
+  <a class="brand" href="#learn"><span class="chip" aria-hidden="true"><i></i><i></i><i></i></span>进程调度实验台</a>
+  <nav aria-label="学习导航"><a href="#learn" id="learn-link">知识讲解</a><a href="#warehouse" id="warehouse-link">云仓与调度</a><a href="#experiment" id="experiment-link">实验模拟</a></nav>
+  <button id="open-lecture" aria-controls="lecture" aria-expanded="false">电子讲座模式</button>
+</div></header>
+<main>
+<article id="learn">
+  <div class="intro">
+    <div class="intro-copy">
+      <p class="topic">操作系统 / 进程调度</p>
+      <h1 tabindex="-1">扫码枪只有一把，<br><span>下一本扫谁的？</span></h1>
+      <p>今晚你值守云仓的图书工位。A 单有六本书。刚扫完第一本，“叮”的一声，B 单来了，只有一本。是继续扫 A，还是让 B 先走？</p>
+      <p>先试一条规则：每扫一本算一拍，每单一轮最多用两拍，没扫完就去队尾。把扫码枪换成 CPU，把订单换成进程，你刚才做的决定就叫调度。</p>
+      <a class="action" href="#experiment" id="start-story">接过扫码枪，走第一拍 →</a>
+      <a href="#concepts">先了解进程状态</a>
+    </div>
+    <figure class="example">
+      <figcaption>工位的前四拍 <small>每格 1 tick（拍）</small></figcaption>
+      <div class="example-visual">
+      <div class="trace">
+        <div class="scale"><span>时刻</span><b>0</b><b>1</b><b>2</b><b>3</b></div>
+        <div class="trace-row"><strong>CPU</strong><i class="slot-a">A</i><i class="slot-a">A</i><i class="slot-b">B</i><i class="slot-a">A</i></div>
+        <div class="trace-row"><strong>就绪</strong><i>—</i><i>B</i><i>A</i><i>—</i></div>
+      </div>
+      </div>
+      <p>赭橙色的 A 格、青蓝色的 B 格 表示这一拍谁在用扫码枪。格顶数字是开始时刻，就绪行写着等工位的订单，“—”表示无人等待。</p>
+      <div class="equation">B 的响应时间 <b>2 − 1 = 1 tick</b></div>
+    </figure>
+  </div>
+  <section class="lesson" id="concepts"><h2>进程如何流转</h2>
+    <p>一个 tick 是本实验的一个模拟时间单位。观察每个 tick 开始时，进程处在哪种状态。</p>
+    <div class="tiles">
+      <section><h3>就绪</h3><p>书已备齐，扫码枪还在别人手里。时刻 1 的 B 已经能开工，正在排队。</p><footer>调度器选中 B <b>→ 运行</b></footer></section>
+      <section><h3>运行</h3><p>进程占用 CPU，本拍完成一份工作。时间片到期时，如果还有工作，就让出工位。</p><footer>本轮用完，仍有工作 <b>→ 就绪</b></footer></section>
+      <section><h3>阻塞</h3><p>如果要等库位送书，给它扫码枪也无法继续。计算机里，等待 I/O 的进程同样会让出 CPU。</p><footer>I/O 完成 <b>→ 就绪</b></footer></section>
+    </div>
+  </section>
+  <section class="lesson"><h2>同一张 B 单，三个时间怎么读？</h2>
+    <div class="worked-times"><div><h3>先找时间点</h3><ol class="milestones"><li><b>1</b>到达</li><li><b>2</b>首次运行</li><li><b>3</b>完成</li></ol><p>沿用上方时间片为 2 的例子，每个数字都能在时间线上找到。</p></div>
+      <dl><dt>响应时间</dt><dd><b>2 − 1 = 1 拍</b>从到达到第一次开工。</dd><dt>周转时间</dt><dd><b>3 − 1 = 2 拍</b>从到达到全部做完。</dd><dt>累计就绪等待</dt><dd><b>共 1 拍</b>B 只在时刻 1 到 2 排队。多次排队时，把各段相加。</dd></dl>
+    </div>
+  </section>
+  <section class="lesson"><h2>调度器依据什么选人？</h2>
+    <dl class="rules">
+      <dt>RR <span>时间片轮转</span></dt><dd>按就绪队列顺序轮流运行。缩短时间片，排在后面的短作业可能更早获得 CPU。</dd>
+      <dt>MLFQ <span>多级反馈队列</span></dt><dd>优先运行高层就绪进程。本平台的三级配额为 2、4、8 tick；用满本层配额后降级，已在最低层的进程继续留在该层。</dd>
+      <dt>加权派发</dt><dd>结合紧急标记与累计就绪等待计算得分。开启久候保护后，连续等待达到 8 tick 的进程优先，其中等待最久者先运行。<a href="#warehouse">用云仓拣单理解这条规则 →</a></dd>
+    </dl>
+  </section>
+  <section class="lesson try"><div><h2>带着预测做第一次实验</h2><p>把时间片从 2 改为 4，B 的响应时间会变多少？在实验里逐步观察 B 首次运行的时刻，再减去到达时刻。周转时间则用完成时刻减去到达时刻。</p></div>
+    <a class="action" href="#experiment">进入实验模拟 →</a>
+  </section>
+</article>
+<article id="warehouse" hidden>
+  <div class="intro">
+    <div class="intro-copy">
+      <p class="topic">云仓与调度</p>
+      <h1 tabindex="-1">一个拣货工位，<br><span>先处理哪一单？</span></h1>
+      <h2>云仓是什么？</h2>
+      <p>在电商场景里，商家把商品存放在实体仓库，网店把订单传给仓储系统。仓库依据库存和订单安排拣货、打包、发货，并把处理进度反馈给商家。这种通过线上系统协同的仓储履约服务，就是这里说的云仓。</p>
+      <p class="help"><a href="https://qihangerp.cn/help/shipping.html" target="_blank" rel="noopener noreferrer">业务参考 · 启航数链协同发货流程</a></p>
+    </div>
+    <figure class="example orders">
+      <figcaption>拣货工位的两张订单 <small>课堂情境</small></figcaption>
+      <div class="example-visual">
+      <dl><dt>A · 加急单</dt><dd>时刻 0 到达，需要 6 tick 拣完。</dd>
+      <dt>B · 普通单</dt><dd>时刻 1 到达，只需 1 tick 拣完。</dd></dl>
+      </div>
+      <p>把拣货分成每轮 2 tick。时刻 2，A 刚做完一轮，B 已经等了 1 tick。继续处理加急单，还是让普通单先做完？</p>
+    </figure>
+  </div>
+  <section class="lesson"><h2>一张订单如何经过工位？</h2>
+    <ol class="warehouse-flow"><li><strong>接单备货</strong><span>订单传入仓库，备齐商品后可以竞争工位。</span></li><li><strong>候单派发</strong><span>工位可用时，从待拣订单中选出下一单。</span></li><li><strong>拣货交接</strong><span>每用一拍处理一份工作，整单拣完才交给打包环节。</span></li></ol>
+  </section>
+  <section class="lesson"><h2>把仓库里的决定搬到 CPU 上</h2>
+    <dl class="rules">
+      <dt>订单 → 进程</dt><dd>订单到达并备齐商品，相当于进程已就绪。等待工位的订单组成就绪队列。</dd>
+      <dt>拣货工位 → 单核 CPU</dt><dd>我们只模拟一个工位。每轮只处理一单，用完时间片仍有余量的订单回到队列，等待下次派发。</dd>
+      <dt>第一次开工 → 首次响应</dt><dd>从订单到达到第一次开始拣货的间隔，就是响应时间。从到达到整单拣完的间隔，对应周转时间。</dd>
+    </dl>
+  </section>
+  <section class="lesson"><h2>加急单和久候单，谁先上工位？</h2>
+    <p>实验左侧用时间片轮转（RR），轮到队首就开工。右侧在每次派发时给候选订单打分，兼顾加急标记与已经等过的时间。两侧收到相同订单，默认时间片都是 2 tick。</p>
+    <div class="score-lab"><div><h3>试算时刻 2 的派单</h3><p>A 刚用完第一轮，累计等待 0 拍。B 从时刻 1 等到现在，累计等待 1 拍。调节权重，观察分数何时反转。</p><label for="score-weight">加急权重 <output id="score-w"></output></label><input type="range" id="score-weight" min="0" max="1" step="0.05" value="0.6"></div><div class="score-evidence" aria-live="polite"><p id="score-a"></p><p id="score-b"></p><strong id="score-choice"></strong></div></div>
+    <details><summary>展开查看本实验的计分规则</summary>
+      <p><strong>S = w × U + (1 − w) × min(W / 4, 1)</strong></p>
+      <p>加急单的 U 为 1，普通单为 0。W 是累计在就绪队列等待的 tick 数，等待满 4 tick 时等待项达到上限。w 越大，加急标记占比越高。得分相同时先看入队时刻，再按编号排序。</p>
+      <p>开启久候保护后，派发时有订单连续等待至少 8 tick，就先从这些订单中选连续等待最久的一单。这里的 4、8 和默认权重 0.6 都是本实验的参数。</p>
+    </details>
+  </section>
+  <section class="lesson try"><div><h2>轮到你来派单</h2><p>使用上方试算的权重进入完整回放。核对时刻 2 的派单，再追踪 B 首次开工与 A 整单完成的时刻。</p></div>
+    <a class="action" id="start-warehouse" href="#experiment">运行云仓拣单实验 →</a>
+  </section>
+</article>
+<article id="experiment" hidden><header class="lab-heading"><div><h1 tabindex="-1">调度实验室</h1><p>同一批任务，两种派发规则。选一个场景，预测下一拍谁会获得 CPU，再用回放验证。</p></div></header>
+<div class="mode-guide-row"><div class="experiment-modes" role="group" aria-label="实验模块">
+  <button id="classic-mode" aria-pressed="true"><strong>经典调度算法</strong><span>轮转、阻塞唤醒与多级反馈</span></button>
+  <button id="warehouse-mode" aria-pressed="false"><strong>云仓优化算法</strong><span>加急权重、累计等待与久候保护</span></button>
+  <button id="effect-mode" aria-pressed="false"><strong>优化效果对比</strong><span>在同一负载上衡量收益与代价</span></button>
+</div></div>
+<div id="lesson-workbench"><div id="scenario-tabs" role="group" aria-label="课堂场景"></div><div class="experiment-bar"><h2 id="scenario-name"></h2><div class="replay-toolbar"><div class="tools"><button id="reset">复位</button><button id="prev">上一步</button><button id="play">开始</button><button id="pause">暂停</button><button id="next" class="primary">单步 →</button><label>速度 <select id="speed"><option value="1100">慢速</option><option value="600" selected>常速</option><option value="280">快速</option></select></label></div></div></div>
+<div class="setup-columns experiment-inputs"><section class="panel setup-panel"><h2>实验策略</h2><select id="preset" aria-label="课堂实验" hidden></select><p id="policy-pair"></p><p id="question"></p>
+<details id="settings-panel"><summary>调整实验参数</summary>
+<details><summary>编辑进程与载入文件</summary><label for="rows">进程列表（JSON 数组）</label><div class="source-editor"><div id="json-numbers" aria-hidden="true"></div><textarea id="rows" wrap="off" spellcheck="false"></textarea></div><p class="help">arrival 为到达时刻，urgent 为紧急标记（0 或 1），bursts 依次为 CPU、I/O、CPU 段长，单位 tick。</p><div class="tools files"><label>导入进程样例或回放 JSON<input type="file" id="load" accept=".json"></label><label>导入冻结权重 JSON<input type="file" id="loadWeight" accept=".json"></label></div></details>
+<div class="grid" id="settings"></div><div class="tools"><label>加权策略的权重来源<select id="source"><option value="manual">人工设置</option><option value="frozen" disabled>冻结配置（待导入）</option></select></label><label>紧急权重 w<input class="short" type="number" id="weight" min="0" max="1" step="any"></label><label>MLFQ 提升周期（0 关闭）<input class="short" type="number" id="boost" min="0" step="1"></label><button class="primary" id="apply">应用并复位</button></div></details><p id="message" role="status"></p></section>
+<section class="panel workload"><h2>进程与工作段</h2><div class="scroll"><table><thead><tr><th>进程</th><th>到达时刻</th><th>工作段（拍）</th></tr></thead><tbody id="workload-rows"></tbody></table></div><p class="help">段长以拍为单位。填 1,2,1 表示运行 1 拍、等待设备 2 拍、再运行 1 拍。</p><div class="tools"><button id="add-job">添加进程</button><button id="remove-job">移除末行</button><button id="apply-jobs">应用输入</button></div><p id="input-status" role="status"></p></section></div>
+<section class="panel"><h2>逐拍观察</h2><div class="replay-position"><input type="range" id="cursor" min="0" value="0" aria-label="回放时刻"><output id="time" class="mono"></output></div>
+<section class="step-card" aria-label="当前调度决策"><div><p id="step-kicker"></p><h3 id="step-title"></h3><p class="beat-caption" id="beat-caption"></p><progress id="step-progress" aria-label="回放进度"></progress></div><div class="step-log"><strong>本拍事件</strong><ul id="step-events"></ul></div></section><details class="hint" id="clue"><summary>给我一个观察提示</summary><p id="clue-text"></p><button id="seek"></button></details>
+</section><section class="process-view" aria-labelledby="process-view-title">
+  <div class="matrix-toolbar"><h3 id="process-view-title">进程逐拍图</h3>
+    <label>观察策略 <select id="matrix-side" aria-label="逐拍图观察策略"><option value="0">左侧</option><option value="1">右侧</option></select></label></div>
+  <p class="help">每列一拍，每行一个进程。描边列跟随回放，色块沿用进程的颜色。“…”表示尚未揭示，“—”表示尚未到达或已经完成。</p>
+  <div id="dispatch-strip" aria-label="派发区段，点击可定位到起始时刻"></div>
+  <p class="matrix-readout" id="matrix-readout"></p>
+  <p id="level-key" class="help" hidden>上方三行按队列层级记录谁获得 CPU，下方每行跟踪一个进程。</p><div class="matrix-scroll"><div id="matrix-sheet"><table id="level-history" aria-label="各层获得 CPU 的历史"></table><table id="state-matrix" aria-label="各进程每拍的状态"></table></div></div>
+  <div class="matrix-key">
+    <span><i class="sample-run"></i>运行</span><span><i class="sample-wait"></i>就绪等待</span><span><i class="sample-io"></i>等待 I/O</span><span>◤ 到达</span><span>↳ 被抢占或片满让位</span>
+    <label><input id="shade-ready" type="checkbox" checked> 等待斜纹</label>
+  </div>
 
+</section>
+<div class="analysis-pair"><section id="queue-view" class="queue-room"><h3>就绪队列</h3><div id="queue-lines"></div><h3>进程状态</h3><div class="scroll"><table><thead><tr><th>进程</th><th>剩余 CPU</th><th>状态</th></tr></thead><tbody id="job-state"></tbody></table></div><div class="panel implementation"><h2>调度器如何实现</h2><p id="code-caption"></p><div id="lesson-code" class="code-list" role="list" aria-label="算法实现代码"></div><details id="full-engine"><summary>查看完整调度实现</summary><div class="code-list" id="engine-code" role="list" aria-label="完整调度实现"></div><a href="engine.js" download>下载引擎源文件</a></details></div></section><section class="panel results-panel"><h2>实验结果</h2><p class="figure-note">回放结束后显示各项指标。也可以展开结论，提前核对预测。</p><div class="scroll"><table><thead><tr><th>策略</th><th>进程</th><th>首次运行</th><th>完成</th><th>响应</th><th>周转</th><th>累计就绪</th><th>最长连续就绪</th></tr></thead><tbody id="metrics"></tbody></table></div><details id="solution"><summary>核对我的预测，查看本次结论</summary><div id="result-overview" class="result-overview" aria-label="两侧平均指标"></div><div class="hint" id="findings"></div><p class="meta" id="run"></p><div class="tools"><button id="png">导出时间线 PNG</button><button id="csv">导出指标 CSV</button><button id="json">导出可回放 JSON</button></div></details></section></div>
+<section class="panel"><figure class="replay-figure">
+  <figcaption><strong>谁在使用 CPU？</strong> 上排对应左侧设置，下排对应右侧设置；两排各自模拟同一批进程。q 表示每轮最多可运行几拍。</figcaption>
+  <div id="chart-legend" class="chart-legend" aria-label="时间线图例"></div>
+  <div class="scroll chart-wrap"><canvas id="chart" width="1120" height="156" aria-label="双策略 CPU 时间线" aria-describedby="chart-reading beat-caption"></canvas></div>
+  <p id="chart-reading">从左向右读，2 到 3 之间就是 1 拍。色条越宽，占用 CPU 的时间越长；同色条之间的白缝表示同一进程又获派一轮。红线标出当前时刻，它右边紧邻的一拍是当前安排。后面留白的轨迹会随回放揭示，展开实验结论可提前查看全程。</p>
+  <details><summary>怎样操作回放、读懂状态？</summary><p>点「开始」自动逐拍前进，「暂停」停在当前时刻。「单步」和「上一步」各移动一拍；滑块可跳到任意时刻；「复位」回到时刻 0。读数 2 / 7 表示正在看时刻 2，本次对照在时刻 7 结束。</p><p>CPU 行写着本拍正在运行的进程。就绪行是已经可以运行、正在等 CPU 的进程；阻塞行是还在等输入或输出完成的进程。MLFQ 的 Q0 是最高优先级队列，“本层余”是当前层可继续使用的拍数。</p></details>
+</figure>
+<div class="lanes" id="lanes"></div></section>
+<section class="algorithm-notes" id="algorithm-notes"><div class="panel takeaway"><h2>从这轮实验带走什么？</h2><p id="lesson-takeaway"></p><ol id="lesson-rules"></ol></div></section>
+</div>
+<section id="effect-panel" class="panel" aria-labelledby="effect-title" hidden>
+  <h2 id="effect-title">云仓策略改变了谁的等待时间？</h2>
+  <p>让两套调度器分别处理同一批订单。蓝条代表经典算法，绿条代表云仓算法；每条从零开始，越短表示耗时越少。</p>
+  <div class="tools"><label>对照负载<select id="effect-input"><option value="current">当前课堂实验的进程</option><option value="late">加急单中途到达</option></select></label>
+    <label>经典基线<select id="effect-base"><option value="RR">RR 时间片轮转</option><option value="MLFQ">MLFQ 多级反馈队列</option></select></label>
+    <label>云仓加急权重<input id="effect-weight" type="number" class="short" min="0" max="1" step="any" value="0.6"></label>
+    <label>云仓久候保护<input id="effect-protect" type="checkbox" checked></label>
+  </div>
+  <p id="effect-conditions" class="help"></p>
+  <div id="effect-chart" class="effect-chart"></div>
+  <p id="effect-note" class="hint" role="status"></p>
+</section>
+</article></main>
+<svg id="lecture-shade" style="display:none" aria-hidden="true" focusable="false"><defs><mask id="lecture-windows" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="white"/><g id="lecture-cutouts" fill="black"></g></mask></defs><rect width="100%" height="100%" fill="#152033" opacity=".53" mask="url(#lecture-windows)"/></svg>
+<aside id="lecture" hidden aria-label="电子讲座"><div class="lecture-top"><strong>电子讲座</strong><span id="lecture-count"></span><button id="lecture-close">退出讲座 <kbd>Esc</kbd></button></div><div class="lecture-body"><select id="lecture-chapter" aria-label="讲座目录"></select><p id="lecture-text" aria-live="polite"></p></div><footer><button id="lecture-prev">← 上一节</button><button id="lecture-action" hidden></button><button id="lecture-next">下一节 →</button></footer></aside>
+<script src="engine.js"></script><script src="process-view.js"></script><script src="lesson-content.js"></script><script src="lab.js"></script><script src="lecture.js"></script></body></html>

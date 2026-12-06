@@ -1,5 +1,5 @@
 "use strict";
-const Scheduler = (() => {
+function createScheduler() {
   const version = "single-core-1.0";
   const quotas = [2, 4, 8];
   function validate(rows) {
@@ -137,6 +137,7 @@ const Scheduler = (() => {
     return {version,config,events,timeline,frames,metrics,end:tick};
   }
   return {simulate,validate,version};
-})();
+}
+const Scheduler = createScheduler();
 if (typeof module !== "undefined") module.exports = Scheduler;
 
