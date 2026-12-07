@@ -1,0 +1,88 @@
+{
+  "schema": "c6-repro-1",
+  "owner": "何欣忆 (C)",
+  "repo_root": "D:\\DaSanshang\\科创杯\\操作系统大赛\\Process-Scheduling-Simulation-Lab",
+  "python": "C:\\Users\\Lenovo\\.workbuddy\\binaries\\python\\versions\\3.13.12\\python.exe",
+  "python_version": "3.13.14",
+  "started_at": "2026-12-07T16:13:03",
+  "steps": [
+    {
+      "name": "C1 负载与手算",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.33,
+      "stdout_tail": "    \"W\": 23,\n            \"CW\": 0\n          },\n          {\n            \"t\": 36,\n            \"pid\": \"P1\",\n            \"reason\": \"score\",\n            \"S\": 0.9,\n            \"W\": 24,\n            \"CW\": 0\n          },\n          {\n            \"t\": 38,\n            \"pid\": \"P2\",\n            \"reason\": \"score\",\n            \"S\": 0.9,\n            \"W\": 25,\n            \"CW\": 0\n          },\n          {\n            \"t\": 39,\n            \"pid\": \"P1\",\n            \"reason\": \"score\",\n            \"S\": 0.9,\n            \"W\": 25,\n            \"CW\": 0\n          }\n        ],\n        \"label\": \"w=0.1 关保护\"\n      }\n    ]\n  }\n]\n",
+      "stderr_tail": "",
+      "expected_outputs": [
+        "C_何欣忆/C1_负载设计/handcheck_results.json"
+      ],
+      "missing_outputs": []
+    },
+    {
+      "name": "C2 MLFQ 验算",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.35,
+      "stdout_tail": "\": \"片满重选\",\n            \"level\": 2,\n            \"quota_used\": 0,\n            \"queues\": {\n              \"Q0\": [],\n              \"Q1\": [],\n              \"Q2\": [\n                \"P2\"\n              ],\n              \"running\": \"P1\"\n            }\n          },\n          {\n            \"t\": 46,\n            \"pid\": \"P2\",\n            \"reason\": \"执行完毕\",\n            \"level\": 2,\n            \"quota_used\": 0,\n            \"queues\": {\n              \"Q0\": [],\n              \"Q1\": [],\n              \"Q2\": [],\n              \"running\": \"P2\"\n            }\n          }\n        ],\n        \"label\": \"关提升\"\n      }\n    ]\n  }\n]\n",
+      "stderr_tail": "",
+      "expected_outputs": [
+        "C_何欣忆/C2_MLFQ/mlfq_results.json"
+      ],
+      "missing_outputs": []
+    },
+    {
+      "name": "C3 统计与图表",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 3.04,
+      "stdout_tail": "5\n      },\n      \"actual\": {\n        \"urgent_avg_resp\": 0.0,\n        \"all_avg_turn\": 4.5,\n        \"normal_max_cw\": 1,\n        \"J\": 1.55\n      },\n      \"ok\": true\n    }\n  ],\n  \"all_identity_ok\": true,\n  \"outputs\": [\n    \"event_logs.json\",\n    \"metrics.json\",\n    \"metrics.csv\",\n    \"per_process.csv\",\n    \"gantt_CAB.png\",\n    \"bars_metrics.png\",\n    \"trend_urgent_ratio.png\"\n  ]\n}\nCSV: ['D:\\\\DaSanshang\\\\科创杯\\\\操作系统大赛\\\\Process-Scheduling-Simulation-Lab\\\\C_何欣忆\\\\C3_统计与图表\\\\exports\\\\metrics.csv', 'D:\\\\DaSanshang\\\\科创杯\\\\操作系统大赛\\\\Process-Scheduling-Simulation-Lab\\\\C_何欣忆\\\\C3_统计与图表\\\\exports\\\\per_process.csv']\n",
+      "stderr_tail": "",
+      "expected_outputs": [
+        "C_何欣忆/C3_统计与图表/exports/metrics.json",
+        "C_何欣忆/C3_统计与图表/exports/gantt_CAB.png"
+      ],
+      "missing_outputs": []
+    },
+    {
+      "name": "C4 批量对照",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 4.24,
+      "stdout_tail": "\n  \"runs\": 42,\n  \"frozen_weight\": {\n    \"weight\": 0.42859904384739983,\n    \"status\": \"FROZEN\",\n    \"version\": \"B4-20261206-PSO-20261212\",\n    \"is_temporary\": false\n  },\n  \"all_identity_ok\": true,\n  \"engine_metrics_match\": true,\n  \"handcheck_passed\": true\n}\nCSV: ['D:\\\\DaSanshang\\\\科创杯\\\\操作系统大赛\\\\Process-Scheduling-Simulation-Lab\\\\C_何欣忆\\\\C4_批量对照与任务单\\\\exports\\\\metrics.csv', 'D:\\\\DaSanshang\\\\科创杯\\\\操作系统大赛\\\\Process-Scheduling-Simulation-Lab\\\\C_何欣忆\\\\C4_批量对照与任务单\\\\exports\\\\per_process.csv', 'D:\\\\DaSanshang\\\\科创杯\\\\操作系统大赛\\\\Process-Scheduling-Simulation-Lab\\\\C_何欣忆\\\\C4_批量对照与任务单\\\\exports\\\\first_divergence.csv']\n",
+      "stderr_tail": "",
+      "expected_outputs": [
+        "C_何欣忆/C4_批量对照与任务单/exports/metrics.json",
+        "C_何欣忆/C4_批量对照与任务单/exports/verification.json"
+      ],
+      "missing_outputs": []
+    },
+    {
+      "name": "C5 独立留出测试",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 4.09,
+      "stdout_tail": "    \"weight\": 0.42859904384739983,\n    \"status\": \"FROZEN\",\n    \"version\": \"B4-20261206-PSO-20261212\",\n    \"source\": {\n      \"branch\": \"feature/b4-weight-freeze\",\n      \"commit\": \"6b72d16c923033d666b19d6f19708b818982cc1f\",\n      \"file\": \"B_李欣洋/B4_冻结权重与交接配置/frozen_config.json\",\n      \"merged_to_main\": false,\n      \"training_cost\": \"5609/1120 = 5.0080\",\n      \"selected_candidate\": \"seed 20261212, round 10, particle 9\"\n    }\n  },\n  \"all_identity_ok\": true,\n  \"engine_metrics_match\": true,\n  \"classroom_precheck_passed\": true,\n  \"paired_verdict_counts\": {\n    \"改善\": 35,\n    \"退化\": 6,\n    \"持平\": 7\n  }\n}\n",
+      "stderr_tail": "",
+      "expected_outputs": [
+        "C_何欣忆/C5_独立留出测试/exports/metrics.json",
+        "C_何欣忆/C5_独立留出测试/exports/paired_diff.csv",
+        "C_何欣忆/C5_独立留出测试/exports/paired_diff_J.png"
+      ],
+      "missing_outputs": []
+    },
+    {
+      "name": "B4 接收复跑",
+      "ok": true,
+      "returncode": 0,
+      "seconds": 0.62,
+      "stdout_tail": "ent_count\": 1,\n    \"normal_count\": 3,\n    \"urgent_avg_resp\": 1.0,\n    \"all_avg_turn\": 8.0,\n    \"normal_max_cw\": 4,\n    \"J\": 3.7,\n    \"end_tick\": 17\n  }\n}\nchecks: [('C4 frozen_weight.weight == B4 frozen_config.weight', True), ('C4 frozen_weight.version == B4 frozen_config.version', True), ('C4 frozen_weight.status == FROZEN', True), ('B4 replay 记录的权重与冻结配置一致', True), ('训练输入 case_id == T_mixed', True), ('训练种子 == 20261202', True), ('训练输入进程数 == 4', True), ('逐进程指标与 B3 种子 20261212 记录一致（4 进程 × 3 指标）', True), ('总结束时刻', True), ('周转恒等式 周转 = CPU + I/O + 就绪等待', True), ('C3 统计核心与引擎自带 metrics 逐进程一致', True)]\n",
+      "stderr_tail": "",
+      "expected_outputs": [
+        "C_何欣忆/C5_独立留出测试/b4_receipt/receipt.json"
+      ],
+      "missing_outputs": []
+    }
+  ],
+  "all_ok": true,
+  "finished_at": "2026-12-07T16:13:16"
+}

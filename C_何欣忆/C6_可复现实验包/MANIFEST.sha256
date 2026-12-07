@@ -1,0 +1,7 @@
+# C6 deliverables 2026-12-07 owner=何欣忆(C) python=3.13 node=v22 post-merge-verified
+0ff0e54615b494dedf7b6aa32f52cf99e2e4f9560ef45d50e87d83b6fdb1fe9f  README.md
+97ebb4660a0d7ae7d43600807ab8fe28b90c28ebbd50d9c4b65caa9510c8972c  run_all.py
+381b6441cb50fcb2ca940f348f213c92d04631687e1ab8d858d47551121f3cbf  run_all_report.json
+8ab5cf208827acafa0edc50fb810372e1ed4cec4ed24b460192fb767c596282e  复现步骤.md
+aab87d48350bad409c14e81252dbd410f4662fd0bf8e52b751f6b575228a9776  演示提纲.md
+00b60bc3c9979491658af1ecb7e38100b452c2b00d7872f33fede5e7d3f80d51  试用记录表.md
