@@ -3,7 +3,63 @@ const assert = require("node:assert/strict");
 const {test} = require("node:test");
 const {simulate} = require("./engine");
 const fixture = require("./examples/classroom-ab.json");
+const experimentCases = require("./weight-experiment-cases");
+const {createWeightOptimization} = require("./weight-optimization");
+const sourceCases = require("./C_何欣忆/C1_负载设计/cases.json");
 const row = (id,arrival,bursts,urgent=0) => ({id,arrival,bursts,urgent});
+
+test("离线网页的训练与留出负载逐项匹配 C1", () => {
+  for (const group of ["train", "holdout"]) {
+    const expected = sourceCases.cases.filter(scene => scene.use === group).map(scene => ({
+      id: scene.id, title: scene.title,
+      processes: scene.processes.map(p => ({id: p.pid, arrival: p.arrival, urgent: p.urgency, bursts: p.burst}))
+    }));
+    assert.deepEqual(experimentCases[group], expected);
+    assert.equal(experimentCases.seeds[group], sourceCases.seeds[group]);
+  }
+});
+
+test("粒子群搜索可复现，按实际评估冻结权重，搜索与网格均只读取训练集", () => {
+  const data = {train: experimentCases.train, get holdout() { throw Error("寻优读取了留出场景"); }};
+  const study = createWeightOptimization({simulate}, data);
+  const runs = study.seeds.map(study.searchSeed);
+  assert.deepEqual(study.searchSeed(study.seeds[0]), runs[0]);
+  const result = study.finishSearch(runs);
+  const grid = study.gridSearch();
+  assert.equal(result.evaluations, 1260);
+  assert.equal(result.simulations, 5040);
+  assert.equal(grid.simulations, 84);
+  assert.equal(grid.best.weight, 0.45);
+  assert.equal(result.config.weight, Math.min(...runs.map(run => run.best.weight)));
+  assert.equal(result.winner.history.at(-1).weight, result.config.weight);
+  assert.ok(Math.abs(result.winner.best.cost - 5609 / 1120) < 1e-12);
+  assert.equal(result.winner.best.cost, grid.best.cost);
+  for (const {history} of runs) {
+    assert.equal(history.length, 21);
+    assert.ok(history.every((item, index) => index === 0 || item.cost <= history[index - 1].cost + 1e-12));
+    assert.ok(history.every(({particles}) => particles.length === 12));
+    for (const {particles} of [history[0], history.at(-1)]) {
+      for (const particle of particles) {
+        assert.equal(study.trainAt(particle.weight).cost,particle.cost);
+        assert.ok(study.trainAt(particle.bestWeight).cost <= particle.cost + 1e-12);
+      }
+    }
+  }
+});
+
+test("团队冻结权重在四个独立场景参与四策略对照", () => {
+  const study = createWeightOptimization({simulate}, experimentCases);
+  const results = study.holdout(experimentCases.official);
+  assert.deepEqual(results.map(item => item.policy), ["RR", "MLFQ", "加权", "加权"]);
+  assert.equal(results[2].weight, 0.6);
+  assert.equal(results[3].weight, experimentCases.official.weight);
+  const sceneIds = experimentCases.holdout.map(scene => scene.id);
+  for (const result of results) {
+    assert.deepEqual(result.scenes.map(scene => scene.id), sceneIds);
+    assert.equal(result.cost, result.scenes.reduce((sum, scene) => sum + scene.cost, 0) / sceneIds.length);
+  }
+  assert.ok(Math.abs(results[3].cost - 5.226041666666667) < 1e-12);
+});
 
 test("A/B 两个权重的逐次派发、得分及手算指标",()=>{
   for(const expected of fixture.cases){
@@ -15,6 +71,64 @@ test("A/B 两个权重的逐次派发、得分及手算指标",()=>{
     for(const m of r.metrics)
       for(const [key,value] of Object.entries(expected.metrics[m.id]))assert.equal(m[key],value);
   }
+});
+test("FCFS、SJF、SRTF 在同一负载下遵守到达、段长与抢占规则",()=>{
+  const jobs=[row("A",0,[8]),row("B",1,[2]),row("C",2,[5]),row("D",3,[1])];
+  assert.deepEqual(simulate(jobs,{policy:"FCFS",quantum:1}).timeline,[[0,8,"A"],[8,10,"B"],[10,15,"C"],[15,16,"D"]]);
+  assert.deepEqual(simulate(jobs,{policy:"SJF",quantum:1}).timeline,[[0,8,"A"],[8,9,"D"],[9,11,"B"],[11,16,"C"]]);
+  const shortest=simulate(jobs,{policy:"SRTF"});
+  assert.deepEqual(shortest.timeline,[[0,1,"A"],[1,3,"B"],[3,4,"D"],[4,9,"C"],[9,16,"A"]]);
+  assert.equal(shortest.events.find(e=>e.type==="dispatch" && e.tick===1).trigger,"preempt");
+  const tied=simulate([row("X",0,[4]),row("Y",2,[2])],{policy:"SRTF"});
+  assert.deepEqual(tied.timeline,[[0,4,"X"],[4,6,"Y"]]);
+});
+test("HRRN 在当前就绪轮按响应比选中久候的长作业",()=>{
+  const jobs=[row("A",0,[8]),row("B",1,[5]),row("C",2,[6]),row("D",7,[2])];
+  const result=simulate(jobs,{policy:"HRRN"});
+  assert.deepEqual(result.timeline,[[0,8,"A"],[8,13,"B"],[13,15,"D"],[15,21,"C"]]);
+  const wake=simulate([row("X",0,[1,2,1]),row("Y",1,[5]),row("Z",2,[2])],{policy:"HRRN"});
+  assert.equal(wake.events.find(e=>e.type==="dispatch" && e.tick===6).selected,"X");
+  assert.equal(wake.frames[3].cpu,"Y");
+});
+test("优先级的抢占只由更高优先级触发，MLQ 保留后台队首",()=>{
+  const jobs=[
+    {...row("A",0,[6]),priority:3,queue:1},{...row("B",1,[2]),priority:0,queue:0},
+    {...row("C",2,[2]),priority:0,queue:0},{...row("D",2,[1]),priority:2,queue:1}
+  ];
+  const whole=simulate(jobs,{policy:"PRIO"});
+  assert.equal(whole.frames[1].cpu,"A");
+  assert.equal(whole.frames[6].cpu,"B");
+  const preempt=simulate(jobs,{policy:"PPRIO"});
+  assert.equal(preempt.frames[1].cpu,"B");
+  assert.equal(preempt.frames[2].cpu,"B");
+  assert.equal(preempt.frames[5].cpu,"D");
+  const queues=simulate(jobs,{policy:"MLQ"});
+  assert.deepEqual(queues.timeline,[[0,1,"A"],[1,3,"B"],[3,5,"C"],[5,10,"A"],[10,11,"D"]]);
+  assert.equal(queues.frames[1].level,0);
+  assert.equal(queues.frames[5].level,1);
+});
+test("EDF 与 RM 用不同依据排序，恰好到期完成算按时",()=>{
+  const jobs=[{...row("A1",0,[2]),period:5,deadline:5},{...row("B1",0,[4]),period:7,deadline:7},
+    {...row("A2",5,[2]),period:5,deadline:10}];
+  const edf=simulate(jobs,{policy:"EDF"});
+  const rm=simulate(jobs,{policy:"RM"});
+  assert.equal(edf.frames[5].cpu,"B1");
+  assert.equal(rm.frames[5].cpu,"A2");
+  assert.deepEqual(edf.events.filter(e=>e.type==="deadlineMiss"),[]);
+  assert.deepEqual(rm.events.filter(e=>e.type==="deadlineMiss"),[{tick:7,type:"deadlineMiss",id:"B1"}]);
+  assert.deepEqual(simulate([{...row("X",0,[2]),deadline:2}],{policy:"EDF"}).events.filter(e=>e.type==="deadlineMiss"),[]);
+});
+test("彩票调度按实际票区间派发且固定种子可复现",()=>{
+  const jobs=[{...row("A",0,[8]),tickets:6},{...row("B",0,[8]),tickets:3},{...row("C",0,[8]),tickets:1}];
+  const result=simulate(jobs,{policy:"LOTTERY",quantum:2});
+  assert.deepEqual(simulate(jobs,{policy:"LOTTERY",quantum:2}),result);
+  for(const d of result.events.filter(e=>e.type==="dispatch")){
+    let end=0;
+    const winner=d.candidates.find(c=>(end+=jobs.find(job=>job.id===c.id).tickets)>=d.ticket);
+    assert.equal(winner.id,d.selected);
+  }
+  assert.throws(()=>simulate([{...jobs[0],queue:2}]),/固定队列/);
+  assert.throws(()=>simulate([{...jobs[0],tickets:0}]),/票数/);
 });
 test("RR 时间片 2 和 4 的 B 响应分别为 1 和 3",()=>{
   for(const q of [2,4]){

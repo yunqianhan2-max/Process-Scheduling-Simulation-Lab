@@ -16,50 +16,70 @@
 </div></header>
 <main>
 <article id="learn">
-  <div class="intro">
-    <div class="intro-copy">
-      <p class="topic">操作系统 / 进程调度</p>
-      <h1 tabindex="-1">扫码枪只有一把，<br><span>下一本扫谁的？</span></h1>
-      <p>今晚你值守云仓的图书工位。A 单有六本书。刚扫完第一本，“叮”的一声，B 单来了，只有一本。是继续扫 A，还是让 B 先走？</p>
-      <p>先试一条规则：每扫一本算一拍，每单一轮最多用两拍，没扫完就去队尾。把扫码枪换成 CPU，把订单换成进程，你刚才做的决定就叫调度。</p>
-      <a class="action" href="#experiment" id="start-story">接过扫码枪，走第一拍 →</a>
-      <a href="#concepts">先了解进程状态</a>
-    </div>
-    <figure class="example">
-      <figcaption>工位的前四拍 <small>每格 1 tick（拍）</small></figcaption>
-      <div class="example-visual">
-      <div class="trace">
-        <div class="scale"><span>时刻</span><b>0</b><b>1</b><b>2</b><b>3</b></div>
-        <div class="trace-row"><strong>CPU</strong><i class="slot-a">A</i><i class="slot-a">A</i><i class="slot-b">B</i><i class="slot-a">A</i></div>
-        <div class="trace-row"><strong>就绪</strong><i>—</i><i>B</i><i>A</i><i>—</i></div>
-      </div>
-      </div>
-      <p>赭橙色的 A 格、青蓝色的 B 格 表示这一拍谁在用扫码枪。格顶数字是开始时刻，就绪行写着等工位的订单，“—”表示无人等待。</p>
-      <div class="equation">B 的响应时间 <b>2 − 1 = 1 tick</b></div>
+  <header class="course-header">
+    <div><p class="topic">操作系统原理</p><h1 tabindex="-1">进程调度算法</h1>
+    <p>当多个进程同时就绪，操作系统要决定下一拍让谁使用 CPU。先读懂状态和指标，再用同一组进程检验不同派发规则。</p>
+    <a class="action" href="#experiment" data-classic-demo="SJF">进入经典算法实验</a></div>
+    <figure class="course-flow"><figcaption>单核 CPU 的一条调度路径</figcaption>
+      <ol aria-label="进程从到达、就绪、运行到完成">
+        <li><strong>到达</strong><span>系统接纳进程</span></li><li><strong>就绪</strong><span>排队等 CPU</span></li>
+        <li><strong>运行</strong><span>执行一个 CPU 段</span></li><li><strong>完成</strong><span>释放 CPU</span></li>
+      </ol><p>片满或被抢占后回到就绪队列。发起 I/O 后进入阻塞，设备完成时重新就绪。</p>
     </figure>
+  </header>
+  <div class="course-index" role="navigation" aria-label="课程目录">
+    <a href="#concepts">调度与状态</a><a href="#schedule-metrics">指标与手算</a><a href="#schedule-algorithms">算法规则</a><a href="#schedule-realtime">实时与扩展</a>
   </div>
-  <section class="lesson" id="concepts"><h2>进程如何流转</h2>
-    <p>一个 tick 是本实验的一个模拟时间单位。观察每个 tick 开始时，进程处在哪种状态。</p>
-    <div class="tiles">
-      <section><h3>就绪</h3><p>书已备齐，扫码枪还在别人手里。时刻 1 的 B 已经能开工，正在排队。</p><footer>调度器选中 B <b>→ 运行</b></footer></section>
-      <section><h3>运行</h3><p>进程占用 CPU，本拍完成一份工作。时间片到期时，如果还有工作，就让出工位。</p><footer>本轮用完，仍有工作 <b>→ 就绪</b></footer></section>
-      <section><h3>阻塞</h3><p>如果要等库位送书，给它扫码枪也无法继续。计算机里，等待 I/O 的进程同样会让出 CPU。</p><footer>I/O 完成 <b>→ 就绪</b></footer></section>
+  <section class="lesson course-section" id="concepts">
+    <h2>什么时候发生调度？</h2>
+    <div class="course-columns">
+      <div><h3>三级调度</h3><dl class="course-definitions">
+        <dt>高级调度</dt><dd>决定哪些作业被接纳进入系统。</dd>
+        <dt>中级调度</dt><dd>管理进程的挂起与恢复，调节内存中的活跃进程。</dd>
+        <dt>低级调度</dt><dd>从已就绪的进程或线程中挑选下一个 CPU 使用者。本页实验专注这一层。</dd>
+      </dl></div>
+      <div><h3>调度策略与派发机制</h3><dl class="course-definitions">
+        <dt>非抢占</dt><dd>运行者完成或主动阻塞后再选下一个。新任务到达时只进入就绪队列。</dd>
+        <dt>抢占</dt><dd>片满可让位，或者更优先的任务到达、从 I/O 唤醒时可以换人。</dd>
+        <dt>上下文切换</dt><dd>保存当前寄存器等执行状态并恢复下一位运行者。真实切换耗时，本实验将开销设为 0。</dd>
+      </dl></div>
     </div>
+    <p class="course-note">手算统一按这个顺序处理同一拍的事件：先结算完成、阻塞或片满，再接纳到达和唤醒，最后派发。单核每拍最多运行一个进程，各进程的 I/O 可以重叠。</p>
   </section>
-  <section class="lesson"><h2>同一张 B 单，三个时间怎么读？</h2>
-    <div class="worked-times"><div><h3>先找时间点</h3><ol class="milestones"><li><b>1</b>到达</li><li><b>2</b>首次运行</li><li><b>3</b>完成</li></ol><p>沿用上方时间片为 2 的例子，每个数字都能在时间线上找到。</p></div>
-      <dl><dt>响应时间</dt><dd><b>2 − 1 = 1 拍</b>从到达到第一次开工。</dd><dt>周转时间</dt><dd><b>3 − 1 = 2 拍</b>从到达到全部做完。</dd><dt>累计就绪等待</dt><dd><b>共 1 拍</b>B 只在时刻 1 到 2 排队。多次排队时，把各段相加。</dd></dl>
+  <section class="lesson course-section" id="schedule-metrics">
+    <h2>调度结果怎么量化？</h2>
+    <div class="scroll"><table class="course-table"><thead><tr><th scope="col">指标</th><th scope="col">计算口径</th><th scope="col">用于观察</th></tr></thead><tbody>
+      <tr><th scope="row">首次响应</th><td>首次运行 − 到达</td><td>交互任务要等多久才有反馈</td></tr>
+      <tr><th scope="row">周转时间</th><td>完成 − 到达</td><td>任务总共在系统里停留多久</td></tr>
+      <tr><th scope="row">就绪等待</th><td>各段就绪等待之和</td><td>排队成本，排除设备阻塞</td></tr>
+      <tr><th scope="row">带权周转</th><td>周转时间 ÷ CPU 服务时间</td><td>以 CPU 服务时间为基准衡量短、长作业的相对成本</td></tr>
+      <tr><th scope="row">吞吐量</th><td>观察窗口内完成数 ÷ 窗口时长</td><td>批处理完成效率</td></tr>
+      <tr><th scope="row">CPU 利用率</th><td>CPU 忙时 ÷ 观察窗口时长</td><td>CPU 在多大比例的时间里有工作</td></tr>
+      <tr><th scope="row">失约次数</th><td>到达绝对截止时刻仍未完成的作业数</td><td>实时调度能否满足期限</td></tr>
+    </tbody></table></div>
+    <h3>从甘特图读出三个时间</h3>
+    <p>A 在 0 到达，CPU 段为 5 tick。B 在 1 到达，CPU 段为 1 tick。FCFS 让 A 在 [0, 5) 运行，B 在 [5, 6) 运行。B 的首次响应是 <strong>5 − 1 = 4</strong>，周转是 <strong>6 − 1 = 5</strong>，就绪等待是 <strong>4 tick</strong>。</p>
+    <p>有 I/O 时可用 <strong>周转 = CPU 服务 + I/O 阻塞 + 就绪等待</strong> 复核。响应和周转看平均值，等待还要看最长连续值，以便发现被平均数掩盖的久候。</p>
+  </section>
+  <section class="lesson course-section" id="schedule-algorithms">
+    <h2>按什么规则选下一个进程？</h2>
+    <p>先判断规则是否会抢占，再找排序依据。同一次就绪中排行相同的候选，由本实验按队列顺序处理。</p>
+    <div id="course-algorithms"></div>
+    <details><summary>短作业的执行时间从哪里来？</summary><p>SJF 和 SRTF 实验直接读取当前 CPU 段长。真实系统可用已有 CPU 段估计下一段，例如指数平均 <strong>τ<sub>n+1</sub> = αt<sub>n</sub> + (1 − α)τ<sub>n</sub></strong>，α 越大越依赖最近一次测量。</p></details>
+    <details><summary>车队效应、饥饿与优先级反转有什么区别？</summary><p><strong>车队效应</strong>是长任务在前，短任务成批排队。<strong>饥饿</strong>是某类任务持续被越过，可用老化、周期提升或久候保护缓解。<strong>优先级反转</strong>是高优先级任务等待低优先级任务持有的锁，期间可能又被中优先级任务拖延，可用优先级继承缓解。</p></details>
+  </section>
+  <section class="lesson course-section" id="schedule-realtime">
+    <h2>实时调度与多核扩展</h2>
+    <div class="course-columns">
+      <div><h3>实时任务</h3><p>需要区分释放时刻、CPU 需求 C、周期 T 和相对截止时间 D。绝对截止时刻为释放时刻加 D。硬实时关心每一项期限，软实时也允许以失约率或延迟衡量质量。</p>
+      <p>独立、可抢占的单核周期任务在 D = T 时，EDF 的利用率判据是 ∑C/T ≤ 1。RM 的充分界为 n(2<sup>1/n</sup> − 1)，超过该界需继续分析。网页用预先展开的周期作业演示，结束时刻恰好等于截止时刻算按时。</p></div>
+      <div><h3>公平性与多核</h3><p>轮转让同队列进程轮流使用 CPU。彩票调度按票数给予期望份额，步长调度用累计通行值实现确定性的比例分配。</p>
+      <p>多核还要回答“去哪个核”。全局与每核队列在负载均衡、共享队列开销、缓存亲和性和迁移成本之间取舍。</p></div>
     </div>
+    <p class="help">延伸阅读：<a href="https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched.pdf">OSTEP 基础调度</a> · <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-mlfq.pdf">多级反馈队列</a> · <a href="https://nob.cs.ucdavis.edu/classes/ecs150-2022-02/handouts/sched1.html">UC Davis 手算示例</a> · <a href="https://www.eecs.umich.edu/courses/eecs461/lecture/SWArchitecture.pdf">密歇根大学实时调度</a> · <a href="https://pages.cs.wisc.edu/~remzi/OSTEP/cpu-sched-multi.pdf">多处理器调度</a></p>
   </section>
-  <section class="lesson"><h2>调度器依据什么选人？</h2>
-    <dl class="rules">
-      <dt>RR <span>时间片轮转</span></dt><dd>按就绪队列顺序轮流运行。缩短时间片，排在后面的短作业可能更早获得 CPU。</dd>
-      <dt>MLFQ <span>多级反馈队列</span></dt><dd>优先运行高层就绪进程。本平台的三级配额为 2、4、8 tick；用满本层配额后降级，已在最低层的进程继续留在该层。</dd>
-      <dt>加权派发</dt><dd>结合紧急标记与累计就绪等待计算得分。开启久候保护后，连续等待达到 8 tick 的进程优先，其中等待最久者先运行。<a href="#warehouse">用云仓拣单理解这条规则 →</a></dd>
-    </dl>
-  </section>
-  <section class="lesson try"><div><h2>带着预测做第一次实验</h2><p>把时间片从 2 改为 4，B 的响应时间会变多少？在实验里逐步观察 B 首次运行的时刻，再减去到达时刻。周转时间则用完成时刻减去到达时刻。</p></div>
-    <a class="action" href="#experiment">进入实验模拟 →</a>
+  <section class="lesson try"><div><h2>从同一组进程开始对照</h2><p>先预测两个策略第一次在何时选中不同的进程，再用单步和结果表核对。云仓章节可继续探索加权派发和粒子群寻优。</p></div>
+    <a class="action" href="#experiment" data-classic-demo="SRTF">对照 FCFS 与 SRTF</a>
   </section>
 </article>
 <article id="warehouse" hidden>
@@ -90,14 +110,64 @@
       <dt>第一次开工 → 首次响应</dt><dd>从订单到达到第一次开始拣货的间隔，就是响应时间。从到达到整单拣完的间隔，对应周转时间。</dd>
     </dl>
   </section>
-  <section class="lesson"><h2>加急单和久候单，谁先上工位？</h2>
-    <p>实验左侧用时间片轮转（RR），轮到队首就开工。右侧在每次派发时给候选订单打分，兼顾加急标记与已经等过的时间。两侧收到相同订单，默认时间片都是 2 tick。</p>
-    <div class="score-lab"><div><h3>试算时刻 2 的派单</h3><p>A 刚用完第一轮，累计等待 0 拍。B 从时刻 1 等到现在，累计等待 1 拍。调节权重，观察分数何时反转。</p><label for="score-weight">加急权重 <output id="score-w"></output></label><input type="range" id="score-weight" min="0" max="1" step="0.05" value="0.6"></div><div class="score-evidence" aria-live="polite"><p id="score-a"></p><p id="score-b"></p><strong id="score-choice"></strong></div></div>
-    <details><summary>展开查看本实验的计分规则</summary>
-      <p><strong>S = w × U + (1 − w) × min(W / 4, 1)</strong></p>
-      <p>加急单的 U 为 1，普通单为 0。W 是累计在就绪队列等待的 tick 数，等待满 4 tick 时等待项达到上限。w 越大，加急标记占比越高。得分相同时先看入队时刻，再按编号排序。</p>
-      <p>开启久候保护后，派发时有订单连续等待至少 8 tick，就先从这些订单中选连续等待最久的一单。这里的 4、8 和默认权重 0.6 都是本实验的参数。</p>
-    </details>
+  <section class="lesson warehouse-scoring" aria-labelledby="warehouse-scoring-title">
+    <h2 id="warehouse-scoring-title">云仓计分规则是怎么设计的？</h2>
+    <p>加急标记体现订单的服务等级，排队时间体现订单已经等了多久。把两项换算成同一尺度，每次派发时就可以比较就绪订单的优先级。</p>
+    <div class="warehouse-score-model">
+      <p class="warehouse-score-formula">
+        <strong>综合分</strong>
+        <code>S = <span>w × U</span> + <span>(1 − w) × min(W / 4, 1)</span></code>
+      </p>
+      <dl class="warehouse-score-terms">
+        <div>
+          <dt>加急项 <code>w × U</code></dt>
+          <dd>加急单的 <var>U</var> 为 1，直接得到 <var>w</var> 分。普通单的 <var>U</var> 为 0，这一项得 0 分。</dd>
+        </div>
+        <div>
+          <dt>等待项 <code>(1 − w) × min(W / 4, 1)</code></dt>
+          <dd><var>W</var> 是累计就绪等待，把这张单每次等工位的时间相加。除以 4 并封顶为 1 后，等待项最多贡献 <var>1 − w</var> 分。</dd>
+        </div>
+      </dl>
+    </div>
+    <h3>为什么设这三个值？</h3>
+    <dl class="warehouse-score-params">
+      <div>
+        <dt><strong>4 拍</strong> · 等待项封顶</dt>
+        <dd>前 4 拍每多等一拍，增加等待项上限的四分之一。满 4 拍后保持满分，让等待项的最大影响始终由 <var>1 − w</var> 决定。</dd>
+      </div>
+      <div>
+        <dt><strong>8 拍</strong> · 久候保护</dt>
+        <dd>等待分封顶后，仍需要处理持续排队的情况。保护用的是<strong>当前这一轮连续就绪等待</strong>。达到 8 拍就有保护资格，在下一次派发检查时参与优先选择。</dd>
+      </div>
+      <div>
+        <dt><strong>0.60</strong> · 经验权重</dt>
+        <dd>默认给加急项 60%、等待项 40%。常规打分时，加急单最低得 0.6 分，普通单最多得 0.4 分。这给课堂实验提供了一组偏重加急的对照权重。</dd>
+      </div>
+    </dl>
+    <p class="help">默认时间片为 2 拍。4 拍和 8 拍分别相当于 2 个和 4 个时间片的长度，是这套实验选用的参考尺度。仿生寻优模块在固定这些条件的前提下搜索 <var>w</var>。</p>
+    <div class="warehouse-dispatch-rule">
+      <h3>派发时先查保护，再比较分数</h3>
+      <ol>
+        <li>保护开启且已有候选连续就绪等待至少 8 拍，先从符合条件的订单里选连续等得最久的一单。</li>
+        <li>其余情况按公式选最高分。保护组内等待同长，或常规评分并列时，先比本次入队时刻，再按订单编号排序。</li>
+      </ol>
+    </div>
+    <div class="score-lab">
+      <div>
+        <h3>用时刻 2 的两张订单验证规则</h3>
+        <p>A 刚用完第一轮，累计等了 0 拍。B 从时刻 1 开始排队，累计等了 1 拍。这一拍 A 得 <var>w</var> 分，B 得 <var>(1 − w) / 4</var> 分。当两项相等，<var>w = 0.20</var>。</p>
+        <label for="score-weight">加急权重 <output id="score-w" for="score-weight"></output></label>
+        <input type="range" id="score-weight" min="0" max="1" step="0.05" value="0.6">
+        <div class="tools score-presets" id="score-presets" role="group" aria-label="设置试算权重">
+          <button type="button" data-weight="0.6">经验值 0.60</button>
+          <button type="button" data-weight="0.2">同分点 0.20</button>
+          <button type="button" data-weight="0.1">偏重等待 0.10</button>
+        </div>
+      </div>
+      <div class="score-evidence" aria-live="polite">
+        <p id="score-a"></p><p id="score-b"></p><strong id="score-choice"></strong><p class="help" id="score-impact"></p>
+      </div>
+    </div>
   </section>
   <section class="lesson try"><div><h2>轮到你来派单</h2><p>使用上方试算的权重进入完整回放。核对时刻 2 的派单，再追踪 B 首次开工与 A 整单完成的时刻。</p></div>
     <a class="action" id="start-warehouse" href="#experiment">运行云仓拣单实验 →</a>
@@ -107,19 +177,41 @@
 <div class="mode-guide-row"><div class="experiment-modes" role="group" aria-label="实验模块">
   <button id="classic-mode" aria-pressed="true"><strong>经典调度算法</strong><span>轮转、阻塞唤醒与多级反馈</span></button>
   <button id="warehouse-mode" aria-pressed="false"><strong>云仓优化算法</strong><span>加急权重、累计等待与久候保护</span></button>
+  <button id="pso-mode" aria-pressed="false"><strong>仿生权重寻优</strong><span>粒子群训练与留出验证</span></button>
   <button id="effect-mode" aria-pressed="false"><strong>优化效果对比</strong><span>在同一负载上衡量收益与代价</span></button>
 </div></div>
-<div id="lesson-workbench"><div id="scenario-tabs" role="group" aria-label="课堂场景"></div><div class="experiment-bar"><h2 id="scenario-name"></h2><div class="replay-toolbar"><div class="tools"><button id="reset">复位</button><button id="prev">上一步</button><button id="play">开始</button><button id="pause">暂停</button><button id="next" class="primary">单步 →</button><label>速度 <select id="speed"><option value="1100">慢速</option><option value="600" selected>常速</option><option value="280">快速</option></select></label></div></div></div>
-<div class="setup-columns experiment-inputs"><section class="panel setup-panel"><h2>实验策略</h2><select id="preset" aria-label="课堂实验" hidden></select><p id="policy-pair"></p><p id="question"></p>
+<div id="lesson-workbench">
+  <section id="classic-stage" aria-labelledby="classic-title">
+    <div id="classic-algorithms" role="group" aria-label="选择当前算法"></div>
+    <div class="classic-stage-heading"><div><h2 id="classic-title"></h2><p id="classic-rule"></p></div>
+      <div class="tools">
+        <label>对照算法 <select id="classic-baseline"></select></label>
+        <label>共享进程负载 <select id="classic-example"><option value="">当前进程</option></select></label>
+        <button id="classic-edit" type="button">编辑进程</button>
+      </div>
+    </div>
+    <div class="classic-inline-note" id="classic-sample-note" hidden><span id="classic-sample-text"></span> <button id="classic-suggested" type="button">加载推荐样例</button></div>
+    <div id="classic-timeline-slot"></div>
+    <div class="classic-inline-note"><span id="classic-difference"></span> <button id="classic-jump" type="button" hidden>定位到分歧</button></div>
+  </section>
+  <div class="experiment-bar"><h2 id="scenario-name"></h2><div class="replay-toolbar"><div class="tools"><button id="reset">复位</button><button id="prev">上一步</button><button id="play">播放</button><button id="pause">暂停</button><button id="next" class="primary">单步 →</button><label>速度 <select id="speed"><option value="1100">慢速</option><option value="600" selected>常速</option><option value="280">快速</option></select></label></div></div>
+    <div class="replay-position"><input type="range" id="cursor" min="0" value="0" aria-label="回放时刻"><output id="time" class="mono"></output></div>
+  </div>
+  <div id="warehouse-scenarios"><div id="scenario-tabs" role="group" aria-label="课堂场景"></div></div>
+  <section id="classic-step" aria-labelledby="classic-step-time" hidden>
+    <h2 id="classic-step-time"></h2><div id="classic-decisions"></div>
+    <details id="classic-presets"><summary>加载课堂对照示例</summary><p class="help">这些示例同时载入进程、两种策略及其参数。</p></details>
+  </section>
+<div class="setup-columns experiment-inputs"><section class="panel setup-panel"><h2 id="setup-title">实验策略</h2><select id="preset" aria-label="课堂实验" hidden></select><p id="policy-pair"></p><p id="question"></p>
 <details id="settings-panel"><summary>调整实验参数</summary>
-<details><summary>编辑进程与载入文件</summary><label for="rows">进程列表（JSON 数组）</label><div class="source-editor"><div id="json-numbers" aria-hidden="true"></div><textarea id="rows" wrap="off" spellcheck="false"></textarea></div><p class="help">arrival 为到达时刻，urgent 为紧急标记（0 或 1），bursts 依次为 CPU、I/O、CPU 段长，单位 tick。</p><div class="tools files"><label>导入进程样例或回放 JSON<input type="file" id="load" accept=".json"></label><label>导入冻结权重 JSON<input type="file" id="loadWeight" accept=".json"></label></div></details>
-<div class="grid" id="settings"></div><div class="tools"><label>加权策略的权重来源<select id="source"><option value="manual">人工设置</option><option value="frozen" disabled>冻结配置（待导入）</option></select></label><label>紧急权重 w<input class="short" type="number" id="weight" min="0" max="1" step="any"></label><label>MLFQ 提升周期（0 关闭）<input class="short" type="number" id="boost" min="0" step="1"></label><button class="primary" id="apply">应用并复位</button></div></details><p id="message" role="status"></p></section>
-<section class="panel workload"><h2>进程与工作段</h2><div class="scroll"><table><thead><tr><th>进程</th><th>到达时刻</th><th>工作段（拍）</th></tr></thead><tbody id="workload-rows"></tbody></table></div><p class="help">段长以拍为单位。填 1,2,1 表示运行 1 拍、等待设备 2 拍、再运行 1 拍。</p><div class="tools"><button id="add-job">添加进程</button><button id="remove-job">移除末行</button><button id="apply-jobs">应用输入</button></div><p id="input-status" role="status"></p></section></div>
-<section class="panel"><h2>逐拍观察</h2><div class="replay-position"><input type="range" id="cursor" min="0" value="0" aria-label="回放时刻"><output id="time" class="mono"></output></div>
+<details><summary>编辑进程与载入文件</summary><label for="rows">进程列表（JSON 数组）</label><div class="source-editor"><div id="json-numbers" aria-hidden="true"></div><textarea id="rows" wrap="off" spellcheck="false"></textarea></div><p class="help">arrival 为到达时刻，urgent 为紧急标记（0 或 1），bursts 依次为 CPU、I/O、CPU 段长，单位 tick。可选字段：priority 越小越优先，queue 为 0（前台）或 1（后台），deadline 为绝对截止时刻，period 为周期，tickets 为彩票票数。</p><div class="tools files"><label>导入进程样例或回放 JSON<input type="file" id="load" accept=".json"></label><label>导入冻结权重 JSON<input type="file" id="loadWeight" accept=".json"></label></div></details>
+<div class="grid" id="settings"></div><div class="tools"><label>加权策略的权重来源<select id="source"><option value="manual">人工设置</option><option value="frozen" disabled>冻结配置（待导入）</option></select></label><label>紧急权重 w<input class="short" type="number" id="weight" min="0" max="1" step="any"></label><label hidden>对照加急权重 w<input class="short" type="number" id="comparison-weight" min="0" max="1" step="any"></label><label>MLFQ 提升周期（0 关闭）<input class="short" type="number" id="boost" min="0" step="1"></label><button class="primary" id="apply">应用并复位</button></div></details><p id="message" role="status"></p></section>
+<section class="panel workload"><h2>进程与工作段</h2><div class="scroll"><table><thead><tr id="workload-head"><th>进程</th><th>到达时刻</th><th>工作段（拍）</th></tr></thead><tbody id="workload-rows"></tbody></table></div><p class="help">段长以拍为单位。填 1,2,1 表示运行 1 拍、等待设备 2 拍、再运行 1 拍。</p><div class="tools"><button id="add-job">添加进程</button><button id="remove-job">移除末行</button><button id="apply-jobs">应用输入</button></div><p id="input-status" role="status"></p></section></div>
+<section class="panel"><h2>逐拍观察</h2>
 <section class="step-card" aria-label="当前调度决策"><div><p id="step-kicker"></p><h3 id="step-title"></h3><p class="beat-caption" id="beat-caption"></p><progress id="step-progress" aria-label="回放进度"></progress></div><div class="step-log"><strong>本拍事件</strong><ul id="step-events"></ul></div></section><details class="hint" id="clue"><summary>给我一个观察提示</summary><p id="clue-text"></p><button id="seek"></button></details>
 </section><section class="process-view" aria-labelledby="process-view-title">
   <div class="matrix-toolbar"><h3 id="process-view-title">进程逐拍图</h3>
-    <label>观察策略 <select id="matrix-side" aria-label="逐拍图观察策略"><option value="0">左侧</option><option value="1">右侧</option></select></label></div>
+    <label>观察策略 <select id="matrix-side" aria-label="逐拍图观察策略"><option value="0">对照算法</option><option value="1">当前算法</option></select></label></div>
   <p class="help">每列一拍，每行一个进程。描边列跟随回放，色块沿用进程的颜色。“…”表示尚未揭示，“—”表示尚未到达或已经完成。</p>
   <div id="dispatch-strip" aria-label="派发区段，点击可定位到起始时刻"></div>
   <p class="matrix-readout" id="matrix-readout"></p>
@@ -131,15 +223,123 @@
 
 </section>
 <div class="analysis-pair"><section id="queue-view" class="queue-room"><h3>就绪队列</h3><div id="queue-lines"></div><h3>进程状态</h3><div class="scroll"><table><thead><tr><th>进程</th><th>剩余 CPU</th><th>状态</th></tr></thead><tbody id="job-state"></tbody></table></div><div class="panel implementation"><h2>调度器如何实现</h2><p id="code-caption"></p><div id="lesson-code" class="code-list" role="list" aria-label="算法实现代码"></div><details id="full-engine"><summary>查看完整调度实现</summary><div class="code-list" id="engine-code" role="list" aria-label="完整调度实现"></div><a href="engine.js" download>下载引擎源文件</a></details></div></section><section class="panel results-panel"><h2>实验结果</h2><p class="figure-note">回放结束后显示各项指标。也可以展开结论，提前核对预测。</p><div class="scroll"><table><thead><tr><th>策略</th><th>进程</th><th>首次运行</th><th>完成</th><th>响应</th><th>周转</th><th>累计就绪</th><th>最长连续就绪</th></tr></thead><tbody id="metrics"></tbody></table></div><details id="solution"><summary>核对我的预测，查看本次结论</summary><div id="result-overview" class="result-overview" aria-label="两侧平均指标"></div><div class="hint" id="findings"></div><p class="meta" id="run"></p><div class="tools"><button id="png">导出时间线 PNG</button><button id="csv">导出指标 CSV</button><button id="json">导出可回放 JSON</button></div></details></section></div>
-<section class="panel"><figure class="replay-figure">
-  <figcaption><strong>谁在使用 CPU？</strong> 上排对应左侧设置，下排对应右侧设置；两排各自模拟同一批进程。q 表示每轮最多可运行几拍。</figcaption>
+<section class="panel"><div id="warehouse-timeline-slot"><figure class="replay-figure" id="comparison-timeline">
+  <figcaption><strong>CPU 调度甘特图</strong><span id="chart-caption"></span></figcaption>
   <div id="chart-legend" class="chart-legend" aria-label="时间线图例"></div>
-  <div class="scroll chart-wrap"><canvas id="chart" width="1120" height="156" aria-label="双策略 CPU 时间线" aria-describedby="chart-reading beat-caption"></canvas></div>
-  <p id="chart-reading">从左向右读，2 到 3 之间就是 1 拍。色条越宽，占用 CPU 的时间越长；同色条之间的白缝表示同一进程又获派一轮。红线标出当前时刻，它右边紧邻的一拍是当前安排。后面留白的轨迹会随回放揭示，展开实验结论可提前查看全程。</p>
+  <div class="scroll chart-wrap"><canvas id="chart" width="1120" height="156" role="img" aria-label="双策略 CPU 甘特图" aria-describedby="chart-reading"></canvas></div>
+  <p id="chart-reading"></p>
   <details><summary>怎样操作回放、读懂状态？</summary><p>点「开始」自动逐拍前进，「暂停」停在当前时刻。「单步」和「上一步」各移动一拍；滑块可跳到任意时刻；「复位」回到时刻 0。读数 2 / 7 表示正在看时刻 2，本次对照在时刻 7 结束。</p><p>CPU 行写着本拍正在运行的进程。就绪行是已经可以运行、正在等 CPU 的进程；阻塞行是还在等输入或输出完成的进程。MLFQ 的 Q0 是最高优先级队列，“本层余”是当前层可继续使用的拍数。</p></details>
-</figure>
+</figure></div>
 <div class="lanes" id="lanes"></div></section>
 <section class="algorithm-notes" id="algorithm-notes"><div class="panel takeaway"><h2>从这轮实验带走什么？</h2><p id="lesson-takeaway"></p><ol id="lesson-rules"></ol></div></section>
+</div>
+<div id="pso-panel" hidden>
+  <section class="panel pso-overview" aria-labelledby="pso-overview-title">
+    <h2 id="pso-overview-title">仿生权重寻优在找什么？</h2>
+    <p>仿生是借鉴生物行为或进化机制，权重是调度时各项因素的重要程度，寻优是在多次仿真中寻找代价更低的权重。这个实验用粒子群来试权重。</p>
+    <div class="tools" id="pso-jumps" role="group" aria-label="前往实验步骤">
+      <button type="button" data-step="1" data-title="pso-explanation-title">试权重</button>
+      <button type="button" data-step="2" data-title="pso-title">看训练</button>
+      <button type="button" data-step="3" data-title="pso-validation-title">看留出验证</button>
+    </div>
+    <div class="pso-layers" aria-label="粒子群优化与进程调度的反馈关系">
+      <section><h3>粒子群 · 找权重</h3><p>每个粒子提出一个 <var>w</var>，根据训练代价判断它好不好。粒子参考个体和群体的历史最佳位置继续搜索。</p></section>
+      <div class="pso-exchange"><span class="pso-forward">候选权重</span><span class="pso-return">仿真代价</span></div>
+      <section><h3>调度器 · 选进程</h3><p>用该权重为就绪进程打分，跑完整批任务，统计响应、周转和等待。</p></section>
+    </div>
+    <p class="help">本实验在训练结束后冻结 <var>w</var>。回放中，等待时间会改变进程得分。在线动态权重则会在系统运行时根据负载调整 <var>w</var>。</p>
+    <details class="pso-theory">
+      <summary>从经典算法到多因素评分</summary>
+      <p>FCFS 主要按入队先后，SJF 看 CPU 段长，EDF 看截止时刻，HRRN 结合等待与服务时间。云仓还可以把订单紧迫度、等待、短任务优势和业务等级一起考虑。</p>
+      <p class="pso-formula"><strong>四因素扩展示例</strong> <span class="mono">P = αU + βW + γS + δV</span>，各项归一化，四个权重之和为 1。</p>
+      <ul class="pso-example-weights" aria-label="一组示例权重">
+        <li><span class="mono">αU · 40%</span>紧迫程度</li><li><span class="mono">βW · 30%</span>等待程度</li>
+        <li><span class="mono">γS · 20%</span>短任务优势</li><li><span class="mono">δV · 10%</span>业务优先级</li>
+      </ul>
+      <p class="help">这些比例用于说明如何分配权重。当前运行版使用加急和等待两项，粒子在 <var>w</var> 与 <var>1 − w</var> 之间分配占比。</p>
+    </details>
+    <details class="pso-theory">
+      <summary>为什么这个实验用粒子群？</summary>
+      <p>粒子的位置可以直接表示连续权重。遗传算法也可搜索权重，它通过选择、交叉与变异产生新候选。蚁群优化更常用于路径或任务顺序等组合问题。</p>
+    </details>
+  </section>
+  <section class="panel pso-explanation" aria-labelledby="pso-explanation-title">
+    <h2 id="pso-explanation-title">先试权重，看派发会怎么变</h2>
+    <p>加急权重 <strong>w</strong> 决定调度更看重加急还是等待。每次派发先检查久候保护，再按 <span class="mono">w × 加急标记 + (1 − w) × min(累计就绪等待 / 4, 1)</span> 选进程。</p>
+    <div class="pso-demo">
+      <div>
+        <h3>时刻 2，A 和 B 谁先运行？</h3>
+        <p class="help">加急 A 刚用完时间片，累计等待 0 拍。普通 B 已等待 1 拍。拖动滑块，调度引擎会重算这次派发。</p>
+        <label for="pso-demo-weight">加急权重 <output id="pso-demo-value" for="pso-demo-weight"></output></label>
+        <input id="pso-demo-weight" type="range" min="0" max="1" step="0.01" value="0.6">
+        <div class="pso-demo-range"><span>更看重等待</span><span>更看重加急</span></div>
+      </div>
+      <div class="pso-demo-evidence" aria-live="polite">
+        <p id="pso-demo-choice"></p>
+        <dl><dt>A · 加急</dt><dd id="pso-demo-a"></dd><dt>B · 普通</dt><dd id="pso-demo-b"></dd></dl>
+        <p class="help" id="pso-demo-response"></p>
+      </div>
+    </div>
+    <p class="help">课堂试算说明权重如何改变某一次选择。训练会把一个候选权重放进四个不同场景，评价整批进程的结果。</p>
+  </section>
+  <section class="panel pso-training" aria-labelledby="pso-title">
+    <h2 id="pso-title">在训练负载上寻找合适的权重</h2>
+    <ol class="pso-method">
+      <li><strong>试权重</strong><span>粒子的横轴位置就是候选 w。</span></li>
+      <li><strong>跑仿真</strong><span>固定时间片和久候保护，用四个训练场景算出平均代价 J。</span></li>
+      <li><strong>移动并复试</strong><span>粒子参考自己的历史最好位置和群体最好位置，再试下一个 w。</span></li>
+      <li><strong>冻结结果</strong><span>搜索结束后，用实际试过的最低代价权重做留出验证。</span></li>
+    </ol>
+    <div class="pso-weight-roles">
+      <p><strong>派发权重 w</strong><span>粒子群搜索的变量。w 分给加急项，1 − w 分给等待项。</span></p>
+      <p><strong>评价系数 0.5 / 0.3 / 0.2</strong><span>固定的实验偏好，决定三项观测结果怎样合成 J。</span></p>
+    </div>
+    <p class="pso-formula"><strong>训练代价 J</strong> = 0.5 × 加急任务平均响应 + 0.3 × 全体平均周转 + 0.2 × 普通任务最长连续就绪等待</p>
+    <p id="pso-budget" class="help"></p>
+    <details class="pso-train-cases"><summary>查看 4 个训练场景</summary><ul id="pso-train-cases"></ul></details>
+    <div class="tools"><button id="pso-run" class="primary">运行粒子群与网格校核</button><progress id="pso-progress" aria-label="训练进度" hidden></progress><span id="pso-status" role="status"></span></div>
+    <div id="pso-training-results" hidden>
+      <p id="pso-training-summary" class="pso-callout"></p>
+      <div class="pso-result-grid">
+        <div class="pso-convergence">
+          <h3>每轮寻优轨迹</h3>
+          <div class="tools"><label>随机种子 <select id="pso-seed"></select></label><label>图形 <select id="pso-trace"><option value="swarm">本轮粒子的权重和代价</option><option value="cost">累计最优 J</option><option value="weight">累计最优权重 w</option></select></label></div>
+          <canvas id="pso-chart" role="img" aria-label="粒子群寻优图" aria-describedby="pso-chart-key pso-round-detail"></canvas>
+          <p class="help" id="pso-chart-key"></p>
+          <label for="pso-round">查看轮次</label><input type="range" id="pso-round" min="0" step="1">
+          <output id="pso-round-detail" for="pso-round pso-seed"></output>
+          <details id="pso-particle-details"><summary>查看本轮每个粒子的实际结果</summary>
+            <div class="scroll"><table class="pso-table"><thead><tr><th scope="col">粒子</th><th scope="col">本轮 w</th><th scope="col">本轮 J</th><th scope="col">个体最优 w</th></tr></thead><tbody id="pso-particle-rows"></tbody></table></div>
+          </details>
+        </div>
+        <div>
+          <h3>同一训练集上的权重对照</h3>
+          <div class="scroll"><table class="pso-table"><thead><tr><th scope="col">来源</th><th scope="col">权重 w</th><th scope="col">代价 J</th><th scope="col">搜索仿真</th></tr></thead><tbody id="pso-training-metrics"></tbody></table></div>
+          <p id="pso-grid-note" class="help"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="panel pso-validation" aria-labelledby="pso-validation-title">
+    <h2 id="pso-validation-title">在独立留出场景验证冻结权重</h2>
+    <p>固定训练选出的权重，再用四个独立场景对比。两组云仓都使用 2 tick 时间片和 8 tick 久候保护，可以单独观察权重变化带来的差异。</p>
+    <div class="tools">
+      <label>PSO 权重来源 <select id="pso-config"><option value="official">团队 B4 冻结权重</option><option value="browser" disabled>本页训练结果</option></select></label>
+      <label>留出负载 <select id="pso-case"><option value="all">四场景等权平均</option></select></label>
+    </div>
+    <p id="pso-active-config" class="pso-config"></p>
+    <div class="scroll"><table class="pso-table"><thead><tr>
+      <th scope="col">策略</th><th scope="col">权重 w</th><th scope="col">加急平均响应</th><th scope="col">全体平均周转</th><th scope="col">普通最长连续等待</th><th scope="col">代价 J</th>
+    </tr></thead><tbody id="pso-holdout-metrics"></tbody></table></div>
+    <p id="pso-holdout-note" class="help"></p>
+    <h3>PSO 权重相对经验权重的差值</h3>
+    <dl class="pso-deltas" id="pso-deltas" aria-label="PSO 权重相对经验权重的差值"></dl>
+    <div class="tools">
+      <label>回放对照 <select id="pso-replay-baseline"><option value="加权">云仓经验权重 w = 0.6</option><option value="RR">RR</option><option value="MLFQ">MLFQ</option></select></label>
+      <button id="pso-replay" disabled>逐拍回放所选场景</button><button id="pso-export">导出训练与验证记录</button>
+    </div>
+    <p class="help" id="pso-replay-note"></p>
+  </section>
 </div>
 <section id="effect-panel" class="panel" aria-labelledby="effect-title" hidden>
   <h2 id="effect-title">云仓策略改变了谁的等待时间？</h2>
@@ -156,4 +356,4 @@
 </article></main>
 <svg id="lecture-shade" style="display:none" aria-hidden="true" focusable="false"><defs><mask id="lecture-windows" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="white"/><g id="lecture-cutouts" fill="black"></g></mask></defs><rect width="100%" height="100%" fill="#152033" opacity=".53" mask="url(#lecture-windows)"/></svg>
 <aside id="lecture" hidden aria-label="电子讲座"><div class="lecture-top"><strong>电子讲座</strong><span id="lecture-count"></span><button id="lecture-close">退出讲座 <kbd>Esc</kbd></button></div><div class="lecture-body"><select id="lecture-chapter" aria-label="讲座目录"></select><p id="lecture-text" aria-live="polite"></p></div><footer><button id="lecture-prev">← 上一节</button><button id="lecture-action" hidden></button><button id="lecture-next">下一节 →</button></footer></aside>
-<script src="engine.js"></script><script src="process-view.js"></script><script src="lesson-content.js"></script><script src="lab.js"></script><script src="lecture.js"></script></body></html>
+<script src="engine.js"></script><script src="classic-data.js"></script><script src="process-view.js"></script><script src="lesson-content.js"></script><script src="classic-view.js"></script><script src="lab.js"></script><script src="weight-experiment-cases.js"></script><script src="weight-optimization.js"></script><script src="weight-lab.js"></script><script src="lecture.js"></script></body></html>

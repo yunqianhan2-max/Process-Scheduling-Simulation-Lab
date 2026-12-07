@@ -3,10 +3,12 @@
 const processView = (() => {
   const table = document.getElementById("state-matrix");
   const sheet = document.getElementById("matrix-sheet");
+  const viewport = sheet.parentElement;
   const strip = document.getElementById("dispatch-strip");
   const side = document.getElementById("matrix-side");
-  const windowSize = 14;
-  let lastRun, lastStart, lastTick, lastReveal;
+  const minimumWindowSize = 14;
+  let windowSize = minimumWindowSize, lastWidth = 0;
+  let lastRun, lastStart, lastCount, lastTick, lastReveal;
 
   function buildWindow(run, start, count) {
     table.replaceChildren();
@@ -23,8 +25,7 @@ const processView = (() => {
       for (let k=0; k<count; k++) row.insertCell();
     }
     sheet.style.setProperty("--columns",count);
-    sheet.style.minWidth="calc(var(--row-label) + "+count+" * 40px)";
-    lastRun=run; lastStart=start;
+    lastRun=run; lastStart=start; lastCount=count;
   }
 
   function paintColumn(run,t,k,visible) {
@@ -79,17 +80,17 @@ const processView = (() => {
   }
 
   function drawQueues(run,t){
-    const frame=run.frames[t], mlfq=run.config.policy==="MLFQ";
+    const frame=run.frames[t], mlfq=run.config.policy==="MLFQ", mlq=run.config.policy==="MLQ";
     const badge=id=>{
       const item=node("span",id);item.className="job-badge";
       item.style.setProperty("--job-color",processColors.get(id));return item;
     };
-    el("queue-lines").replaceChildren(...(mlfq?[0,1,2]:[0]).map(level=>{
+    el("queue-lines").replaceChildren(...(mlfq?[0,1,2]:mlq?[0,1]:[0]).map(level=>{
       const line=node("div",""), rail=node("div","");
       line.className="queue-line";rail.className="queue-rail";
-      const entries=frame.ready.filter(job=>!mlfq||job.level===level);
+      const entries=frame.ready.filter(job=>!(mlfq||mlq)||job.level===level);
       rail.append(...(entries.length?entries.map(job=>badge(job.id)):[node("em","空")]));
-      line.append(node("strong",mlfq?"Q"+level+" · "+[2,4,8][level]+" 拍":"就绪"),rail);
+      line.append(node("strong",mlfq?"Q"+level+" · "+[2,4,8][level]+" 拍":mlq?["Q0 · 前台","Q1 · 后台"][level]:"就绪"),rail);
       return line;
     }));
     const used=new Map();
@@ -142,11 +143,20 @@ const processView = (() => {
     el("step-events").replaceChildren(...(logs.length?logs:["本拍没有队列变动"]).map(msg=>node("li",msg)));
   }
   function renderView(){
+    const width = viewport.clientWidth;
+    const resized = width > 0 && width !== lastWidth;
+    if(resized){
+      const style = getComputedStyle(sheet);
+      const labelWidth = parseFloat(style.getPropertyValue("--row-label"));
+      const tickWidth = parseFloat(style.getPropertyValue("--tick-min"));
+      windowSize = Math.max(minimumWindowSize,Math.floor((width-labelWidth)/tickWidth));
+      lastWidth = width;
+    }
     const run=results[Number(side.value)], t=Math.min(tick,run.end);
     const reveal=el("solution").open;
     const start=Math.min(Math.floor(t/windowSize)*windowSize,Math.max(0,run.end+1-windowSize));
     const count=Math.min(windowSize,run.end+1-start);
-    const rebuild=lastRun!==run || lastStart!==start;
+    const rebuild=lastRun!==run || lastStart!==start || lastCount!==count;
     if(rebuild)buildWindow(run,start,count);
     for(let k=0;k<count;k++){
       const time=start+k, visible=reveal||time<=t;
@@ -154,11 +164,10 @@ const processView = (() => {
     }
     sheet.style.setProperty("--column",t-start);
     const cell=table.tHead.rows[0].cells[t-start+1];
-    const viewport=sheet.parentElement;
-    if(viewport.clientWidth && (rebuild || t!==lastTick)){
+    if(width && (rebuild || t!==lastTick || resized)){
       const left=cell.offsetLeft, right=left+cell.offsetWidth;
-      if(left<viewport.scrollLeft+table.rows[0].cells[0].offsetWidth || right>viewport.scrollLeft+viewport.clientWidth){
-        viewport.scrollLeft=Math.max(0,left-viewport.clientWidth/2);
+      if(left<viewport.scrollLeft+table.rows[0].cells[0].offsetWidth || right>viewport.scrollLeft+width){
+        viewport.scrollLeft=Math.max(0,left-width/2);
       }
     }
     describeStep(run,t);drawQueues(run,t);drawLevels(run,t,start,count,reveal);
@@ -171,5 +180,8 @@ const processView = (() => {
   side.onchange=renderView;
   strip.onclick=e=>{const button=e.target.closest("button");if(button)move(Number(button.dataset.at))};
   document.getElementById("shade-ready").onchange=e=>sheet.classList.toggle("no-stripes",!e.target.checked);
+  new ResizeObserver(()=>{
+    if(viewport.clientWidth && viewport.clientWidth!==lastWidth)renderView();
+  }).observe(viewport);
   return {render:renderView};
 })();

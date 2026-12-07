@@ -9,6 +9,9 @@ const lessonNotes = (() => {
     score: ["合并加急分与等待分", "派发时计算每位候选者的加急分和累计等待分。等待满 4 拍后，等待分达到上限。", "const urgent = config.weight * c.urgent;\nconst wait = (1-config.weight) * Math.min(c.readyTotal/4, 1);\nscores[c.id] = urgent + wait;"],
     protect: ["先检查久候候选人", "开启保护时，连续就绪满 8 拍的进程进入优先候选组，连续等待最久者先运行。", "const protectedJobs = config.protection === false\n  ? []\n  : candidates.filter(c => c.readyStreak >= 8);\nconst pool = protectedJobs.length ? protectedJobs : candidates;"]
   };
+  for(const [key,details] of Object.entries(classicAlgorithms)){
+    if(!["RR","MLFQ"].includes(key))rules[key]=[details.name+"的派发规则",details.rule,"// 伪代码\n"+details.code];
+  }
   const topics = [
     ["轮转与响应", "时间片拉长，长任务能连续工作更久。对照 B 从到达到第一次运行之间有几个等待格。", ["rr"]],
     ["阻塞与唤醒", "设备处理请求期间，CPU 可以交给另一个进程。观察 A 唤醒后在哪一拍重新获得 CPU。", ["io","mlfq"]],
@@ -30,8 +33,10 @@ const lessonNotes = (() => {
     if(el("full-engine").open && !container.hasChildNodes())showCode(container,createScheduler.toString());
   });
   function show(index){
-    const activeRules=new Set(current.policies.flatMap(p=>p==="MLFQ"?["mlfq","preempt"]:p==="加权"?["score","protect"]:["rr"]));
-    const [name,takeaway,keys]=topics[index] || ["自定义实验","先预测当前两套策略各会选谁，再核对首次运行和累计等待。",Array.from(activeRules)];
+    const activeRules=new Set(current.policies.flatMap(p=>p==="MLFQ"?["mlfq","preempt"]:p==="加权"?["score","protect"]:p==="RR"?["rr"]:[p]));
+    const classic=experimentFamily(current.policies)==="classic"?classicAlgorithms[current.policies[1]]:null;
+    const [name,takeaway,keys]=topics[index] || [classic?"经典算法对照":"自定义实验",
+      classic?.tradeoff??"先预测当前两套策略各会选谁，再核对首次运行和累计等待。",Array.from(activeRules)];
     el("scenario-name").textContent=name;
     el("policy-pair").textContent=laneName(0)+"　/　"+laneName(1);
     el("lesson-takeaway").textContent=takeaway;
@@ -39,8 +44,9 @@ const lessonNotes = (() => {
     el("code-caption").textContent=keys.map(key=>rules[key][0]).join(" · ");
     const source=keys.map(key=>"// "+rules[key][0]+"\n"+rules[key][2]).join("\n\n");
     showCode(el("lesson-code"),source);
-    el("scenario-tabs").replaceChildren(...Array.from(el("preset").options,(option,i)=>{
-      const button=node("button","");button.append(node("small",String(i+1).padStart(2,"0")),node("strong",topics[option.value]?.[0]||"自定义"));
+    const choices=Array.from(el("preset").options).filter(option=>!classic||option.value!=="custom");
+    el("scenario-tabs").replaceChildren(...choices.map(option=>{
+      const button=node("button",topics[option.value]?.[0]||"自定义");
       button.setAttribute("aria-pressed",String(option.selected));
       button.onclick=()=>{el("preset").value=option.value;el("preset").dispatchEvent(new Event("change"))};
       return button;

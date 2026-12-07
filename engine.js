@@ -2,6 +2,20 @@
 function createScheduler() {
   const version = "single-core-1.0";
   const quotas = [2, 4, 8];
+  const shortest = (a, b) => a.left - b.left;
+  const priority = (a, b) => (a.priority ?? 0) - (b.priority ?? 0);
+  const rank = {
+    SJF: {compare: shortest, reason: "shortestBurst"},
+    SRTF: {compare: shortest, reason: "shortestRemaining", preempt: true},
+    HRRN: {compare: (a, b, tick) => (tick - b.readySince) * a.left - (tick - a.readySince) * b.left,
+      reason: "highestResponseRatio"},
+    PRIO: {compare: priority, reason: "highestPriority"},
+    PPRIO: {compare: priority, reason: "highestPriority", preempt: true},
+    MLQ: {compare: (a, b) => a.level - b.level, reason: "fixedQueue", preempt: true, resumeAtFront: true},
+    EDF: {compare: (a, b) => (a.deadline ?? Infinity) - (b.deadline ?? Infinity), reason: "earliestDeadline", preempt: true},
+    RM: {compare: (a, b) => (a.period ?? Infinity) - (b.period ?? Infinity), reason: "shortestPeriod", preempt: true}
+  };
+  const policies = Object.freeze(["FCFS", "SJF", "SRTF", "HRRN", "PRIO", "PPRIO", "RR", "MLQ", "MLFQ", "LOTTERY", "EDF", "RM", "加权"]);
   function validate(rows) {
     if (!Array.isArray(rows) || !rows.length || rows.length > 32)
       throw Error("请输入 1 至 32 个进程。");
@@ -13,6 +27,15 @@ function createScheduler() {
         fail("编号为空或重复。");
       if (!Number.isSafeInteger(row.arrival) || row.arrival < 0) fail("到达须为非负整数。");
       if (![0, 1].includes(row.urgent)) fail("紧急标记须为 0 或 1。");
+      if (row.priority !== undefined && (!Number.isSafeInteger(row.priority) || row.priority < 0))
+        fail("优先级须为非负整数，数值越小越优先。");
+      if (row.queue !== undefined && ![0, 1].includes(row.queue)) fail("固定队列须为 0 或 1。");
+      if (row.deadline !== undefined && (!Number.isSafeInteger(row.deadline) || row.deadline < row.arrival))
+        fail("绝对截止时刻须为不早于到达的整数。");
+      if (row.period !== undefined && (!Number.isSafeInteger(row.period) || row.period < 1))
+        fail("周期须为正整数。");
+      if (row.tickets !== undefined && (!Number.isSafeInteger(row.tickets) || row.tickets < 1 || row.tickets > 1000000))
+        fail("彩票票数须为 1 至 1000000 的整数。");
       if (!Array.isArray(row.bursts) || row.bursts.length % 2 !== 1 ||
           !row.bursts.every(n => Number.isSafeInteger(n) && n > 0))
         fail("CPU、I/O 段须交替填写正整数，并以 CPU 段结束。");
@@ -45,16 +68,18 @@ function createScheduler() {
     validate(rows);
     const config = {policy:"RR", quantum:2, boost:20, weight:0.6, protection:true, ...options};
     if (typeof config.protection !== "boolean") throw Error("久候保护须为布尔值。");
-    if (!["RR","MLFQ","加权"].includes(config.policy) ||
+    if (!policies.includes(config.policy) ||
         !Number.isSafeInteger(config.quantum) || config.quantum < 1 || config.quantum > 4000 ||
         !Number.isSafeInteger(config.boost) || config.boost < 0 ||
         !Number.isFinite(config.weight) || config.weight < 0 || config.weight > 1)
       throw Error("请检查策略、正整数时间片、提升周期与 0 至 1 的权重。");
     const mlfq = config.policy === "MLFQ";
-    const jobs = rows.map(r => ({...r, stage:0, left:r.bursts[0], status:"new", level:0,
+    const mlq = config.policy === "MLQ";
+    const rule = rank[config.policy];
+    const jobs = rows.map(r => ({...r, stage:0, left:r.bursts[0], status:"new", level:mlq ? (r.queue ?? 1) : 0,
       spent:0, readySince:0, total:0, longest:0, first:null, finish:null}));
     const events = [], timeline = [], frames = [], queue = [];
-    let cpu = null, slice = 0, tick = 0, segment = 0, complete = 0;
+    let cpu = null, slice = 0, tick = 0, segment = 0, complete = 0, drawState = 2026;
     const event = (type, id) => events.push({tick,type,id});
     function enqueue(job, front = false) {
       job.status = "ready";
@@ -64,6 +89,14 @@ function createScheduler() {
     function closeSegment() {
       if (segment < tick) timeline.push([segment,tick,cpu?.id ?? null]);
       segment = tick;
+    }
+    function lottery() {
+      const total = queue.reduce((sum, job) => sum + (job.tickets ?? 1), 0);
+      drawState = (48271 * drawState) % 2147483647;
+      const ticket = Math.floor(total * (drawState / 2147483647)) + 1;
+      let end = 0;
+      const winner = queue.find(job => (end += job.tickets ?? 1) >= ticket);
+      return {selected:winner.id, reason:"lotteryDraw", ticket, totalTickets:total};
     }
     while (true) {
       const previous = cpu?.id ?? null;
@@ -94,16 +127,21 @@ function createScheduler() {
         } else if (job.status === "blocked" && job.wake === tick) {
           event("wake",job.id); enqueue(job);
         }
+        if (job.deadline === tick && job.status !== "done") event("deadlineMiss",job.id);
       }
       const boost = mlfq && config.boost && tick > 0 && tick % config.boost === 0 && complete < jobs.length;
       if (boost) {
         for (const j of jobs) { j.level = 0; j.spent = 0; }
         event("boost",null);
       }
-      if (cpu && mlfq && (boost || queue.some(j => j.level < cpu.level))) {
+      const preempt = cpu && (
+        (mlfq && (boost || queue.some(j => j.level < cpu.level))) ||
+        (!selector && rule?.preempt && queue.some(j => rule.compare(j,cpu,tick) < 0))
+      );
+      if (preempt) {
         closeSegment();
         trigger = boost ? "boost" : "preempt";
-        enqueue(cpu, !boost); event("requeue", cpu.id); cpu = null;
+        enqueue(cpu, (mlfq && !boost) || rule?.resumeAtFront); event("requeue", cpu.id); cpu = null;
       }
       if (!cpu && queue.length) {
         closeSegment();
@@ -111,17 +149,19 @@ function createScheduler() {
           readySince:j.readySince, readyStreak:tick-j.readySince, readyTotal:j.total+tick-j.readySince}));
         let decision;
         if (selector || config.policy === "加权") decision = (selector || weighted)(candidates.map(c=>({...c})), {...config}, tick);
-        else {
-          const best = mlfq ? candidates.reduce((a,b)=>a.level<=b.level?a:b) : candidates[0];
-          decision = {selected:best.id, reason:mlfq ? "highestQueue" : "fifo"};
-        }
+        else if (mlfq) decision = {selected:candidates.reduce((a,b)=>a.level<=b.level?a:b).id, reason:"highestQueue"};
+        else if (rule) decision = {selected:queue.reduce((a,b)=>rule.compare(b,a,tick)<0?b:a).id, reason:rule.reason};
+        else if (config.policy === "LOTTERY") decision = lottery();
+        else decision = {selected:candidates[0].id, reason:"fifo"};
         const index = queue.findIndex(j => j.id === decision.selected);
         if (index < 0) throw Error("策略选择了就绪队列以外的进程。");
         cpu = queue.splice(index,1)[0];
         cpu.status = "running"; cpu.first ??= tick;
         const wait = tick-cpu.readySince;
         cpu.total += wait; cpu.longest = Math.max(cpu.longest,wait);
-        slice = mlfq ? quotas[cpu.level]-cpu.spent : config.quantum;
+        if (mlfq) slice = quotas[cpu.level]-cpu.spent;
+        else if (selector || ["RR","LOTTERY","加权"].includes(config.policy) || (mlq && cpu.level === 0)) slice = config.quantum;
+        else slice = cpu.left;
         events.push({tick,type:"dispatch",previous,trigger,candidates,...decision});
       }
       frames.push({tick,cpu:cpu?.id ?? null, level:cpu?.level ?? null,
@@ -136,7 +176,7 @@ function createScheduler() {
       turnaround:j.finish-j.arrival,readyTotal:j.total,maxReadyStreak:j.longest}));
     return {version,config,events,timeline,frames,metrics,end:tick};
   }
-  return {simulate,validate,version};
+  return {simulate,validate,version,policies};
 }
 const Scheduler = createScheduler();
 if (typeof module !== "undefined") module.exports = Scheduler;

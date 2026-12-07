@@ -48,8 +48,24 @@
     ["#effect-panel .tools","固定负载与基线",()=> "选择同一批订单和经典基线，然后改变云仓加急权重或久候保护。图表会随参数即时重算。"],
     ["#effect-chart","按订单类型看收益",()=> "逐项比较两根条。先看加急任务的响应，再看普通任务的等待，最后用平均周转衡量整批订单。"],
     ["#effect-note","找到第一次分歧",()=>el("effect-note").textContent]];
+  const weightSearch=[
+    [".pso-overview","两层算法如何配合",()=> "粒子群反复提出权重，调度器用它选进程，再把整批任务的代价反馈给粒子群。"],
+    [".pso-explanation","一个权重会改变什么",()=> "拖动滑块，观察加急 A 与普通 B 的得分和实际派发。回放中的等待会改变得分，即使权重保持固定。"],
+    [".pso-training","看粒子实际试过的权重",()=> "点击「运行粒子群与网格校核」。拖动轮次看各粒子在 w 轴的位置和训练代价，再切换图形查看累计最优值。"],
+    [".pso-validation","用新负载验证冻结权重",()=> "四个留出场景只用于验证。先看同场景的差值，再选一个场景与对照策略，进入逐拍回放。"]
+  ];
+  const classic=[
+    ["#classic-stage","在甘特图里对照两种算法",()=> "在上方选当前算法，再选一个对照算法。两排使用同一批进程、沿同一时间轴排列。色条长度表示进程连续占用 CPU 的时间。"],
+    ["#classic-step","解释两种算法本拍的选择",()=> "点击甘特图的色条或拖动游标查看本拍原因。「加载课堂对照示例」会同时载入进程和策略组合。只想换进程时，使用上方的「共享进程负载」。"],
+    ...experiment.slice(2)
+  ];
+  function currentTrack(){
+    if(!el("pso-panel").hidden)return weightSearch;
+    if(!el("classic-stage").hidden)return classic;
+    return el("effect-panel").hidden?experiment:effects;
+  }
   function display(index,scroll){
-    const steps=el("effect-panel").hidden?experiment:effects;
+    const steps=currentTrack();
     if(activeTrack!==steps){
       picker.replaceChildren(...steps.map((s,i)=>new Option((i+1)+". "+s[1],i)));
       activeTrack=steps;
@@ -65,13 +81,13 @@
     el("lecture-text").textContent=explain();
     const action=el("lecture-action");
     action.hidden=true;action.onclick=null;
-    if(steps===experiment && [3,4,5].includes(page)){
+    if((steps===experiment || steps===classic) && [3,4,5].includes(page)){
       action.hidden=false;action.textContent=el("seek").textContent;
       action.onclick=()=>{
         el("seek").click();
         el("lecture-text").textContent=explain()+" 此刻观察侧显示："+el("step-title").textContent+"。"+el("beat-caption").textContent;
       };
-    }else if(steps===experiment && page===7){
+    }else if((steps===experiment || steps===classic) && page===7){
       action.hidden=false;action.textContent="展开本次结论";
       action.onclick=()=>{el("solution").open=true;el("solution").scrollIntoView({block:"center"})};
     }
@@ -109,8 +125,11 @@
   el("lecture-next").onclick=()=>page===activeTrack.length-1?close(true):display(page+1,true);
   picker.onchange=()=>display(Number(picker.value),true);
   document.addEventListener("experiment-mode",()=>queueMicrotask(()=>{
-    if(!guide.hidden && location.hash==="#experiment")display(activeTrack===(el("effect-panel").hidden?experiment:effects)?page:0,false);
+    if(!guide.hidden && location.hash==="#experiment")display(activeTrack===currentTrack()?page:0,false);
   }));
+  document.addEventListener("pso-step",event=>{
+    if(!guide.hidden && currentTrack()===weightSearch)display(event.detail,false);
+  });
   document.addEventListener("keydown",e=>{
     if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||location.hash!=="#experiment")return;
     if(e.key==="Escape"&&!guide.hidden){e.preventDefault();close(true);return}
