@@ -1,0 +1,51 @@
+[
+  {
+    "run_id": "B4_RECEIPT_T_mixed",
+    "case": "T_mixed",
+    "title": "B4 接收复跑 · T_mixed 训练场景",
+    "phase": "b4_receipt",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          10
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 3,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 4,
+        "urgency": 0,
+        "burst": [
+          3
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.42859904384739983,
+      "protect": true,
+      "weight_source": "frozen",
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
+    }
+  }
+]

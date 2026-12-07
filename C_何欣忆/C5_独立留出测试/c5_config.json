@@ -1,0 +1,61 @@
+{
+  "version": 1,
+  "owner": "何欣忆 (C)",
+  "code_version": "C5-v1-2026-12-07",
+  "engine": "single-core-1.0 (A 组 engine.js)",
+  "unit": "tick",
+  "note": "C5 正式独立留出测试。策略清单与冻结权重复用 C4（frozen_weight.json 已接入 B4 正式值）。训练用 T_*，留出用 H_*，无重叠；趋势用 S_* 固定其他参数只变紧急比例。",
+  "seeds": {
+    "classroom": 20261201,
+    "train": 20261202,
+    "holdout": 20261203,
+    "scan": 20261204,
+    "mechanism": 20261205
+  },
+  "policies_source": "../C4_批量对照与任务单/c4_runs.json",
+  "frozen_weight_source": "../C4_批量对照与任务单/frozen_weight.json",
+  "main_experiment": {
+    "cases": ["H_mixed", "H_burst", "H_io", "H_pressure"],
+    "phase": "holdout",
+    "use": ["RR", "MLFQ", "WEIGHT_MANUAL", "WEIGHT_FROZEN"]
+  },
+  "mechanism_contrast": {
+    "phase": "mechanism",
+    "per_case": ["H_mixed", "H_burst", "H_io", "H_pressure"],
+    "groups": [
+      {
+        "id": "FIXED_WEIGHT_TOGGLE_PROTECT",
+        "title": "固定权重切保护：冻结 w 保护开/关",
+        "runs": [
+          {"suffix": "PROT_ON", "label": "冻结w 保护开", "protect": true, "weight_source": "frozen"},
+          {"suffix": "PROT_OFF", "label": "冻结w 保护关", "protect": false, "weight_source": "frozen"}
+        ]
+      },
+      {
+        "id": "FIXED_PROTECT_TOGGLE_WEIGHT",
+        "title": "固定保护切权重：保护开，人工 w=0.6 / 冻结 w",
+        "runs": [
+          {"suffix": "W_MANUAL", "label": "w0.6 保护开", "protect": true, "weight_source": "manual", "weight": 0.6},
+          {"suffix": "W_FROZEN", "label": "冻结w 保护开", "protect": true, "weight_source": "frozen"}
+        ]
+      }
+    ]
+  },
+  "trend_experiment": {
+    "phase": "trend",
+    "cases": ["S_r0", "S_r25", "S_r50", "S_r75", "S_r100"],
+    "use": ["RR", "MLFQ", "WEIGHT_MANUAL", "WEIGHT_FROZEN"]
+  },
+  "classroom_precheck": {
+    "case": "C_AB",
+    "run": "C_AB_WEIGHT_MANUAL",
+    "expected": {"B_resp": 5, "A_turn": 6, "end": 7}
+  },
+  "pairing": {
+    "baseline": "RR",
+    "treatments": ["MLFQ", "WEIGHT_MANUAL", "WEIGHT_FROZEN"],
+    "metrics": ["urgent_avg_resp", "all_avg_turn", "normal_max_cw", "J"],
+    "direction": "treat - baseline；负=改善，0=持平，正=退化；单位 tick",
+    "tie_epsilon": 0.0001
+  }
+}

@@ -1,0 +1,3675 @@
+[
+  {
+    "run_id": "H_mixed_RR",
+    "case": "H_mixed",
+    "title": "长短混合（留出）",
+    "phase": "holdout",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          8
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 2,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 5,
+        "urgency": 0,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 7,
+        "urgency": 1,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "RR",
+      "quantum": 2
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "H_mixed_MLFQ",
+    "case": "H_mixed",
+    "title": "长短混合（留出）",
+    "phase": "holdout",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          8
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 2,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 5,
+        "urgency": 0,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 7,
+        "urgency": 1,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "MLFQ",
+      "quantum": 2,
+      "boost": 20
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "H_mixed_WEIGHT_MANUAL",
+    "case": "H_mixed",
+    "title": "长短混合（留出）",
+    "phase": "holdout",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          8
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 2,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 5,
+        "urgency": 0,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 7,
+        "urgency": 1,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.6,
+      "protect": true,
+      "weight_source": "manual"
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "H_mixed_WEIGHT_FROZEN",
+    "case": "H_mixed",
+    "title": "长短混合（留出）",
+    "phase": "holdout",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          8
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 2,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 5,
+        "urgency": 0,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 7,
+        "urgency": 1,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "protect": true,
+      "weight_source": "frozen",
+      "weight": 0.42859904384739983,
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "H_burst_RR",
+    "case": "H_burst",
+    "title": "急单突发（留出）",
+    "phase": "holdout",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          11
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 3,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 4,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 5,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 6,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      }
+    ],
+    "config": {
+      "policy": "RR",
+      "quantum": 2
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "H_burst_MLFQ",
+    "case": "H_burst",
+    "title": "急单突发（留出）",
+    "phase": "holdout",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          11
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 3,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 4,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 5,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 6,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      }
+    ],
+    "config": {
+      "policy": "MLFQ",
+      "quantum": 2,
+      "boost": 20
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "H_burst_WEIGHT_MANUAL",
+    "case": "H_burst",
+    "title": "急单突发（留出）",
+    "phase": "holdout",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          11
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 3,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 4,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 5,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 6,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.6,
+      "protect": true,
+      "weight_source": "manual"
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "H_burst_WEIGHT_FROZEN",
+    "case": "H_burst",
+    "title": "急单突发（留出）",
+    "phase": "holdout",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          11
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 3,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 4,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 5,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 6,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "protect": true,
+      "weight_source": "frozen",
+      "weight": 0.42859904384739983,
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "H_io_RR",
+    "case": "H_io",
+    "title": "I/O 唤醒（留出）",
+    "phase": "holdout",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          2,
+          3,
+          2
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 6,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      }
+    ],
+    "config": {
+      "policy": "RR",
+      "quantum": 2
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "H_io_MLFQ",
+    "case": "H_io",
+    "title": "I/O 唤醒（留出）",
+    "phase": "holdout",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          2,
+          3,
+          2
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 6,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      }
+    ],
+    "config": {
+      "policy": "MLFQ",
+      "quantum": 2,
+      "boost": 20
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "H_io_WEIGHT_MANUAL",
+    "case": "H_io",
+    "title": "I/O 唤醒（留出）",
+    "phase": "holdout",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          2,
+          3,
+          2
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 6,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.6,
+      "protect": true,
+      "weight_source": "manual"
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "H_io_WEIGHT_FROZEN",
+    "case": "H_io",
+    "title": "I/O 唤醒（留出）",
+    "phase": "holdout",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          2,
+          3,
+          2
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 6,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "protect": true,
+      "weight_source": "frozen",
+      "weight": 0.42859904384739983,
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "H_pressure_RR",
+    "case": "H_pressure",
+    "title": "持续高压（留出）",
+    "phase": "holdout",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          16
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          13
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 3,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 5,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 7,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 9,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 11,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      }
+    ],
+    "config": {
+      "policy": "RR",
+      "quantum": 2
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "H_pressure_MLFQ",
+    "case": "H_pressure",
+    "title": "持续高压（留出）",
+    "phase": "holdout",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          16
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          13
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 3,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 5,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 7,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 9,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 11,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      }
+    ],
+    "config": {
+      "policy": "MLFQ",
+      "quantum": 2,
+      "boost": 20
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "H_pressure_WEIGHT_MANUAL",
+    "case": "H_pressure",
+    "title": "持续高压（留出）",
+    "phase": "holdout",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          16
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          13
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 3,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 5,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 7,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 9,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 11,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.6,
+      "protect": true,
+      "weight_source": "manual"
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "H_pressure_WEIGHT_FROZEN",
+    "case": "H_pressure",
+    "title": "持续高压（留出）",
+    "phase": "holdout",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          16
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          13
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 3,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 5,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 7,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 9,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 11,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "protect": true,
+      "weight_source": "frozen",
+      "weight": 0.42859904384739983,
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "H_mixed_FIXED_WEIGHT_TOGGLE_PROTECT_PROT_ON",
+    "case": "H_mixed",
+    "title": "长短混合（留出） · 固定权重切保护：冻结 w 保护开/关 · 冻结w 保护开",
+    "phase": "mechanism",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          8
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 2,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 5,
+        "urgency": 0,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 7,
+        "urgency": 1,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.42859904384739983,
+      "protect": true,
+      "weight_source": "frozen",
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
+    },
+    "expected": {},
+    "contrast_group": "FIXED_WEIGHT_TOGGLE_PROTECT",
+    "label": "冻结w 保护开"
+  },
+  {
+    "run_id": "H_mixed_FIXED_WEIGHT_TOGGLE_PROTECT_PROT_OFF",
+    "case": "H_mixed",
+    "title": "长短混合（留出） · 固定权重切保护：冻结 w 保护开/关 · 冻结w 保护关",
+    "phase": "mechanism",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          8
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 2,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 5,
+        "urgency": 0,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 7,
+        "urgency": 1,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.42859904384739983,
+      "protect": false,
+      "weight_source": "frozen",
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
+    },
+    "expected": {},
+    "contrast_group": "FIXED_WEIGHT_TOGGLE_PROTECT",
+    "label": "冻结w 保护关"
+  },
+  {
+    "run_id": "H_mixed_FIXED_PROTECT_TOGGLE_WEIGHT_W_MANUAL",
+    "case": "H_mixed",
+    "title": "长短混合（留出） · 固定保护切权重：保护开，人工 w=0.6 / 冻结 w · w0.6 保护开",
+    "phase": "mechanism",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          8
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 2,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 5,
+        "urgency": 0,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 7,
+        "urgency": 1,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.6,
+      "protect": true,
+      "weight_source": "manual",
+      "weight_status": "MANUAL",
+      "weight_version": "manual"
+    },
+    "expected": {},
+    "contrast_group": "FIXED_PROTECT_TOGGLE_WEIGHT",
+    "label": "w0.6 保护开"
+  },
+  {
+    "run_id": "H_mixed_FIXED_PROTECT_TOGGLE_WEIGHT_W_FROZEN",
+    "case": "H_mixed",
+    "title": "长短混合（留出） · 固定保护切权重：保护开，人工 w=0.6 / 冻结 w · 冻结w 保护开",
+    "phase": "mechanism",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          8
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 2,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 5,
+        "urgency": 0,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 7,
+        "urgency": 1,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.42859904384739983,
+      "protect": true,
+      "weight_source": "frozen",
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
+    },
+    "expected": {},
+    "contrast_group": "FIXED_PROTECT_TOGGLE_WEIGHT",
+    "label": "冻结w 保护开"
+  },
+  {
+    "run_id": "H_burst_FIXED_WEIGHT_TOGGLE_PROTECT_PROT_ON",
+    "case": "H_burst",
+    "title": "急单突发（留出） · 固定权重切保护：冻结 w 保护开/关 · 冻结w 保护开",
+    "phase": "mechanism",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          11
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 3,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 4,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 5,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 6,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.42859904384739983,
+      "protect": true,
+      "weight_source": "frozen",
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
+    },
+    "expected": {},
+    "contrast_group": "FIXED_WEIGHT_TOGGLE_PROTECT",
+    "label": "冻结w 保护开"
+  },
+  {
+    "run_id": "H_burst_FIXED_WEIGHT_TOGGLE_PROTECT_PROT_OFF",
+    "case": "H_burst",
+    "title": "急单突发（留出） · 固定权重切保护：冻结 w 保护开/关 · 冻结w 保护关",
+    "phase": "mechanism",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          11
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 3,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 4,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 5,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 6,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.42859904384739983,
+      "protect": false,
+      "weight_source": "frozen",
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
+    },
+    "expected": {},
+    "contrast_group": "FIXED_WEIGHT_TOGGLE_PROTECT",
+    "label": "冻结w 保护关"
+  },
+  {
+    "run_id": "H_burst_FIXED_PROTECT_TOGGLE_WEIGHT_W_MANUAL",
+    "case": "H_burst",
+    "title": "急单突发（留出） · 固定保护切权重：保护开，人工 w=0.6 / 冻结 w · w0.6 保护开",
+    "phase": "mechanism",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          11
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 3,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 4,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 5,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 6,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.6,
+      "protect": true,
+      "weight_source": "manual",
+      "weight_status": "MANUAL",
+      "weight_version": "manual"
+    },
+    "expected": {},
+    "contrast_group": "FIXED_PROTECT_TOGGLE_WEIGHT",
+    "label": "w0.6 保护开"
+  },
+  {
+    "run_id": "H_burst_FIXED_PROTECT_TOGGLE_WEIGHT_W_FROZEN",
+    "case": "H_burst",
+    "title": "急单突发（留出） · 固定保护切权重：保护开，人工 w=0.6 / 冻结 w · 冻结w 保护开",
+    "phase": "mechanism",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          11
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 3,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 4,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 5,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 6,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.42859904384739983,
+      "protect": true,
+      "weight_source": "frozen",
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
+    },
+    "expected": {},
+    "contrast_group": "FIXED_PROTECT_TOGGLE_WEIGHT",
+    "label": "冻结w 保护开"
+  },
+  {
+    "run_id": "H_io_FIXED_WEIGHT_TOGGLE_PROTECT_PROT_ON",
+    "case": "H_io",
+    "title": "I/O 唤醒（留出） · 固定权重切保护：冻结 w 保护开/关 · 冻结w 保护开",
+    "phase": "mechanism",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          2,
+          3,
+          2
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 6,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.42859904384739983,
+      "protect": true,
+      "weight_source": "frozen",
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
+    },
+    "expected": {},
+    "contrast_group": "FIXED_WEIGHT_TOGGLE_PROTECT",
+    "label": "冻结w 保护开"
+  },
+  {
+    "run_id": "H_io_FIXED_WEIGHT_TOGGLE_PROTECT_PROT_OFF",
+    "case": "H_io",
+    "title": "I/O 唤醒（留出） · 固定权重切保护：冻结 w 保护开/关 · 冻结w 保护关",
+    "phase": "mechanism",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          2,
+          3,
+          2
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 6,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.42859904384739983,
+      "protect": false,
+      "weight_source": "frozen",
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
+    },
+    "expected": {},
+    "contrast_group": "FIXED_WEIGHT_TOGGLE_PROTECT",
+    "label": "冻结w 保护关"
+  },
+  {
+    "run_id": "H_io_FIXED_PROTECT_TOGGLE_WEIGHT_W_MANUAL",
+    "case": "H_io",
+    "title": "I/O 唤醒（留出） · 固定保护切权重：保护开，人工 w=0.6 / 冻结 w · w0.6 保护开",
+    "phase": "mechanism",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          2,
+          3,
+          2
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 6,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.6,
+      "protect": true,
+      "weight_source": "manual",
+      "weight_status": "MANUAL",
+      "weight_version": "manual"
+    },
+    "expected": {},
+    "contrast_group": "FIXED_PROTECT_TOGGLE_WEIGHT",
+    "label": "w0.6 保护开"
+  },
+  {
+    "run_id": "H_io_FIXED_PROTECT_TOGGLE_WEIGHT_W_FROZEN",
+    "case": "H_io",
+    "title": "I/O 唤醒（留出） · 固定保护切权重：保护开，人工 w=0.6 / 冻结 w · 冻结w 保护开",
+    "phase": "mechanism",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          2,
+          3,
+          2
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 6,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.42859904384739983,
+      "protect": true,
+      "weight_source": "frozen",
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
+    },
+    "expected": {},
+    "contrast_group": "FIXED_PROTECT_TOGGLE_WEIGHT",
+    "label": "冻结w 保护开"
+  },
+  {
+    "run_id": "H_pressure_FIXED_WEIGHT_TOGGLE_PROTECT_PROT_ON",
+    "case": "H_pressure",
+    "title": "持续高压（留出） · 固定权重切保护：冻结 w 保护开/关 · 冻结w 保护开",
+    "phase": "mechanism",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          16
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          13
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 3,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 5,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 7,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 9,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 11,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.42859904384739983,
+      "protect": true,
+      "weight_source": "frozen",
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
+    },
+    "expected": {},
+    "contrast_group": "FIXED_WEIGHT_TOGGLE_PROTECT",
+    "label": "冻结w 保护开"
+  },
+  {
+    "run_id": "H_pressure_FIXED_WEIGHT_TOGGLE_PROTECT_PROT_OFF",
+    "case": "H_pressure",
+    "title": "持续高压（留出） · 固定权重切保护：冻结 w 保护开/关 · 冻结w 保护关",
+    "phase": "mechanism",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          16
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          13
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 3,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 5,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 7,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 9,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 11,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.42859904384739983,
+      "protect": false,
+      "weight_source": "frozen",
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
+    },
+    "expected": {},
+    "contrast_group": "FIXED_WEIGHT_TOGGLE_PROTECT",
+    "label": "冻结w 保护关"
+  },
+  {
+    "run_id": "H_pressure_FIXED_PROTECT_TOGGLE_WEIGHT_W_MANUAL",
+    "case": "H_pressure",
+    "title": "持续高压（留出） · 固定保护切权重：保护开，人工 w=0.6 / 冻结 w · w0.6 保护开",
+    "phase": "mechanism",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          16
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          13
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 3,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 5,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 7,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 9,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 11,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.6,
+      "protect": true,
+      "weight_source": "manual",
+      "weight_status": "MANUAL",
+      "weight_version": "manual"
+    },
+    "expected": {},
+    "contrast_group": "FIXED_PROTECT_TOGGLE_WEIGHT",
+    "label": "w0.6 保护开"
+  },
+  {
+    "run_id": "H_pressure_FIXED_PROTECT_TOGGLE_WEIGHT_W_FROZEN",
+    "case": "H_pressure",
+    "title": "持续高压（留出） · 固定保护切权重：保护开，人工 w=0.6 / 冻结 w · 冻结w 保护开",
+    "phase": "mechanism",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          16
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          13
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 3,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 5,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 7,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 9,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 11,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.42859904384739983,
+      "protect": true,
+      "weight_source": "frozen",
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
+    },
+    "expected": {},
+    "contrast_group": "FIXED_PROTECT_TOGGLE_WEIGHT",
+    "label": "冻结w 保护开"
+  },
+  {
+    "run_id": "S_r0_RR",
+    "case": "S_r0",
+    "title": "紧急比例 0%",
+    "phase": "trend",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "RR",
+      "quantum": 2
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "S_r0_MLFQ",
+    "case": "S_r0",
+    "title": "紧急比例 0%",
+    "phase": "trend",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "MLFQ",
+      "quantum": 2,
+      "boost": 20
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "S_r0_WEIGHT_MANUAL",
+    "case": "S_r0",
+    "title": "紧急比例 0%",
+    "phase": "trend",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.6,
+      "protect": true,
+      "weight_source": "manual"
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "S_r0_WEIGHT_FROZEN",
+    "case": "S_r0",
+    "title": "紧急比例 0%",
+    "phase": "trend",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "protect": true,
+      "weight_source": "frozen",
+      "weight": 0.42859904384739983,
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "S_r25_RR",
+    "case": "S_r25",
+    "title": "紧急比例 25%",
+    "phase": "trend",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "RR",
+      "quantum": 2
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "S_r25_MLFQ",
+    "case": "S_r25",
+    "title": "紧急比例 25%",
+    "phase": "trend",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "MLFQ",
+      "quantum": 2,
+      "boost": 20
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "S_r25_WEIGHT_MANUAL",
+    "case": "S_r25",
+    "title": "紧急比例 25%",
+    "phase": "trend",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.6,
+      "protect": true,
+      "weight_source": "manual"
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "S_r25_WEIGHT_FROZEN",
+    "case": "S_r25",
+    "title": "紧急比例 25%",
+    "phase": "trend",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 0,
+        "urgency": 0,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "protect": true,
+      "weight_source": "frozen",
+      "weight": 0.42859904384739983,
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "S_r50_RR",
+    "case": "S_r50",
+    "title": "紧急比例 50%",
+    "phase": "trend",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "RR",
+      "quantum": 2
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "S_r50_MLFQ",
+    "case": "S_r50",
+    "title": "紧急比例 50%",
+    "phase": "trend",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "MLFQ",
+      "quantum": 2,
+      "boost": 20
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "S_r50_WEIGHT_MANUAL",
+    "case": "S_r50",
+    "title": "紧急比例 50%",
+    "phase": "trend",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.6,
+      "protect": true,
+      "weight_source": "manual"
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "S_r50_WEIGHT_FROZEN",
+    "case": "S_r50",
+    "title": "紧急比例 50%",
+    "phase": "trend",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 2,
+        "urgency": 0,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "protect": true,
+      "weight_source": "frozen",
+      "weight": 0.42859904384739983,
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "S_r75_RR",
+    "case": "S_r75",
+    "title": "紧急比例 75%",
+    "phase": "trend",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 2,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 2,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "RR",
+      "quantum": 2
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "S_r75_MLFQ",
+    "case": "S_r75",
+    "title": "紧急比例 75%",
+    "phase": "trend",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 2,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 2,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "MLFQ",
+      "quantum": 2,
+      "boost": 20
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "S_r75_WEIGHT_MANUAL",
+    "case": "S_r75",
+    "title": "紧急比例 75%",
+    "phase": "trend",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 2,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 2,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.6,
+      "protect": true,
+      "weight_source": "manual"
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "S_r75_WEIGHT_FROZEN",
+    "case": "S_r75",
+    "title": "紧急比例 75%",
+    "phase": "trend",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 2,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 2,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 3,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "protect": true,
+      "weight_source": "frozen",
+      "weight": 0.42859904384739983,
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "S_r100_RR",
+    "case": "S_r100",
+    "title": "紧急比例 100%",
+    "phase": "trend",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 2,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 2,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 3,
+        "urgency": 1,
+        "burst": [
+          1
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 3,
+        "urgency": 1,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "RR",
+      "quantum": 2
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "S_r100_MLFQ",
+    "case": "S_r100",
+    "title": "紧急比例 100%",
+    "phase": "trend",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 2,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 2,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 3,
+        "urgency": 1,
+        "burst": [
+          1
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 3,
+        "urgency": 1,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "MLFQ",
+      "quantum": 2,
+      "boost": 20
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "S_r100_WEIGHT_MANUAL",
+    "case": "S_r100",
+    "title": "紧急比例 100%",
+    "phase": "trend",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 2,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 2,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 3,
+        "urgency": 1,
+        "burst": [
+          1
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 3,
+        "urgency": 1,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.6,
+      "protect": true,
+      "weight_source": "manual"
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "S_r100_WEIGHT_FROZEN",
+    "case": "S_r100",
+    "title": "紧急比例 100%",
+    "phase": "trend",
+    "processes": [
+      {
+        "pid": "P1",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "P2",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          4
+        ]
+      },
+      {
+        "pid": "P3",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          3
+        ]
+      },
+      {
+        "pid": "P4",
+        "arrival": 1,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P5",
+        "arrival": 2,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P6",
+        "arrival": 2,
+        "urgency": 1,
+        "burst": [
+          2
+        ]
+      },
+      {
+        "pid": "P7",
+        "arrival": 3,
+        "urgency": 1,
+        "burst": [
+          1
+        ]
+      },
+      {
+        "pid": "P8",
+        "arrival": 3,
+        "urgency": 1,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "protect": true,
+      "weight_source": "frozen",
+      "weight": 0.42859904384739983,
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
+    },
+    "expected": {}
+  },
+  {
+    "run_id": "C_AB_WEIGHT_MANUAL",
+    "case": "C_AB",
+    "title": "课堂手算双进程",
+    "phase": "precheck",
+    "processes": [
+      {
+        "pid": "A",
+        "arrival": 0,
+        "urgency": 1,
+        "burst": [
+          6
+        ]
+      },
+      {
+        "pid": "B",
+        "arrival": 1,
+        "urgency": 0,
+        "burst": [
+          1
+        ]
+      }
+    ],
+    "config": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.6,
+      "protect": true,
+      "weight_source": "manual"
+    },
+    "expected": {
+      "B_resp": 5,
+      "A_turn": 6,
+      "end": 7
+    }
+  }
+]

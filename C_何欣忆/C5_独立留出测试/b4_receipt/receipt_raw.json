@@ -1,0 +1,764 @@
+[
+  {
+    "run_id": "B4_RECEIPT_T_mixed",
+    "case": "T_mixed",
+    "phase": "b4_receipt",
+    "engine_version": "single-core-1.0",
+    "config_used": {
+      "policy": "加权",
+      "quantum": 2,
+      "weight": 0.42859904384739983,
+      "protection": true
+    },
+    "timeline": [
+      [
+        0,
+        2,
+        "P1"
+      ],
+      [
+        2,
+        4,
+        "P2"
+      ],
+      [
+        4,
+        6,
+        "P3"
+      ],
+      [
+        6,
+        8,
+        "P1"
+      ],
+      [
+        8,
+        10,
+        "P4"
+      ],
+      [
+        10,
+        12,
+        "P1"
+      ],
+      [
+        12,
+        13,
+        "P4"
+      ],
+      [
+        13,
+        15,
+        "P1"
+      ],
+      [
+        15,
+        17,
+        "P1"
+      ]
+    ],
+    "events": [
+      {
+        "tick": 0,
+        "type": "arrival",
+        "id": "P1"
+      },
+      {
+        "tick": 0,
+        "type": "dispatch",
+        "previous": null,
+        "trigger": "idle",
+        "candidates": [
+          {
+            "id": "P1",
+            "urgent": 0,
+            "level": 0,
+            "readySince": 0,
+            "readyStreak": 0,
+            "readyTotal": 0
+          }
+        ],
+        "selected": "P1",
+        "reason": "highestScore",
+        "protectedIds": [],
+        "scores": {
+          "P1": 0
+        },
+        "parts": {
+          "P1": {
+            "urgent": 0,
+            "wait": 0
+          }
+        }
+      },
+      {
+        "tick": 1,
+        "type": "arrival",
+        "id": "P2"
+      },
+      {
+        "tick": 2,
+        "type": "quantumExpired",
+        "id": "P1"
+      },
+      {
+        "tick": 2,
+        "type": "dispatch",
+        "previous": "P1",
+        "trigger": "quantumExpired",
+        "candidates": [
+          {
+            "id": "P2",
+            "urgent": 0,
+            "level": 0,
+            "readySince": 1,
+            "readyStreak": 1,
+            "readyTotal": 1
+          },
+          {
+            "id": "P1",
+            "urgent": 0,
+            "level": 0,
+            "readySince": 2,
+            "readyStreak": 0,
+            "readyTotal": 0
+          }
+        ],
+        "selected": "P2",
+        "reason": "highestScore",
+        "protectedIds": [],
+        "scores": {
+          "P2": 0.14285023903815003,
+          "P1": 0
+        },
+        "parts": {
+          "P2": {
+            "urgent": 0,
+            "wait": 0.14285023903815003
+          },
+          "P1": {
+            "urgent": 0,
+            "wait": 0
+          }
+        }
+      },
+      {
+        "tick": 3,
+        "type": "arrival",
+        "id": "P3"
+      },
+      {
+        "tick": 4,
+        "type": "complete",
+        "id": "P2"
+      },
+      {
+        "tick": 4,
+        "type": "arrival",
+        "id": "P4"
+      },
+      {
+        "tick": 4,
+        "type": "dispatch",
+        "previous": "P2",
+        "trigger": "complete",
+        "candidates": [
+          {
+            "id": "P1",
+            "urgent": 0,
+            "level": 0,
+            "readySince": 2,
+            "readyStreak": 2,
+            "readyTotal": 2
+          },
+          {
+            "id": "P3",
+            "urgent": 1,
+            "level": 0,
+            "readySince": 3,
+            "readyStreak": 1,
+            "readyTotal": 1
+          },
+          {
+            "id": "P4",
+            "urgent": 0,
+            "level": 0,
+            "readySince": 4,
+            "readyStreak": 0,
+            "readyTotal": 0
+          }
+        ],
+        "selected": "P3",
+        "reason": "highestScore",
+        "protectedIds": [],
+        "scores": {
+          "P1": 0.28570047807630006,
+          "P3": 0.5714492828855499,
+          "P4": 0
+        },
+        "parts": {
+          "P1": {
+            "urgent": 0,
+            "wait": 0.28570047807630006
+          },
+          "P3": {
+            "urgent": 0.42859904384739983,
+            "wait": 0.14285023903815003
+          },
+          "P4": {
+            "urgent": 0,
+            "wait": 0
+          }
+        }
+      },
+      {
+        "tick": 6,
+        "type": "complete",
+        "id": "P3"
+      },
+      {
+        "tick": 6,
+        "type": "dispatch",
+        "previous": "P3",
+        "trigger": "complete",
+        "candidates": [
+          {
+            "id": "P1",
+            "urgent": 0,
+            "level": 0,
+            "readySince": 2,
+            "readyStreak": 4,
+            "readyTotal": 4
+          },
+          {
+            "id": "P4",
+            "urgent": 0,
+            "level": 0,
+            "readySince": 4,
+            "readyStreak": 2,
+            "readyTotal": 2
+          }
+        ],
+        "selected": "P1",
+        "reason": "highestScore",
+        "protectedIds": [],
+        "scores": {
+          "P1": 0.5714009561526001,
+          "P4": 0.28570047807630006
+        },
+        "parts": {
+          "P1": {
+            "urgent": 0,
+            "wait": 0.5714009561526001
+          },
+          "P4": {
+            "urgent": 0,
+            "wait": 0.28570047807630006
+          }
+        }
+      },
+      {
+        "tick": 8,
+        "type": "quantumExpired",
+        "id": "P1"
+      },
+      {
+        "tick": 8,
+        "type": "dispatch",
+        "previous": "P1",
+        "trigger": "quantumExpired",
+        "candidates": [
+          {
+            "id": "P4",
+            "urgent": 0,
+            "level": 0,
+            "readySince": 4,
+            "readyStreak": 4,
+            "readyTotal": 4
+          },
+          {
+            "id": "P1",
+            "urgent": 0,
+            "level": 0,
+            "readySince": 8,
+            "readyStreak": 0,
+            "readyTotal": 4
+          }
+        ],
+        "selected": "P4",
+        "reason": "highestScore",
+        "protectedIds": [],
+        "scores": {
+          "P4": 0.5714009561526001,
+          "P1": 0.5714009561526001
+        },
+        "parts": {
+          "P4": {
+            "urgent": 0,
+            "wait": 0.5714009561526001
+          },
+          "P1": {
+            "urgent": 0,
+            "wait": 0.5714009561526001
+          }
+        }
+      },
+      {
+        "tick": 10,
+        "type": "quantumExpired",
+        "id": "P4"
+      },
+      {
+        "tick": 10,
+        "type": "dispatch",
+        "previous": "P4",
+        "trigger": "quantumExpired",
+        "candidates": [
+          {
+            "id": "P1",
+            "urgent": 0,
+            "level": 0,
+            "readySince": 8,
+            "readyStreak": 2,
+            "readyTotal": 6
+          },
+          {
+            "id": "P4",
+            "urgent": 0,
+            "level": 0,
+            "readySince": 10,
+            "readyStreak": 0,
+            "readyTotal": 4
+          }
+        ],
+        "selected": "P1",
+        "reason": "highestScore",
+        "protectedIds": [],
+        "scores": {
+          "P1": 0.5714009561526001,
+          "P4": 0.5714009561526001
+        },
+        "parts": {
+          "P1": {
+            "urgent": 0,
+            "wait": 0.5714009561526001
+          },
+          "P4": {
+            "urgent": 0,
+            "wait": 0.5714009561526001
+          }
+        }
+      },
+      {
+        "tick": 12,
+        "type": "quantumExpired",
+        "id": "P1"
+      },
+      {
+        "tick": 12,
+        "type": "dispatch",
+        "previous": "P1",
+        "trigger": "quantumExpired",
+        "candidates": [
+          {
+            "id": "P4",
+            "urgent": 0,
+            "level": 0,
+            "readySince": 10,
+            "readyStreak": 2,
+            "readyTotal": 6
+          },
+          {
+            "id": "P1",
+            "urgent": 0,
+            "level": 0,
+            "readySince": 12,
+            "readyStreak": 0,
+            "readyTotal": 6
+          }
+        ],
+        "selected": "P4",
+        "reason": "highestScore",
+        "protectedIds": [],
+        "scores": {
+          "P4": 0.5714009561526001,
+          "P1": 0.5714009561526001
+        },
+        "parts": {
+          "P4": {
+            "urgent": 0,
+            "wait": 0.5714009561526001
+          },
+          "P1": {
+            "urgent": 0,
+            "wait": 0.5714009561526001
+          }
+        }
+      },
+      {
+        "tick": 13,
+        "type": "complete",
+        "id": "P4"
+      },
+      {
+        "tick": 13,
+        "type": "dispatch",
+        "previous": "P4",
+        "trigger": "complete",
+        "candidates": [
+          {
+            "id": "P1",
+            "urgent": 0,
+            "level": 0,
+            "readySince": 12,
+            "readyStreak": 1,
+            "readyTotal": 7
+          }
+        ],
+        "selected": "P1",
+        "reason": "highestScore",
+        "protectedIds": [],
+        "scores": {
+          "P1": 0.5714009561526001
+        },
+        "parts": {
+          "P1": {
+            "urgent": 0,
+            "wait": 0.5714009561526001
+          }
+        }
+      },
+      {
+        "tick": 15,
+        "type": "quantumExpired",
+        "id": "P1"
+      },
+      {
+        "tick": 15,
+        "type": "dispatch",
+        "previous": "P1",
+        "trigger": "quantumExpired",
+        "candidates": [
+          {
+            "id": "P1",
+            "urgent": 0,
+            "level": 0,
+            "readySince": 15,
+            "readyStreak": 0,
+            "readyTotal": 7
+          }
+        ],
+        "selected": "P1",
+        "reason": "highestScore",
+        "protectedIds": [],
+        "scores": {
+          "P1": 0.5714009561526001
+        },
+        "parts": {
+          "P1": {
+            "urgent": 0,
+            "wait": 0.5714009561526001
+          }
+        }
+      },
+      {
+        "tick": 17,
+        "type": "complete",
+        "id": "P1"
+      }
+    ],
+    "frames": [
+      {
+        "tick": 0,
+        "cpu": "P1",
+        "level": 0,
+        "remainingQuota": null,
+        "ready": [],
+        "blocked": [],
+        "eventStart": 0,
+        "eventEnd": 2
+      },
+      {
+        "tick": 1,
+        "cpu": "P1",
+        "level": 0,
+        "remainingQuota": null,
+        "ready": [
+          {
+            "id": "P2",
+            "level": 0
+          }
+        ],
+        "blocked": [],
+        "eventStart": 2,
+        "eventEnd": 3
+      },
+      {
+        "tick": 2,
+        "cpu": "P2",
+        "level": 0,
+        "remainingQuota": null,
+        "ready": [
+          {
+            "id": "P1",
+            "level": 0
+          }
+        ],
+        "blocked": [],
+        "eventStart": 3,
+        "eventEnd": 5
+      },
+      {
+        "tick": 3,
+        "cpu": "P2",
+        "level": 0,
+        "remainingQuota": null,
+        "ready": [
+          {
+            "id": "P1",
+            "level": 0
+          },
+          {
+            "id": "P3",
+            "level": 0
+          }
+        ],
+        "blocked": [],
+        "eventStart": 5,
+        "eventEnd": 6
+      },
+      {
+        "tick": 4,
+        "cpu": "P3",
+        "level": 0,
+        "remainingQuota": null,
+        "ready": [
+          {
+            "id": "P1",
+            "level": 0
+          },
+          {
+            "id": "P4",
+            "level": 0
+          }
+        ],
+        "blocked": [],
+        "eventStart": 6,
+        "eventEnd": 9
+      },
+      {
+        "tick": 5,
+        "cpu": "P3",
+        "level": 0,
+        "remainingQuota": null,
+        "ready": [
+          {
+            "id": "P1",
+            "level": 0
+          },
+          {
+            "id": "P4",
+            "level": 0
+          }
+        ],
+        "blocked": [],
+        "eventStart": 9,
+        "eventEnd": 9
+      },
+      {
+        "tick": 6,
+        "cpu": "P1",
+        "level": 0,
+        "remainingQuota": null,
+        "ready": [
+          {
+            "id": "P4",
+            "level": 0
+          }
+        ],
+        "blocked": [],
+        "eventStart": 9,
+        "eventEnd": 11
+      },
+      {
+        "tick": 7,
+        "cpu": "P1",
+        "level": 0,
+        "remainingQuota": null,
+        "ready": [
+          {
+            "id": "P4",
+            "level": 0
+          }
+        ],
+        "blocked": [],
+        "eventStart": 11,
+        "eventEnd": 11
+      },
+      {
+        "tick": 8,
+        "cpu": "P4",
+        "level": 0,
+        "remainingQuota": null,
+        "ready": [
+          {
+            "id": "P1",
+            "level": 0
+          }
+        ],
+        "blocked": [],
+        "eventStart": 11,
+        "eventEnd": 13
+      },
+      {
+        "tick": 9,
+        "cpu": "P4",
+        "level": 0,
+        "remainingQuota": null,
+        "ready": [
+          {
+            "id": "P1",
+            "level": 0
+          }
+        ],
+        "blocked": [],
+        "eventStart": 13,
+        "eventEnd": 13
+      },
+      {
+        "tick": 10,
+        "cpu": "P1",
+        "level": 0,
+        "remainingQuota": null,
+        "ready": [
+          {
+            "id": "P4",
+            "level": 0
+          }
+        ],
+        "blocked": [],
+        "eventStart": 13,
+        "eventEnd": 15
+      },
+      {
+        "tick": 11,
+        "cpu": "P1",
+        "level": 0,
+        "remainingQuota": null,
+        "ready": [
+          {
+            "id": "P4",
+            "level": 0
+          }
+        ],
+        "blocked": [],
+        "eventStart": 15,
+        "eventEnd": 15
+      },
+      {
+        "tick": 12,
+        "cpu": "P4",
+        "level": 0,
+        "remainingQuota": null,
+        "ready": [
+          {
+            "id": "P1",
+            "level": 0
+          }
+        ],
+        "blocked": [],
+        "eventStart": 15,
+        "eventEnd": 17
+      },
+      {
+        "tick": 13,
+        "cpu": "P1",
+        "level": 0,
+        "remainingQuota": null,
+        "ready": [],
+        "blocked": [],
+        "eventStart": 17,
+        "eventEnd": 19
+      },
+      {
+        "tick": 14,
+        "cpu": "P1",
+        "level": 0,
+        "remainingQuota": null,
+        "ready": [],
+        "blocked": [],
+        "eventStart": 19,
+        "eventEnd": 19
+      },
+      {
+        "tick": 15,
+        "cpu": "P1",
+        "level": 0,
+        "remainingQuota": null,
+        "ready": [],
+        "blocked": [],
+        "eventStart": 19,
+        "eventEnd": 21
+      },
+      {
+        "tick": 16,
+        "cpu": "P1",
+        "level": 0,
+        "remainingQuota": null,
+        "ready": [],
+        "blocked": [],
+        "eventStart": 21,
+        "eventEnd": 21
+      },
+      {
+        "tick": 17,
+        "cpu": null,
+        "level": null,
+        "remainingQuota": null,
+        "ready": [],
+        "blocked": [],
+        "eventStart": 21,
+        "eventEnd": 22
+      }
+    ],
+    "metrics": [
+      {
+        "id": "P1",
+        "firstRun": 0,
+        "finish": 17,
+        "response": 0,
+        "turnaround": 17,
+        "readyTotal": 7,
+        "maxReadyStreak": 4
+      },
+      {
+        "id": "P2",
+        "firstRun": 2,
+        "finish": 4,
+        "response": 1,
+        "turnaround": 3,
+        "readyTotal": 1,
+        "maxReadyStreak": 1
+      },
+      {
+        "id": "P3",
+        "firstRun": 4,
+        "finish": 6,
+        "response": 1,
+        "turnaround": 3,
+        "readyTotal": 1,
+        "maxReadyStreak": 1
+      },
+      {
+        "id": "P4",
+        "firstRun": 8,
+        "finish": 13,
+        "response": 4,
+        "turnaround": 9,
+        "readyTotal": 6,
+        "maxReadyStreak": 4
+      }
+    ],
+    "end": 17
+  }
+]

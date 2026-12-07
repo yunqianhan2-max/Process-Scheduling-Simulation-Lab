@@ -1,0 +1,185 @@
+{
+  "schema": "b4-receipt-1",
+  "code_version": "C5-B4-RECEIPT-v1-2026-12-07",
+  "receiver": "何欣忆（C 组）",
+  "executed_at": "2026-12-07",
+  "engine_version": "single-core-1.0",
+  "engine_config": {
+    "policy": "加权",
+    "quantum": 2,
+    "weight": 0.42859904384739983,
+    "protection": true
+  },
+  "frozen_weight": {
+    "weight": 0.42859904384739983,
+    "version": "B4-20261206-PSO-20261212",
+    "status": "FROZEN",
+    "b4_source_commit": "6b72d16c923033d666b19d6f19708b818982cc1f",
+    "b4_source_branch": "origin/feature/b4-weight-freeze",
+    "merged_to_main": false
+  },
+  "training_input_sha256": "56371847f5605f73db5e770777beb01deae4a39853eb07d33bfb12615e03b33c",
+  "frozen_config_sha256": "1fe4cb382eb8437d2114c67c9945fb0b90ae827e15119d7fc4c1608361235b07",
+  "all_checks_passed": true,
+  "checks": [
+    {
+      "item": "C4 frozen_weight.weight == B4 frozen_config.weight",
+      "expected": 0.42859904384739983,
+      "actual": 0.42859904384739983,
+      "ok": true
+    },
+    {
+      "item": "C4 frozen_weight.version == B4 frozen_config.version",
+      "expected": "B4-20261206-PSO-20261212",
+      "actual": "B4-20261206-PSO-20261212",
+      "ok": true
+    },
+    {
+      "item": "C4 frozen_weight.status == FROZEN",
+      "expected": "FROZEN",
+      "actual": "FROZEN",
+      "ok": true
+    },
+    {
+      "item": "B4 replay 记录的权重与冻结配置一致",
+      "expected": 0.42859904384739983,
+      "actual": 0.42859904384739983,
+      "ok": true
+    },
+    {
+      "item": "训练输入 case_id == T_mixed",
+      "expected": "T_mixed",
+      "actual": "T_mixed",
+      "ok": true
+    },
+    {
+      "item": "训练种子 == 20261202",
+      "expected": 20261202,
+      "actual": 20261202,
+      "ok": true
+    },
+    {
+      "item": "训练输入进程数 == 4",
+      "expected": 4,
+      "actual": 4,
+      "ok": true
+    },
+    {
+      "item": "逐进程指标与 B3 种子 20261212 记录一致（4 进程 × 3 指标）",
+      "expected": "全部一致",
+      "actual": "一致",
+      "ok": true
+    },
+    {
+      "item": "总结束时刻",
+      "expected": 17,
+      "actual": 17,
+      "ok": true
+    },
+    {
+      "item": "周转恒等式 周转 = CPU + I/O + 就绪等待",
+      "expected": true,
+      "actual": true,
+      "ok": true
+    },
+    {
+      "item": "C3 统计核心与引擎自带 metrics 逐进程一致",
+      "expected": "全部一致",
+      "actual": "一致",
+      "ok": true
+    }
+  ],
+  "per_proc_checks": [
+    {
+      "pid": "P1",
+      "urgency": 0,
+      "response": {
+        "expected": 0,
+        "actual": 0,
+        "ok": true
+      },
+      "turnaround": {
+        "expected": 17,
+        "actual": 17,
+        "ok": true
+      },
+      "max_ready_streak": {
+        "expected": 4,
+        "actual": 4,
+        "ok": true
+      }
+    },
+    {
+      "pid": "P2",
+      "urgency": 0,
+      "response": {
+        "expected": 1,
+        "actual": 1,
+        "ok": true
+      },
+      "turnaround": {
+        "expected": 3,
+        "actual": 3,
+        "ok": true
+      },
+      "max_ready_streak": {
+        "expected": 1,
+        "actual": 1,
+        "ok": true
+      }
+    },
+    {
+      "pid": "P3",
+      "urgency": 1,
+      "response": {
+        "expected": 1,
+        "actual": 1,
+        "ok": true
+      },
+      "turnaround": {
+        "expected": 3,
+        "actual": 3,
+        "ok": true
+      },
+      "max_ready_streak": {
+        "expected": 1,
+        "actual": 1,
+        "ok": true
+      }
+    },
+    {
+      "pid": "P4",
+      "urgency": 0,
+      "response": {
+        "expected": 4,
+        "actual": 4,
+        "ok": true
+      },
+      "turnaround": {
+        "expected": 9,
+        "actual": 9,
+        "ok": true
+      },
+      "max_ready_streak": {
+        "expected": 4,
+        "actual": 4,
+        "ok": true
+      }
+    }
+  ],
+  "metrics_from_c3": {
+    "sample_count": 4,
+    "urgent_count": 1,
+    "normal_count": 3,
+    "urgent_avg_resp": 1.0,
+    "all_avg_turn": 8.0,
+    "normal_max_cw": 4,
+    "J": 3.7,
+    "end_tick": 17
+  },
+  "b3_reference": {
+    "file": "B_李欣洋/B3_粒子群与网格校核/results/20261205T094935890173Z_pso_seed_20261212.json",
+    "sha256": "3167a3651e50f0ecf23283ad11058910c8a68cddc00136c551afd9a5aa4c5ecb"
+  },
+  "limitation": "B4 位于 feature/b4-weight-freeze 分支，尚未合并 main；本回执按快照 commit 追溯，封版合并后应复核一次。"
+}
