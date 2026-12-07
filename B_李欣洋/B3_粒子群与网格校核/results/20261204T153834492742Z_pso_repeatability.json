@@ -1,0 +1,25 @@
+{
+  "experiment": "B3_pso_repeatability_check",
+  "checked_at_utc": "2026-12-04T15:38:34.492767+00:00",
+  "seed": 20261211,
+  "same_training_input": true,
+  "same_code": true,
+  "weight_evaluations_per_run": 252,
+  "scenario_simulations_per_run": 1008,
+  "all_positions_metrics_and_best_values_match": true,
+  "runs": [
+    {
+      "result": "B_李欣洋/B3_粒子群与网格校核/results/20261204T153834120119Z_pso_seed_20261211_repeat_primary.json",
+      "log": "B_李欣洋/B3_粒子群与网格校核/logs/20261204T153834120119Z_pso_seed_20261211_repeat_primary.log",
+      "elapsed_seconds": 0.13338949999888428
+    },
+    {
+      "result": "B_李欣洋/B3_粒子群与网格校核/results/20261204T153834370438Z_pso_seed_20261211_repeat_check.json",
+      "log": "B_李欣洋/B3_粒子群与网格校核/logs/20261204T153834370438Z_pso_seed_20261211_repeat_check.log",
+      "elapsed_seconds": 0.1320535000122618
+    }
+  ],
+  "holdout_cases_used": false,
+  "run_id": "20261204T153834492742Z_pso_repeatability",
+  "run_log": "B_李欣洋/B3_粒子群与网格校核/logs/20261204T153834492742Z_pso_repeatability.log"
+}

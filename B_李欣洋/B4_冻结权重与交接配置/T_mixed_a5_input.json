@@ -1,0 +1,41 @@
+{
+  "case_id": "T_mixed",
+  "use": "train",
+  "training_seed": 20261202,
+  "source_file": "B_李欣洋/B3_粒子群与网格校核/train_cases.json",
+  "source_sha256": "44903f179b9e0365bef9e58dc9aed64ba42e39ece6c294e052382015787a90d0",
+  "processes": [
+    {
+      "id": "P1",
+      "arrival": 0,
+      "urgent": 0,
+      "bursts": [
+        10
+      ]
+    },
+    {
+      "id": "P2",
+      "arrival": 1,
+      "urgent": 0,
+      "bursts": [
+        2
+      ]
+    },
+    {
+      "id": "P3",
+      "arrival": 3,
+      "urgent": 1,
+      "bursts": [
+        2
+      ]
+    },
+    {
+      "id": "P4",
+      "arrival": 4,
+      "urgent": 0,
+      "bursts": [
+        3
+      ]
+    }
+  ]
+}

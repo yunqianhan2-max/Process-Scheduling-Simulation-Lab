@@ -1,0 +1,10 @@
+seeds=20261211,20261212,20261213,20261214,20261215
+weight_evaluations=1260
+scenario_simulations=5040
+sum_of_seed_search_seconds=0.661201300
+grid_best_w=0.45 grid_best_J=5.0080
+pso_best_seed=20261212 pso_best_w=0.428599043847
+pso_best_J=5.0080
+mean_of_five_seed_best_J=5.0080
+seeds_matching_or_beating_grid=5
+holdout_cases_used=False

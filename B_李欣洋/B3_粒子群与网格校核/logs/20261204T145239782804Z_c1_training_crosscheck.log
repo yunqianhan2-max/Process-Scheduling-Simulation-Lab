@@ -1,0 +1,7 @@
+c1_reference_sha256=9698be9f174fc30718101fc276e610b4eed858296cfe718b10a5bef701e948f7
+c1_source_sha256=562edfe4598da23095b34f426b3a3f46e41a94d3e1524515e944ddd971686cf5
+a2_grid_result=B_李欣洋/B3_粒子群与网格校核/results/20261204T144934861331Z_grid_primary.json
+weights=0.60,0.10
+comparisons=8
+all_match=True
+holdout_cases_used=False
