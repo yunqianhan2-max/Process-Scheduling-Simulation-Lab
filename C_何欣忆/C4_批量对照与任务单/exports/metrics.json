@@ -166,10 +166,10 @@
       "policy": "加权",
       "quantum": 2,
       "protect": true,
-      "weight": 0.5,
+      "weight": 0.42859904384739983,
       "weight_source": "frozen",
-      "weight_status": "PENDING_B4",
-      "weight_version": "TEMP_C4_PLACEHOLDER"
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
     },
     "unit": "tick",
     "sample_count": 2,
@@ -456,10 +456,10 @@
       "policy": "加权",
       "quantum": 2,
       "protect": true,
-      "weight": 0.5,
+      "weight": 0.42859904384739983,
       "weight_source": "frozen",
-      "weight_status": "PENDING_B4",
-      "weight_version": "TEMP_C4_PLACEHOLDER"
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
     },
     "unit": "tick",
     "sample_count": 4,
@@ -850,10 +850,10 @@
       "policy": "加权",
       "quantum": 2,
       "protect": true,
-      "weight": 0.5,
+      "weight": 0.42859904384739983,
       "weight_source": "frozen",
-      "weight_status": "PENDING_B4",
-      "weight_version": "TEMP_C4_PLACEHOLDER"
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
     },
     "unit": "tick",
     "sample_count": 6,
@@ -1192,10 +1192,10 @@
       "policy": "加权",
       "quantum": 2,
       "protect": true,
-      "weight": 0.5,
+      "weight": 0.42859904384739983,
       "weight_source": "frozen",
-      "weight_status": "PENDING_B4",
-      "weight_version": "TEMP_C4_PLACEHOLDER"
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
     },
     "unit": "tick",
     "sample_count": 4,
@@ -1625,10 +1625,10 @@
       "policy": "加权",
       "quantum": 2,
       "protect": true,
-      "weight": 0.5,
+      "weight": 0.42859904384739983,
       "weight_source": "frozen",
-      "weight_status": "PENDING_B4",
-      "weight_version": "TEMP_C4_PLACEHOLDER"
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
     },
     "unit": "tick",
     "sample_count": 7,
@@ -2019,10 +2019,10 @@
       "policy": "加权",
       "quantum": 2,
       "protect": true,
-      "weight": 0.5,
+      "weight": 0.42859904384739983,
       "weight_source": "frozen",
-      "weight_status": "PENDING_B4",
-      "weight_version": "TEMP_C4_PLACEHOLDER"
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
     },
     "unit": "tick",
     "sample_count": 5,
@@ -2426,10 +2426,10 @@
       "policy": "加权",
       "quantum": 2,
       "protect": true,
-      "weight": 0.5,
+      "weight": 0.42859904384739983,
       "weight_source": "frozen",
-      "weight_status": "PENDING_B4",
-      "weight_version": "TEMP_C4_PLACEHOLDER"
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
     },
     "unit": "tick",
     "sample_count": 6,
@@ -2768,10 +2768,10 @@
       "policy": "加权",
       "quantum": 2,
       "protect": true,
-      "weight": 0.5,
+      "weight": 0.42859904384739983,
       "weight_source": "frozen",
-      "weight_status": "PENDING_B4",
-      "weight_version": "TEMP_C4_PLACEHOLDER"
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
     },
     "unit": "tick",
     "sample_count": 4,
@@ -3240,10 +3240,10 @@
       "policy": "加权",
       "quantum": 2,
       "protect": true,
-      "weight": 0.5,
+      "weight": 0.42859904384739983,
       "weight_source": "frozen",
-      "weight_status": "PENDING_B4",
-      "weight_version": "TEMP_C4_PLACEHOLDER"
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
     },
     "unit": "tick",
     "sample_count": 8,

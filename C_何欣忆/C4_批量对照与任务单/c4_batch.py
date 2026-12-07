@@ -29,7 +29,7 @@ sys.path.insert(0, C3)
 from c3_charts import setup_font, draw_gantt, draw_bars  # noqa: E402
 from c3_pipeline import compute_metrics  # noqa: E402
 
-CODE_VERSION = "C4-v1-2026-12-05"
+CODE_VERSION = "C4-v2-2026-12-07"
 ENGINE_ADAPTER = os.path.join(HERE, "engine_adapter.cjs")
 OUT = os.path.join(HERE, "exports")
 
@@ -355,7 +355,8 @@ def main():
             return pol
         src = cfg.get("weight_source")
         if src == "frozen":
-            return "加权 w=%s(冻结临时)" % w
+            tag = "冻结" if cfg.get("weight_status") == "FROZEN" else "冻结临时"
+            return "加权 w=%s(%s)" % (w, tag)
         return "加权 w=%s(人工)" % w
 
     def view_meta(m):

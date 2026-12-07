@@ -1,13 +1,13 @@
 {
-  "code_version": "C4-v1-2026-12-05",
+  "code_version": "C4-v2-2026-12-07",
   "engine_version": "single-core-1.0",
   "unit": "tick",
   "runs": 42,
   "frozen_weight": {
-    "weight": 0.5,
-    "status": "PENDING_B4",
-    "version": "TEMP_C4_PLACEHOLDER",
-    "is_temporary": true
+    "weight": 0.42859904384739983,
+    "status": "FROZEN",
+    "version": "B4-20261206-PSO-20261212",
+    "is_temporary": false
   },
   "all_identity_ok": true,
   "engine_metrics_match": true,

@@ -126,9 +126,9 @@
       "quantum": 2,
       "protect": true,
       "weight_source": "frozen",
-      "weight": 0.5,
-      "weight_status": "PENDING_B4",
-      "weight_version": "TEMP_C4_PLACEHOLDER"
+      "weight": 0.42859904384739983,
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
     },
     "expected": {}
   },
@@ -315,9 +315,9 @@
       "quantum": 2,
       "protect": true,
       "weight_source": "frozen",
-      "weight": 0.5,
-      "weight_status": "PENDING_B4",
-      "weight_version": "TEMP_C4_PLACEHOLDER"
+      "weight": 0.42859904384739983,
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
     },
     "expected": {}
   },
@@ -568,9 +568,9 @@
       "quantum": 2,
       "protect": true,
       "weight_source": "frozen",
-      "weight": 0.5,
-      "weight_status": "PENDING_B4",
-      "weight_version": "TEMP_C4_PLACEHOLDER"
+      "weight": 0.42859904384739983,
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
     },
     "expected": {}
   },
@@ -765,9 +765,9 @@
       "quantum": 2,
       "protect": true,
       "weight_source": "frozen",
-      "weight": 0.5,
-      "weight_status": "PENDING_B4",
-      "weight_version": "TEMP_C4_PLACEHOLDER"
+      "weight": 0.42859904384739983,
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
     },
     "expected": {}
   },
@@ -1050,9 +1050,9 @@
       "quantum": 2,
       "protect": true,
       "weight_source": "frozen",
-      "weight": 0.5,
-      "weight_status": "PENDING_B4",
-      "weight_version": "TEMP_C4_PLACEHOLDER"
+      "weight": 0.42859904384739983,
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
     },
     "expected": {}
   },
@@ -1271,9 +1271,9 @@
       "quantum": 2,
       "protect": true,
       "weight_source": "frozen",
-      "weight": 0.5,
-      "weight_status": "PENDING_B4",
-      "weight_version": "TEMP_C4_PLACEHOLDER"
+      "weight": 0.42859904384739983,
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
     },
     "expected": {}
   },
@@ -1524,9 +1524,9 @@
       "quantum": 2,
       "protect": true,
       "weight_source": "frozen",
-      "weight": 0.5,
-      "weight_status": "PENDING_B4",
-      "weight_version": "TEMP_C4_PLACEHOLDER"
+      "weight": 0.42859904384739983,
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
     },
     "expected": {}
   },
@@ -1721,9 +1721,9 @@
       "quantum": 2,
       "protect": true,
       "weight_source": "frozen",
-      "weight": 0.5,
-      "weight_status": "PENDING_B4",
-      "weight_version": "TEMP_C4_PLACEHOLDER"
+      "weight": 0.42859904384739983,
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
     },
     "expected": {}
   },
@@ -2038,9 +2038,9 @@
       "quantum": 2,
       "protect": true,
       "weight_source": "frozen",
-      "weight": 0.5,
-      "weight_status": "PENDING_B4",
-      "weight_version": "TEMP_C4_PLACEHOLDER"
+      "weight": 0.42859904384739983,
+      "weight_status": "FROZEN",
+      "weight_version": "B4-20261206-PSO-20261212"
     },
     "expected": {}
   },

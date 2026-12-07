@@ -16,7 +16,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 2,
       "end_tick": 7
@@ -177,7 +177,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 2,
       "end_tick": 7
@@ -316,7 +316,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 2,
       "end_tick": 7
@@ -525,13 +525,13 @@
         "policy": "加权",
         "quantum": 2,
         "protect": true,
-        "weight": 0.5,
+        "weight": 0.42859904384739983,
         "weight_source": "frozen",
-        "weight_status": "PENDING_B4",
-        "weight_version": "TEMP_C4_PLACEHOLDER"
+        "weight_status": "FROZEN",
+        "weight_version": "B4-20261206-PSO-20261212"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 2,
       "end_tick": 7
@@ -608,11 +608,11 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "A": 0.5
+          "A": 0.42859904384739983
         },
         "parts": {
           "A": {
-            "urgent": 0.5,
+            "urgent": 0.42859904384739983,
             "wait": 0
           }
         }
@@ -644,16 +644,16 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "B": 0.125,
-          "A": 0.5
+          "B": 0.14285023903815003,
+          "A": 0.42859904384739983
         },
         "parts": {
           "B": {
             "urgent": 0,
-            "wait": 0.125
+            "wait": 0.14285023903815003
           },
           "A": {
-            "urgent": 0.5,
+            "urgent": 0.42859904384739983,
             "wait": 0
           }
         }
@@ -685,16 +685,16 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "B": 0.375,
-          "A": 0.5
+          "B": 0.4285507171144501,
+          "A": 0.42859904384739983
         },
         "parts": {
           "B": {
             "urgent": 0,
-            "wait": 0.375
+            "wait": 0.4285507171144501
           },
           "A": {
-            "urgent": 0.5,
+            "urgent": 0.42859904384739983,
             "wait": 0
           }
         }
@@ -718,12 +718,12 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "B": 0.5
+          "B": 0.5714009561526001
         },
         "parts": {
           "B": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       }
@@ -746,7 +746,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 4,
       "end_tick": 17
@@ -1119,7 +1119,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 4,
       "end_tick": 17
@@ -1428,7 +1428,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 4,
       "end_tick": 17
@@ -1912,13 +1912,13 @@
         "policy": "加权",
         "quantum": 2,
         "protect": true,
-        "weight": 0.5,
+        "weight": 0.42859904384739983,
         "weight_source": "frozen",
-        "weight_status": "PENDING_B4",
-        "weight_version": "TEMP_C4_PLACEHOLDER"
+        "weight_status": "FROZEN",
+        "weight_version": "B4-20261206-PSO-20261212"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 4,
       "end_tick": 17
@@ -2101,13 +2101,13 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.125,
+          "P2": 0.14285023903815003,
           "P1": 0
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.125
+            "wait": 0.14285023903815003
           },
           "P1": {
             "urgent": 0,
@@ -2150,18 +2150,18 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.25,
-          "P3": 0.625,
+          "P1": 0.28570047807630006,
+          "P3": 0.5714492828855499,
           "P4": 0
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.25
+            "wait": 0.28570047807630006
           },
           "P3": {
-            "urgent": 0.5,
-            "wait": 0.125
+            "urgent": 0.42859904384739983,
+            "wait": 0.14285023903815003
           },
           "P4": {
             "urgent": 0,
@@ -2196,17 +2196,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.5,
-          "P4": 0.25
+          "P1": 0.5714009561526001,
+          "P4": 0.28570047807630006
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P4": {
             "urgent": 0,
-            "wait": 0.25
+            "wait": 0.28570047807630006
           }
         }
       },
@@ -2237,17 +2237,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P4": 0.5,
-          "P1": 0.5
+          "P4": 0.5714009561526001,
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P4": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -2278,17 +2278,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.5,
-          "P4": 0.5
+          "P1": 0.5714009561526001,
+          "P4": 0.5714009561526001
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P4": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -2319,17 +2319,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P4": 0.5,
-          "P1": 0.5
+          "P4": 0.5714009561526001,
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P4": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -2352,12 +2352,12 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.5
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -2380,12 +2380,12 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.5
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       }
@@ -2408,7 +2408,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 6,
       "end_tick": 26
@@ -3141,7 +3141,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 6,
       "end_tick": 26
@@ -3750,7 +3750,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 6,
       "end_tick": 26
@@ -4669,13 +4669,13 @@
         "policy": "加权",
         "quantum": 2,
         "protect": true,
-        "weight": 0.5,
+        "weight": 0.42859904384739983,
         "weight_source": "frozen",
-        "weight_status": "PENDING_B4",
-        "weight_version": "TEMP_C4_PLACEHOLDER"
+        "weight_status": "FROZEN",
+        "weight_version": "B4-20261206-PSO-20261212"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 6,
       "end_tick": 26
@@ -4949,21 +4949,21 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.25,
+          "P2": 0.28570047807630006,
           "P1": 0,
-          "P3": 0.5
+          "P3": 0.42859904384739983
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.25
+            "wait": 0.28570047807630006
           },
           "P1": {
             "urgent": 0,
             "wait": 0
           },
           "P3": {
-            "urgent": 0.5,
+            "urgent": 0.42859904384739983,
             "wait": 0
           }
         }
@@ -5011,26 +5011,26 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.5,
-          "P1": 0.25,
-          "P4": 0.625,
-          "P5": 0.5
+          "P2": 0.5714009561526001,
+          "P1": 0.28570047807630006,
+          "P4": 0.5714492828855499,
+          "P5": 0.42859904384739983
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.25
+            "wait": 0.28570047807630006
           },
           "P4": {
-            "urgent": 0.5,
-            "wait": 0.125
+            "urgent": 0.42859904384739983,
+            "wait": 0.14285023903815003
           },
           "P5": {
-            "urgent": 0.5,
+            "urgent": 0.42859904384739983,
             "wait": 0
           }
         }
@@ -5078,23 +5078,23 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.5,
-          "P1": 0.5,
-          "P5": 0.75,
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001,
+          "P5": 0.7142995219236998,
           "P6": 0
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P5": {
-            "urgent": 0.5,
-            "wait": 0.25
+            "urgent": 0.42859904384739983,
+            "wait": 0.28570047807630006
           },
           "P6": {
             "urgent": 0,
@@ -5139,22 +5139,22 @@
           "P2"
         ],
         "scores": {
-          "P2": 0.5,
-          "P1": 0.5,
-          "P6": 0.25
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001,
+          "P6": 0.28570047807630006
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P6": {
             "urgent": 0,
-            "wait": 0.25
+            "wait": 0.28570047807630006
           }
         }
       },
@@ -5195,22 +5195,22 @@
           "P1"
         ],
         "scores": {
-          "P1": 0.5,
-          "P6": 0.5,
-          "P2": 0.5
+          "P1": 0.5714009561526001,
+          "P6": 0.5714009561526001,
+          "P2": 0.5714009561526001
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P6": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -5249,22 +5249,22 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P6": 0.5,
-          "P2": 0.5,
-          "P1": 0.5
+          "P6": 0.5714009561526001,
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P6": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -5303,22 +5303,22 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.5,
-          "P1": 0.5,
-          "P6": 0.5
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001,
+          "P6": 0.5714009561526001
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P6": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -5357,22 +5357,22 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.5,
-          "P6": 0.5,
-          "P2": 0.5
+          "P1": 0.5714009561526001,
+          "P6": 0.5714009561526001,
+          "P2": 0.5714009561526001
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P6": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -5411,22 +5411,22 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P6": 0.5,
-          "P2": 0.5,
-          "P1": 0.5
+          "P6": 0.5714009561526001,
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P6": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -5457,17 +5457,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.5,
-          "P1": 0.5
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -5498,17 +5498,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.5,
-          "P2": 0.5
+          "P1": 0.5714009561526001,
+          "P2": 0.5714009561526001
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -5539,17 +5539,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.5,
-          "P1": 0.5
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -5572,12 +5572,12 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.5
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       }
@@ -5600,7 +5600,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 4,
       "end_tick": 12
@@ -5940,7 +5940,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 4,
       "end_tick": 12
@@ -6280,7 +6280,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 4,
       "end_tick": 12
@@ -6712,13 +6712,13 @@
         "policy": "加权",
         "quantum": 2,
         "protect": true,
-        "weight": 0.5,
+        "weight": 0.42859904384739983,
         "weight_source": "frozen",
-        "weight_status": "PENDING_B4",
-        "weight_version": "TEMP_C4_PLACEHOLDER"
+        "weight_status": "FROZEN",
+        "weight_version": "B4-20261206-PSO-20261212"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 4,
       "end_tick": 12
@@ -6892,13 +6892,13 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.625,
+          "P2": 0.5714492828855499,
           "P3": 0
         },
         "parts": {
           "P2": {
-            "urgent": 0.5,
-            "wait": 0.125
+            "urgent": 0.42859904384739983,
+            "wait": 0.14285023903815003
           },
           "P3": {
             "urgent": 0,
@@ -6941,18 +6941,18 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P3": 0.25,
-          "P2": 0.625,
+          "P3": 0.28570047807630006,
+          "P2": 0.5714492828855499,
           "P1": 0
         },
         "parts": {
           "P3": {
             "urgent": 0,
-            "wait": 0.25
+            "wait": 0.28570047807630006
           },
           "P2": {
-            "urgent": 0.5,
-            "wait": 0.125
+            "urgent": 0.42859904384739983,
+            "wait": 0.14285023903815003
           },
           "P1": {
             "urgent": 0,
@@ -6995,18 +6995,18 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P3": 0.375,
-          "P1": 0.125,
+          "P3": 0.4285507171144501,
+          "P1": 0.14285023903815003,
           "P4": 0
         },
         "parts": {
           "P3": {
             "urgent": 0,
-            "wait": 0.375
+            "wait": 0.4285507171144501
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.125
+            "wait": 0.14285023903815003
           },
           "P4": {
             "urgent": 0,
@@ -7049,22 +7049,22 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.375,
-          "P4": 0.25,
-          "P3": 0.375
+          "P1": 0.4285507171144501,
+          "P4": 0.28570047807630006,
+          "P3": 0.4285507171144501
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.375
+            "wait": 0.4285507171144501
           },
           "P4": {
             "urgent": 0,
-            "wait": 0.25
+            "wait": 0.28570047807630006
           },
           "P3": {
             "urgent": 0,
-            "wait": 0.375
+            "wait": 0.4285507171144501
           }
         }
       },
@@ -7095,17 +7095,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P4": 0.5,
-          "P3": 0.5
+          "P4": 0.5714009561526001,
+          "P3": 0.5714009561526001
         },
         "parts": {
           "P4": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P3": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -7128,12 +7128,12 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P3": 0.5
+          "P3": 0.5714009561526001
         },
         "parts": {
           "P3": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       }
@@ -7156,7 +7156,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 7,
       "end_tick": 38
@@ -8056,7 +8056,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 7,
       "end_tick": 38
@@ -8756,7 +8756,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 7,
       "end_tick": 38
@@ -9907,13 +9907,13 @@
         "policy": "加权",
         "quantum": 2,
         "protect": true,
-        "weight": 0.5,
+        "weight": 0.42859904384739983,
         "weight_source": "frozen",
-        "weight_status": "PENDING_B4",
-        "weight_version": "TEMP_C4_PLACEHOLDER"
+        "weight_status": "FROZEN",
+        "weight_version": "B4-20261206-PSO-20261212"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 7,
       "end_tick": 38
@@ -10240,18 +10240,18 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.25,
-          "P3": 0.625,
+          "P2": 0.28570047807630006,
+          "P3": 0.5714492828855499,
           "P1": 0
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.25
+            "wait": 0.28570047807630006
           },
           "P3": {
-            "urgent": 0.5,
-            "wait": 0.125
+            "urgent": 0.42859904384739983,
+            "wait": 0.14285023903815003
           },
           "P1": {
             "urgent": 0,
@@ -10294,22 +10294,22 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.5,
-          "P1": 0.25,
-          "P4": 0.625
+          "P2": 0.5714009561526001,
+          "P1": 0.28570047807630006,
+          "P4": 0.5714492828855499
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.25
+            "wait": 0.28570047807630006
           },
           "P4": {
-            "urgent": 0.5,
-            "wait": 0.125
+            "urgent": 0.42859904384739983,
+            "wait": 0.14285023903815003
           }
         }
       },
@@ -10348,22 +10348,22 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.5,
-          "P1": 0.5,
-          "P5": 0.625
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001,
+          "P5": 0.5714492828855499
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P5": {
-            "urgent": 0.5,
-            "wait": 0.125
+            "urgent": 0.42859904384739983,
+            "wait": 0.14285023903815003
           }
         }
       },
@@ -10404,22 +10404,22 @@
           "P2"
         ],
         "scores": {
-          "P2": 0.5,
-          "P1": 0.5,
-          "P6": 0.625
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001,
+          "P6": 0.5714492828855499
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P6": {
-            "urgent": 0.5,
-            "wait": 0.125
+            "urgent": 0.42859904384739983,
+            "wait": 0.14285023903815003
           }
         }
       },
@@ -10468,27 +10468,27 @@
           "P1"
         ],
         "scores": {
-          "P1": 0.5,
-          "P6": 0.875,
-          "P7": 0.625,
-          "P2": 0.5
+          "P1": 0.5714009561526001,
+          "P6": 0.8571497609618499,
+          "P7": 0.5714492828855499,
+          "P2": 0.5714009561526001
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P6": {
-            "urgent": 0.5,
-            "wait": 0.375
+            "urgent": 0.42859904384739983,
+            "wait": 0.4285507171144501
           },
           "P7": {
-            "urgent": 0.5,
-            "wait": 0.125
+            "urgent": 0.42859904384739983,
+            "wait": 0.14285023903815003
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -10536,26 +10536,26 @@
         "protectedIds": [],
         "scores": {
           "P6": 1,
-          "P7": 0.875,
-          "P2": 0.5,
-          "P1": 0.5
+          "P7": 0.8571497609618499,
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P6": {
-            "urgent": 0.5,
-            "wait": 0.5
+            "urgent": 0.42859904384739983,
+            "wait": 0.5714009561526001
           },
           "P7": {
-            "urgent": 0.5,
-            "wait": 0.375
+            "urgent": 0.42859904384739983,
+            "wait": 0.4285507171144501
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -10595,21 +10595,21 @@
         "protectedIds": [],
         "scores": {
           "P7": 1,
-          "P2": 0.5,
-          "P1": 0.5
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P7": {
-            "urgent": 0.5,
-            "wait": 0.5
+            "urgent": 0.42859904384739983,
+            "wait": 0.5714009561526001
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -10640,17 +10640,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.5,
-          "P1": 0.5
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -10681,17 +10681,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.5,
-          "P2": 0.5
+          "P1": 0.5714009561526001,
+          "P2": 0.5714009561526001
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -10722,17 +10722,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.5,
-          "P1": 0.5
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -10763,17 +10763,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.5,
-          "P2": 0.5
+          "P1": 0.5714009561526001,
+          "P2": 0.5714009561526001
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -10804,17 +10804,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.5,
-          "P1": 0.5
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -10845,17 +10845,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.5,
-          "P2": 0.5
+          "P1": 0.5714009561526001,
+          "P2": 0.5714009561526001
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -10886,17 +10886,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.5,
-          "P1": 0.5
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -10927,17 +10927,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.5,
-          "P2": 0.5
+          "P1": 0.5714009561526001,
+          "P2": 0.5714009561526001
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -10968,17 +10968,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.5,
-          "P1": 0.5
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -11009,17 +11009,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.5,
-          "P2": 0.5
+          "P1": 0.5714009561526001,
+          "P2": 0.5714009561526001
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -11042,12 +11042,12 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.5
+          "P2": 0.5714009561526001
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       }
@@ -11070,7 +11070,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 5,
       "end_tick": 18
@@ -11570,7 +11570,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 5,
       "end_tick": 18
@@ -12008,7 +12008,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 5,
       "end_tick": 18
@@ -12649,13 +12649,13 @@
         "policy": "加权",
         "quantum": 2,
         "protect": true,
-        "weight": 0.5,
+        "weight": 0.42859904384739983,
         "weight_source": "frozen",
-        "weight_status": "PENDING_B4",
-        "weight_version": "TEMP_C4_PLACEHOLDER"
+        "weight_status": "FROZEN",
+        "weight_version": "B4-20261206-PSO-20261212"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 5,
       "end_tick": 18
@@ -12873,7 +12873,7 @@
         "scores": {
           "P1": 0,
           "P2": 0,
-          "P3": 0.5
+          "P3": 0.42859904384739983
         },
         "parts": {
           "P1": {
@@ -12885,7 +12885,7 @@
             "wait": 0
           },
           "P3": {
-            "urgent": 0.5,
+            "urgent": 0.42859904384739983,
             "wait": 0
           }
         }
@@ -12917,17 +12917,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.25,
-          "P2": 0.25
+          "P1": 0.28570047807630006,
+          "P2": 0.28570047807630006
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.25
+            "wait": 0.28570047807630006
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.25
+            "wait": 0.28570047807630006
           }
         }
       },
@@ -12966,22 +12966,22 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.5,
-          "P4": 0.125,
-          "P1": 0.25
+          "P2": 0.5714009561526001,
+          "P4": 0.14285023903815003,
+          "P1": 0.28570047807630006
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P4": {
             "urgent": 0,
-            "wait": 0.125
+            "wait": 0.14285023903815003
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.25
+            "wait": 0.28570047807630006
           }
         }
       },
@@ -13028,27 +13028,27 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P4": 0.375,
-          "P1": 0.5,
-          "P5": 0.625,
-          "P2": 0.5
+          "P4": 0.4285507171144501,
+          "P1": 0.5714009561526001,
+          "P5": 0.5714492828855499,
+          "P2": 0.5714009561526001
         },
         "parts": {
           "P4": {
             "urgent": 0,
-            "wait": 0.375
+            "wait": 0.4285507171144501
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P5": {
-            "urgent": 0.5,
-            "wait": 0.125
+            "urgent": 0.42859904384739983,
+            "wait": 0.14285023903815003
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -13087,22 +13087,22 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P4": 0.5,
-          "P1": 0.5,
-          "P2": 0.5
+          "P4": 0.5714009561526001,
+          "P1": 0.5714009561526001,
+          "P2": 0.5714009561526001
         },
         "parts": {
           "P4": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -13141,22 +13141,22 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.5,
-          "P2": 0.5,
-          "P4": 0.5
+          "P1": 0.5714009561526001,
+          "P2": 0.5714009561526001,
+          "P4": 0.5714009561526001
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P4": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -13195,22 +13195,22 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.5,
-          "P4": 0.5,
-          "P1": 0.5
+          "P2": 0.5714009561526001,
+          "P4": 0.5714009561526001,
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P4": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -13241,17 +13241,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P4": 0.5,
-          "P1": 0.5
+          "P4": 0.5714009561526001,
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P4": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -13274,12 +13274,12 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.5
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       }
@@ -13302,7 +13302,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 6,
       "end_tick": 25
@@ -13937,7 +13937,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 6,
       "end_tick": 25
@@ -14418,7 +14418,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 6,
       "end_tick": 25
@@ -15230,13 +15230,13 @@
         "policy": "加权",
         "quantum": 2,
         "protect": true,
-        "weight": 0.5,
+        "weight": 0.42859904384739983,
         "weight_source": "frozen",
-        "weight_status": "PENDING_B4",
-        "weight_version": "TEMP_C4_PLACEHOLDER"
+        "weight_status": "FROZEN",
+        "weight_version": "B4-20261206-PSO-20261212"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 6,
       "end_tick": 25
@@ -15473,13 +15473,13 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.125,
+          "P2": 0.14285023903815003,
           "P1": 0
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.125
+            "wait": 0.14285023903815003
           },
           "P1": {
             "urgent": 0,
@@ -15530,26 +15530,26 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.25,
-          "P3": 0.625,
-          "P2": 0.125,
-          "P4": 0.5
+          "P1": 0.28570047807630006,
+          "P3": 0.5714492828855499,
+          "P2": 0.14285023903815003,
+          "P4": 0.42859904384739983
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.25
+            "wait": 0.28570047807630006
           },
           "P3": {
-            "urgent": 0.5,
-            "wait": 0.125
+            "urgent": 0.42859904384739983,
+            "wait": 0.14285023903815003
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.125
+            "wait": 0.14285023903815003
           },
           "P4": {
-            "urgent": 0.5,
+            "urgent": 0.42859904384739983,
             "wait": 0
           }
         }
@@ -15605,31 +15605,31 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.5,
-          "P2": 0.375,
-          "P4": 0.75,
-          "P5": 0.625,
-          "P6": 0.5
+          "P1": 0.5714009561526001,
+          "P2": 0.4285507171144501,
+          "P4": 0.7142995219236998,
+          "P5": 0.5714492828855499,
+          "P6": 0.42859904384739983
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.375
+            "wait": 0.4285507171144501
           },
           "P4": {
-            "urgent": 0.5,
-            "wait": 0.25
+            "urgent": 0.42859904384739983,
+            "wait": 0.28570047807630006
           },
           "P5": {
-            "urgent": 0.5,
-            "wait": 0.125
+            "urgent": 0.42859904384739983,
+            "wait": 0.14285023903815003
           },
           "P6": {
-            "urgent": 0.5,
+            "urgent": 0.42859904384739983,
             "wait": 0
           }
         }
@@ -15677,27 +15677,27 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.5,
-          "P2": 0.5,
-          "P5": 0.875,
-          "P6": 0.75
+          "P1": 0.5714009561526001,
+          "P2": 0.5714009561526001,
+          "P5": 0.8571497609618499,
+          "P6": 0.7142995219236998
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P5": {
-            "urgent": 0.5,
-            "wait": 0.375
+            "urgent": 0.42859904384739983,
+            "wait": 0.4285507171144501
           },
           "P6": {
-            "urgent": 0.5,
-            "wait": 0.25
+            "urgent": 0.42859904384739983,
+            "wait": 0.28570047807630006
           }
         }
       },
@@ -15738,22 +15738,22 @@
           "P1"
         ],
         "scores": {
-          "P1": 0.5,
-          "P2": 0.5,
+          "P1": 0.5714009561526001,
+          "P2": 0.5714009561526001,
           "P6": 1
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P6": {
-            "urgent": 0.5,
-            "wait": 0.5
+            "urgent": 0.42859904384739983,
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -15794,22 +15794,22 @@
           "P2"
         ],
         "scores": {
-          "P2": 0.5,
+          "P2": 0.5714009561526001,
           "P6": 1,
-          "P1": 0.5
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P6": {
-            "urgent": 0.5,
-            "wait": 0.5
+            "urgent": 0.42859904384739983,
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -15851,21 +15851,21 @@
         ],
         "scores": {
           "P6": 1,
-          "P1": 0.5,
-          "P2": 0.5
+          "P1": 0.5714009561526001,
+          "P2": 0.5714009561526001
         },
         "parts": {
           "P6": {
-            "urgent": 0.5,
-            "wait": 0.5
+            "urgent": 0.42859904384739983,
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -15896,17 +15896,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.5,
-          "P2": 0.5
+          "P1": 0.5714009561526001,
+          "P2": 0.5714009561526001
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -15937,17 +15937,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.5,
-          "P1": 0.5
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -15970,12 +15970,12 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.5
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -15998,12 +15998,12 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.5
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -16026,12 +16026,12 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.5
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       }
@@ -16054,7 +16054,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 4,
       "end_tick": 12
@@ -16328,7 +16328,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 4,
       "end_tick": 12
@@ -16602,7 +16602,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 4,
       "end_tick": 12
@@ -16946,13 +16946,13 @@
         "policy": "加权",
         "quantum": 2,
         "protect": true,
-        "weight": 0.5,
+        "weight": 0.42859904384739983,
         "weight_source": "frozen",
-        "weight_status": "PENDING_B4",
-        "weight_version": "TEMP_C4_PLACEHOLDER"
+        "weight_status": "FROZEN",
+        "weight_version": "B4-20261206-PSO-20261212"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 4,
       "end_tick": 12
@@ -17110,12 +17110,12 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.625
+          "P2": 0.5714492828855499
         },
         "parts": {
           "P2": {
-            "urgent": 0.5,
-            "wait": 0.125
+            "urgent": 0.42859904384739983,
+            "wait": 0.14285023903815003
           }
         }
       },
@@ -17146,17 +17146,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P3": 0.125,
-          "P2": 0.625
+          "P3": 0.14285023903815003,
+          "P2": 0.5714492828855499
         },
         "parts": {
           "P3": {
             "urgent": 0,
-            "wait": 0.125
+            "wait": 0.14285023903815003
           },
           "P2": {
-            "urgent": 0.5,
-            "wait": 0.125
+            "urgent": 0.42859904384739983,
+            "wait": 0.14285023903815003
           }
         }
       },
@@ -17195,21 +17195,21 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P3": 0.375,
-          "P1": 0.125,
-          "P4": 0.5
+          "P3": 0.4285507171144501,
+          "P1": 0.14285023903815003,
+          "P4": 0.42859904384739983
         },
         "parts": {
           "P3": {
             "urgent": 0,
-            "wait": 0.375
+            "wait": 0.4285507171144501
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.125
+            "wait": 0.14285023903815003
           },
           "P4": {
-            "urgent": 0.5,
+            "urgent": 0.42859904384739983,
             "wait": 0
           }
         }
@@ -17241,17 +17241,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P3": 0.5,
-          "P1": 0.375
+          "P3": 0.5714009561526001,
+          "P1": 0.4285507171144501
         },
         "parts": {
           "P3": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.375
+            "wait": 0.4285507171144501
           }
         }
       },
@@ -17274,12 +17274,12 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.5
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       }
@@ -17302,7 +17302,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 8,
       "end_tick": 41
@@ -18315,7 +18315,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 8,
       "end_tick": 41
@@ -19058,7 +19058,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 8,
       "end_tick": 41
@@ -20321,13 +20321,13 @@
         "policy": "加权",
         "quantum": 2,
         "protect": true,
-        "weight": 0.5,
+        "weight": 0.42859904384739983,
         "weight_source": "frozen",
-        "weight_status": "PENDING_B4",
-        "weight_version": "TEMP_C4_PLACEHOLDER"
+        "weight_status": "FROZEN",
+        "weight_version": "B4-20261206-PSO-20261212"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 8,
       "end_tick": 41
@@ -20670,18 +20670,18 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.125,
-          "P3": 0.625,
+          "P2": 0.14285023903815003,
+          "P3": 0.5714492828855499,
           "P1": 0
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.125
+            "wait": 0.14285023903815003
           },
           "P3": {
-            "urgent": 0.5,
-            "wait": 0.125
+            "urgent": 0.42859904384739983,
+            "wait": 0.14285023903815003
           },
           "P1": {
             "urgent": 0,
@@ -20724,22 +20724,22 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.375,
-          "P1": 0.25,
-          "P4": 0.625
+          "P2": 0.4285507171144501,
+          "P1": 0.28570047807630006,
+          "P4": 0.5714492828855499
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.375
+            "wait": 0.4285507171144501
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.25
+            "wait": 0.28570047807630006
           },
           "P4": {
-            "urgent": 0.5,
-            "wait": 0.125
+            "urgent": 0.42859904384739983,
+            "wait": 0.14285023903815003
           }
         }
       },
@@ -20778,22 +20778,22 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.5,
-          "P1": 0.5,
-          "P5": 0.625
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001,
+          "P5": 0.5714492828855499
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P5": {
-            "urgent": 0.5,
-            "wait": 0.125
+            "urgent": 0.42859904384739983,
+            "wait": 0.14285023903815003
           }
         }
       },
@@ -20832,22 +20832,22 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.5,
-          "P1": 0.5,
-          "P6": 0.625
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001,
+          "P6": 0.5714492828855499
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P6": {
-            "urgent": 0.5,
-            "wait": 0.125
+            "urgent": 0.42859904384739983,
+            "wait": 0.14285023903815003
           }
         }
       },
@@ -20889,22 +20889,22 @@
           "P1"
         ],
         "scores": {
-          "P2": 0.5,
-          "P1": 0.5,
-          "P7": 0.625
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001,
+          "P7": 0.5714492828855499
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P7": {
-            "urgent": 0.5,
-            "wait": 0.125
+            "urgent": 0.42859904384739983,
+            "wait": 0.14285023903815003
           }
         }
       },
@@ -20953,27 +20953,27 @@
           "P1"
         ],
         "scores": {
-          "P1": 0.5,
-          "P7": 0.875,
-          "P8": 0.625,
-          "P2": 0.5
+          "P1": 0.5714009561526001,
+          "P7": 0.8571497609618499,
+          "P8": 0.5714492828855499,
+          "P2": 0.5714009561526001
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P7": {
-            "urgent": 0.5,
-            "wait": 0.375
+            "urgent": 0.42859904384739983,
+            "wait": 0.4285507171144501
           },
           "P8": {
-            "urgent": 0.5,
-            "wait": 0.125
+            "urgent": 0.42859904384739983,
+            "wait": 0.14285023903815003
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -21021,26 +21021,26 @@
         "protectedIds": [],
         "scores": {
           "P7": 1,
-          "P8": 0.875,
-          "P2": 0.5,
-          "P1": 0.5
+          "P8": 0.8571497609618499,
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P7": {
-            "urgent": 0.5,
-            "wait": 0.5
+            "urgent": 0.42859904384739983,
+            "wait": 0.5714009561526001
           },
           "P8": {
-            "urgent": 0.5,
-            "wait": 0.375
+            "urgent": 0.42859904384739983,
+            "wait": 0.4285507171144501
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -21080,21 +21080,21 @@
         "protectedIds": [],
         "scores": {
           "P8": 1,
-          "P2": 0.5,
-          "P1": 0.5
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P8": {
-            "urgent": 0.5,
-            "wait": 0.5
+            "urgent": 0.42859904384739983,
+            "wait": 0.5714009561526001
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -21125,17 +21125,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.5,
-          "P1": 0.5
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -21166,17 +21166,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.5,
-          "P2": 0.5
+          "P1": 0.5714009561526001,
+          "P2": 0.5714009561526001
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -21207,17 +21207,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.5,
-          "P1": 0.5
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -21248,17 +21248,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.5,
-          "P2": 0.5
+          "P1": 0.5714009561526001,
+          "P2": 0.5714009561526001
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -21289,17 +21289,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.5,
-          "P1": 0.5
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -21330,17 +21330,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.5,
-          "P2": 0.5
+          "P1": 0.5714009561526001,
+          "P2": 0.5714009561526001
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -21371,17 +21371,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.5,
-          "P1": 0.5
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -21412,17 +21412,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.5,
-          "P2": 0.5
+          "P1": 0.5714009561526001,
+          "P2": 0.5714009561526001
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -21453,17 +21453,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.5,
-          "P1": 0.5
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -21494,17 +21494,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.5,
-          "P2": 0.5
+          "P1": 0.5714009561526001,
+          "P2": 0.5714009561526001
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -21535,17 +21535,17 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P2": 0.5,
-          "P1": 0.5
+          "P2": 0.5714009561526001,
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P2": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           },
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       },
@@ -21568,12 +21568,12 @@
         "reason": "highestScore",
         "protectedIds": [],
         "scores": {
-          "P1": 0.5
+          "P1": 0.5714009561526001
         },
         "parts": {
           "P1": {
             "urgent": 0,
-            "wait": 0.5
+            "wait": 0.5714009561526001
           }
         }
       }
@@ -21596,7 +21596,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 2,
       "end_tick": 13
@@ -21952,7 +21952,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 2,
       "end_tick": 13
@@ -22315,7 +22315,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 2,
       "end_tick": 7
@@ -22530,7 +22530,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 2,
       "end_tick": 7
@@ -22736,7 +22736,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 8,
       "end_tick": 41
@@ -24005,7 +24005,7 @@
         "weight_version": "manual"
       },
       "unit": "tick",
-      "code_version": "C4-v1-2026-12-05/single-core-1.0",
+      "code_version": "C4-v2-2026-12-07/single-core-1.0",
       "x_axis": "tick（整数时刻）",
       "sample_count": 8,
       "end_tick": 41

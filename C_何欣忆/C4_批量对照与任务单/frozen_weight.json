@@ -1,8 +1,24 @@
 {
-  "status": "PENDING_B4",
-  "weight": 0.5,
-  "version": "TEMP_C4_PLACEHOLDER",
-  "note": "B4 冻结权重尚未交付（计划 12/7）。本文件是工作台 C4 步骤 5 要求的显式临时权重，用于批跑入口联调，不是正式训练结果。收到 B4 后：把 status 改为 FROZEN、weight 改为冻结值、version 改为 B4 版本号，然后复跑 c4_engine.cjs 与 c4_batch.py。所有导出会标注此处来源。",
-  "replaced_at": null,
-  "b4_source": null
+  "status": "FROZEN",
+  "weight": 0.42859904384739983,
+  "version": "B4-20261206-PSO-20261212",
+  "is_temporary": false,
+  "note": "B4 正式冻结权重，原来自 feature/b4-weight-freeze 分支；2026-12-07 已通过 PR #2 合并入 main，main 上的 frozen_config.json 与此处 weight/version 完全一致，并已在新引擎（17 项自检通过）下重跑 C4/C5 复核，结果不变。B4 只冻结权重；加权主实验仍用 2 tick 时间片并开启 8 tick 久候保护。",
+  "replaced_at": "2026-12-07",
+  "reverified_after_merge": "2026-12-07",
+  "b4_source": {
+    "branch": "feature/b4-weight-freeze",
+    "commit": "6b72d16c923033d666b19d6f19708b818982cc1f",
+    "file": "B_李欣洋/B4_冻结权重与交接配置/frozen_config.json",
+    "merged_to_main": true,
+    "merge_commit": "90188ee",
+    "training_cost": "5609/1120 = 5.0080",
+    "selected_candidate": "seed 20261212, round 10, particle 9"
+  },
+  "previous_placeholder": {
+    "status": "PENDING_B4",
+    "weight": 0.5,
+    "version": "TEMP_C4_PLACEHOLDER",
+    "note": "C4 调试阶段占位值，工作台 C4 步骤 5 允许；不得进入正式报告。"
+  }
 }
