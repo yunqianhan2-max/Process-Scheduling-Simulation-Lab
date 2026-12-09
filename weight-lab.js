@@ -64,7 +64,8 @@
     const index = data.holdout.findIndex(scene => scene.id === caseSelect.value);
     if (holdout?.version !== config.version) holdout = {version: config.version, results: study.holdout(config)};
     const values = holdout.results.map(strategy => index < 0 ? strategy : strategy.scenes[index]);
-    el("pso-active-config").textContent = "已冻结 w = " + config.weight + " · " + config.version;
+    const sourceLabel = source.value === "browser" ? "本页搜索权重" : "团队 B4 冻结权重";
+    el("pso-active-config").textContent = sourceLabel + " = " + config.weight + " · " + config.version;
     el("pso-holdout-metrics").replaceChildren(...holdout.results.map((strategy, i) => {
       const metric = values[i];
       return metricRow(strategy.label, [strategy.weight === undefined ? "—" : weightText(strategy.weight),
@@ -168,9 +169,9 @@
       metricRow("本页粒子群", [weightText(browser.weight), costText(browser.cost), countText(search.simulations)])
     );
     const delta = browser.cost - grid.best.cost;
-    el("pso-training-summary").textContent = "本次冻结 w = " + weightText(browser.weight) + "，训练 J = " + costText(browser.cost)
+    el("pso-training-summary").textContent = "本页 PSO 搜索权重 w = " + weightText(browser.weight) + " · " + search.config.version + " · 训练 J = " + costText(browser.cost)
       + "。与网格最低代价相比，" + (tied(delta) ? "两者持平。" : "粒子群的差值为 " + deltaText(delta) + "。");
-    el("pso-grid-note").textContent = "网格以 0.05 为步长试 21 个权重，提供训练集基准。网页使用固定种子，可重复得到同一搜索结果。";
+    el("pso-grid-note").textContent = "网格按 0.05 步长评估 21 个权重，作为训练集基准。本页搜索使用固定种子，便于复跑。";
     seedSelect.value = search.winner.seed;
     roundInput.value = 0;
     el("pso-training-results").hidden = false;
@@ -217,7 +218,7 @@
       search = study.finishSearch(runs);
       showTrainingResults();
       progress.value = progress.max;
-      status.textContent = "寻优完成。已按本页冻结权重更新留出结果。";
+      status.textContent = "寻优完成。留出结果已切换为本页 PSO 搜索权重。";
     } catch (error) {
       status.className = "error";
       status.textContent = error.message;
@@ -239,7 +240,8 @@
       ...(baseline === "加权" ? {comparisonWeight: study.manualWeight} : {}),
       source: "frozen", weight: config.weight, frozen: config}, 0, "custom");
     el("settings-panel").open = true;
-    report("已载入 " + scene.id + " · " + scene.title + "，右侧使用冻结配置 " + config.version + "。");
+    const configSource = source.value === "browser" ? "本页搜索权重" : "团队 B4 冻结权重";
+    report("已载入 " + scene.id + " · " + scene.title + "，右侧固定使用" + configSource + " " + config.version + "。");
     el("warehouse-mode").focus();
   };
   exportButton.onclick = () => {
