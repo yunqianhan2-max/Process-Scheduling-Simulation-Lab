@@ -17,7 +17,7 @@ const classicAlgorithms = {
     question:"B 到达时，A 还要运行几拍？在相等时是否抢占？",
     code:"if (bestReady.left < running.left) preempt()"},
   HRRN: {name:"高响应比优先", group:"基础算法", kind:"非抢占", scene:"waiting",
-    rule:"比较 R = (W + S) / S。W 是当前这次连续就绪等待，S 是下一段 CPU 服务量，取 R 最大者。",
+    rule:"取响应比 R 最大者。响应比是 W 与 S 之和除以 S，其中 W 是当前连续就绪等待，S 是下一段 CPU 服务量。",
     tradeoff:"等待会抬高响应比，兼顾短作业与久候作业。每次派发前需要重算。",
     question:"在 A 完成时，长作业 B 累积的等待能让它超过后到的短作业吗？",
     code:"next = max(readyQueue, (wait + burst) / burst)"},

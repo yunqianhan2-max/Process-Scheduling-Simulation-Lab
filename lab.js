@@ -60,6 +60,7 @@ function showExperimentMode(mode){
   el("lesson-workbench").hidden=mode!=="classic" && mode!=="warehouse";
   const classic=mode==="classic";
   el("classic-stage").hidden=el("classic-step").hidden=!classic;
+  el("warehouse-replay").hidden=classic;
   el("scenario-name").hidden=classic;
   el("policy-pair").hidden=classic;
   el("setup-title").textContent=classic?"实验提示与参数":"实验策略";
@@ -125,11 +126,13 @@ function syncControls(){
   const locked=el("source").value==="frozen";
   const policies=sides.map((_,i)=>el("policy"+i).value);
   const warehouse=experimentFamily(current.policies)==="warehouse";
+  const hasBoost=policies.includes("MLFQ");
+  el("settings-note").hidden=warehouse||hasBoost||policies.some(usesQuantum);
   el("weight").disabled=locked;
   if(locked && frozen) el("weight").value=frozen.weight;
   for(const id of ["source","weight"])el(id).parentElement.hidden=!warehouse;
   el("comparison-weight").parentElement.hidden=current.comparisonWeight===undefined||policies[0]!=="加权";
-  el("boost").parentElement.hidden=!warehouse&&!policies.includes("MLFQ");
+  el("boost").parentElement.hidden=!hasBoost;
   sides.forEach((_,i)=>{
     el("policy"+i).parentElement.hidden=!warehouse;
     const q=el("q"+i), protection=el("protection"+i);
@@ -405,6 +408,8 @@ function drawChart(canvas,position,exporting=false){
   const reveal=classic||exporting||el("solution").open;
   g.setTransform(pixelWidth/displayWidth,0,0,pixelHeight/displayHeight,0,0);
   const font=getComputedStyle(el("lesson-code")).fontFamily;
+  const caption=getComputedStyle(el("chart-caption"));
+  const captionFont=caption.fontWeight+" "+caption.fontSize+" "+caption.fontFamily;
   g.fillStyle="#fff";g.fillRect(0,0,displayWidth,displayHeight);g.font="13px "+font;
   const minStep=Math.max(1,end/Math.max(1,Math.floor(width/48)));
   const magnitude=10**Math.floor(Math.log10(minStep));
@@ -420,7 +425,7 @@ function drawChart(canvas,position,exporting=false){
   results.forEach((r,i)=>{
     const y=30+i*45;
     g.textAlign="left";
-    g.fillStyle="#415673";g.font="11.5px "+font;g.fillText(sideLabel(i),6,y+11,left-10);
+    g.fillStyle="#415673";g.font=captionFont;g.fillText(sideLabel(i),6,y+11,left-10);
     const config=r.config;
     g.fillStyle="#162a47";g.font="bold 13px "+font;
     const timing=config.policy==="加权"&&current.comparisonWeight!==undefined?" w="+Number(config.weight.toFixed(4)):
@@ -440,7 +445,7 @@ function drawChart(canvas,position,exporting=false){
   });
   g.fillStyle=cursorColor;g.fillRect(x(position)-1,19,2,97);
   g.font="13px "+font;g.fillText("t = "+position,Math.min(x(position),displayWidth-28),15);
-  g.fillStyle="#415673";g.textAlign="left";
+  g.fillStyle="#415673";g.font=captionFont;g.textAlign="left";
   const weighted=classic?"":" · w "+results.map(r=>r.config.policy==="加权"?r.config.weight:"—").join(" / ")
     +" · 久候保护 "+results.map(r=>r.config.policy==="加权"?(r.config.protection?"开":"关"):"—").join(" / ");
   g.fillText(exporting?"时间（tick） · "+runId+weighted+" · 提升周期 "+current.boost:"时间（tick）",6,151,displayWidth-12);
@@ -451,7 +456,8 @@ function render(){
   el("prev").disabled=tick===0;el("next").disabled=tick===Number(el("cursor").max);
   el("pause").disabled=!timer;el("play").disabled=!!timer;
   el("cursor").setAttribute("aria-valuetext","时刻 "+tick+"，共 "+el("cursor").max+" 拍");
-  sides.forEach((_,i)=>renderLane(i));processView.render();drawChart(el("chart"),tick);
+  if(!el("warehouse-replay").hidden)sides.forEach((_,i)=>renderLane(i));
+  processView.render();drawChart(el("chart"),tick);
   if(!el("classic-stage").hidden)classicView.render(results,current.processes,tick);
 }
 const fields=["id","firstRun","finish","response","turnaround","readyTotal","maxReadyStreak"];
@@ -463,7 +469,7 @@ function renderMetrics(){
     const misses=r.events.filter(event=>event.type==="deadlineMiss").length;
     group.append(node("h3",laneName(i)),node("p","平均响应 "+average("response")+" 拍"),node("p","平均周转 "+average("turnaround")+" 拍"),
       node("p","平均就绪等待 "+average("readyTotal")+" 拍"),
-      node("p","CPU 利用率 "+(100*busy/r.end).toFixed(1)+"% · 吞吐量 "+(r.metrics.length/r.end).toFixed(2)+" 个/tick"));
+      node("p","CPU 利用率 "+(100*busy/r.end).toFixed(1)+"% · 吞吐量每拍 "+(r.metrics.length/r.end).toFixed(2)+" 个"));
     if(current.processes.some(job=>job.deadline!==undefined))group.append(node("p","错过截止 "+misses+" 个作业"));
     return group;
   }));
@@ -550,11 +556,10 @@ for(const family of ["classic","warehouse"]){
 }
 function renderEffects(){
   const weight=el("effect-weight").valueAsNumber;
-  const chart=el("effect-chart"),note=el("effect-note");
+  const chart=el("effect-chart"),conditions=el("effect-conditions");
   chart.replaceChildren();
   if(!Number.isFinite(weight)||weight<0||weight>1){
-    el("effect-conditions").textContent="";
-    note.textContent="请输入 0 至 1 的加急权重，再查看对比。";return;
+    conditions.textContent="请输入 0 至 1 的加急权重，再查看对比。";return;
   }
   const jobs=el("effect-input").value==="current"?current.processes:[
     processRow("普通 A",0,[8]),processRow("普通 B",0,[5]),processRow("加急 C",1,[2],1)
@@ -565,7 +570,7 @@ function renderEffects(){
   const optimized=Scheduler.simulate(jobs,{policy:"加权",quantum:2,weight,protection});
   const urgent=jobs.filter(j=>j.urgent).length;
   const sourceNote=el("effect-input").value==="late"?"普通 A、B 在时刻 0 到达，分别需 8、5 拍；加急 C 在时刻 1 到达，需 2 拍。":"使用课堂实验中已应用的输入。";
-  el("effect-conditions").textContent=sourceNote+"同一单核 · 加急 "+urgent+" 个，普通 "+(jobs.length-urgent)+" 个。"+
+  conditions.textContent=sourceNote+"同一单核 · 加急 "+urgent+" 个，普通 "+(jobs.length-urgent)+" 个。"+
     (base==="RR"?"两种策略的时间片均为 2 拍，只改变派发规则。":"MLFQ 使用 2 / 4 / 8 拍配额，每 20 拍提升；云仓使用 2 拍时间片。");
   const labels=[base,"云仓"];
   const measures=[
@@ -594,8 +599,6 @@ function renderEffects(){
     const delta=times[1]-times[0];
     card.append(node("p",delta===0?"两种策略持平。":"云仓策略"+(delta<0?"缩短 ":"增加 ")+fmt(Math.abs(delta))+" 拍。"));
   }
-  const split=baseline.frames.find(f=>f.cpu!==(optimized.frames[f.tick]?.cpu??null));
-  note.textContent=split?"首次运行分歧在时刻 "+split.tick+"。"+base+" 运行 "+(split.cpu??"空闲")+"，云仓运行 "+(optimized.frames[split.tick]?.cpu??"空闲")+"。请结合各类任务的等待和整体周转判断取舍。":"本次两套策略的 CPU 运行轨迹相同，各项耗时持平。";
 }
 el("effect-mode").onclick=()=>{
   showExperimentMode("effect");renderEffects();

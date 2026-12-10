@@ -1,6 +1,8 @@
 "use strict";
 (() => {
   const guide=el("lecture"), picker=el("lecture-chapter"), toggle=el("open-lecture");
+  const visitedModules=new Set();
+  let openFromNavigation=false;
   let page=0, target, activeTrack;
   const shade=el("lecture-shade"), cutouts=el("lecture-cutouts");
   let spots=[], frame=0;
@@ -46,8 +48,7 @@
   ];
   const effects=[experiment[0],
     ["#effect-panel .tools","固定负载与基线",()=> "选择同一批订单和经典基线，然后改变云仓加急权重或久候保护。图表会随参数即时重算。"],
-    ["#effect-chart","按订单类型看收益",()=> "逐项比较两根条。先看加急任务的响应，再看普通任务的等待，最后用平均周转衡量整批订单。"],
-    ["#effect-note","找到第一次分歧",()=>el("effect-note").textContent]];
+    ["#effect-chart","按订单类型看收益",()=> "逐项比较两根条。先看加急任务的响应，再看普通任务的等待，最后用平均周转衡量整批订单。"]];
   const weightSearch=[
     [".pso-overview","两层算法如何配合",()=> "粒子群反复提出权重，调度器用它选进程，再把整批任务的代价反馈给粒子群。"],
     [".pso-explanation","一个权重会改变什么",()=> "拖动滑块，观察加急 A 与普通 B 的得分和实际派发。回放中的等待会改变得分，即使权重保持固定。"],
@@ -102,30 +103,44 @@
     const spotsForPage=[guide,illuminated[selector]||target];
     if(selector===".replay-position")spotsForPage.push(document.querySelector(".replay-toolbar"),document.querySelector(".step-card"));
     setHighlights(spotsForPage);
-    if(scroll){
-      guide.scrollIntoView({block:"center"});
-      picker.focus({preventScroll:true});
-    }
+    if(scroll)focusGuide();
+  }
+  function focusGuide(){
+    guide.scrollIntoView({block:"center"});
+    picker.focus({preventScroll:true});
   }
   function close(focus){
     setHighlights([]);guide.hidden=true;target?.classList.remove("tour-target");
     toggle.textContent="电子讲座模式";toggle.setAttribute("aria-expanded","false");
     if(focus)toggle.focus({preventScroll:true});
   }
-  function enter(){
-    if(location.hash==="#experiment")display(0,false);
+  function handleNavigation(){
+    if(location.hash==="#experiment" && openFromNavigation)display(0,true);
     else close(false);
+    openFromNavigation=false;
   }
   toggle.onclick=()=>{
-    if(location.hash!=="#experiment"){location.hash="experiment";return}
+    if(location.hash!=="#experiment"){
+      openFromNavigation=true;
+      location.hash="experiment";
+      return;
+    }
     if(guide.hidden)display(0,true);else close(true);
   };
   el("lecture-close").onclick=()=>close(true);
   el("lecture-prev").onclick=()=>display(page-1,true);
   el("lecture-next").onclick=()=>page===activeTrack.length-1?close(true):display(page+1,true);
   picker.onchange=()=>display(Number(picker.value),true);
+  document.querySelector(".experiment-modes").addEventListener("click",event=>{
+    const button=event.target.closest('button[aria-pressed="true"]');
+    if(location.hash!=="#experiment" || !button || visitedModules.has(button.id))return;
+    visitedModules.add(button.id);
+    display(0,true);
+  });
   document.addEventListener("experiment-mode",()=>queueMicrotask(()=>{
-    if(!guide.hidden && location.hash==="#experiment")display(activeTrack===currentTrack()?page:0,false);
+    if(location.hash!=="#experiment" || guide.hidden)return;
+    if(activeTrack===currentTrack())display(page,false);
+    else close(false);
   }));
   document.addEventListener("pso-step",event=>{
     if(!guide.hidden && currentTrack()===weightSearch)display(event.detail,false);
@@ -142,6 +157,5 @@
       e.preventDefault();el(timer?"pause":"play").click();
     }
   });
-  window.addEventListener("hashchange",enter);
-  enter();
+  window.addEventListener("hashchange",handleNavigation);
 })();

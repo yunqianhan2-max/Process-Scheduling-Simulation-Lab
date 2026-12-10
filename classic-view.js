@@ -2,6 +2,7 @@
 
 const classicView = (() => {
   let lastRuns;
+  const decisionCards = [];
   const requiredFields = {
     PRIO:["priority","优先级"],PPRIO:["priority","优先级"],MLQ:["queue","固定队列"],
     EDF:["deadline","截止时刻"],RM:["period","周期"],LOTTERY:["tickets","票数"]
@@ -34,7 +35,23 @@ const classicView = (() => {
     return values.join(" · ");
   }
 
+  function showRule(target, policy, prefix = "") {
+    target.textContent = prefix;
+    if (policy === "HRRN") {
+      target.append(el("hrrn-formula").content.cloneNode(true), "。");
+    }
+    target.append(classicAlgorithms[policy].rule);
+  }
+
   function setup(){
+    for (const _ of comparisonRoles) {
+      const card = node("details", ""), title = node("summary", ""), body = node("div", "");
+      card.className = "classic-decision";
+      body.className = "classic-decision-body";
+      card.append(title, body);
+      el("classic-decisions").append(card);
+      decisionCards.push({title, body});
+    }
     const tabs=el("classic-algorithms"), source=el("classic-example"), baseline=el("classic-baseline");
     source.options[0].disabled=true;
     for(const [key,example] of Object.entries(classicExamples))source.add(new Option(example.name,key));
@@ -57,7 +74,8 @@ const classicView = (() => {
       }
       const card=node("article",""), title=node("h4",details.name), tag=node("span",policy);
       tag.className="mono";title.append(tag);
-      const timing=node("p",details.kind+" · "+details.rule);
+      const timing=node("p","");
+      showRule(timing, policy, details.kind+" · ");
       const action=node("a","在实验中运行 "+policy);
       action.href="#experiment";action.dataset.classicDemo=policy;
       card.append(title,timing,node("p",details.tradeoff),action);
@@ -82,7 +100,7 @@ const classicView = (() => {
   function updateComparison(runs, processes){
     const [baseline, policy]=runs.map(run=>run.config.policy);
     el("classic-title").textContent="当前算法 · "+policyLabel(policy);
-    el("classic-rule").textContent=classicAlgorithms[policy].rule;
+    showRule(el("classic-rule"), policy);
     el("classic-baseline").value=baseline;
     el("classic-example").value=Object.keys(classicExamples).find(key=>
       JSON.stringify(classicExamples[key].processes)===JSON.stringify(processes))??"";
@@ -114,13 +132,14 @@ const classicView = (() => {
     const dispatch=events.find(event=>event.type==="dispatch");
     const missed=events.filter(event=>event.type==="deadlineMiss").map(event=>event.id);
     const queuePolicy=policy==="MLQ"||policy==="MLFQ";
-    const card=node("article","");card.className="classic-decision";
+    const {title, body} = decisionCards[index];
     const state=at>=run.end?"已于时刻 "+run.end+" 完成":frame.cpu===null?"CPU 空闲":frame.cpu+" 占用 CPU";
     const detail=dispatch?(dispatch.trigger==="preempt"?"发生抢占，":"")+"选择 "+dispatch.selected+"，"+reasons[dispatch.reason]+"。":
       frame.cpu===null?"没有就绪进程。":frame.cpu+" 继续运行。";
-    card.append(node("h3",laneName(index)),node("p",state));
-    if(at<run.end)card.append(node("p",detail));
-    if(missed.length)card.append(node("p","到期未完成："+missed.join("、")+"。"));
+    title.textContent=laneName(index);
+    body.replaceChildren(node("p",state));
+    if(at<run.end)body.append(node("p",detail));
+    if(missed.length)body.append(node("p","到期未完成："+missed.join("、")+"。"));
     if(dispatch){
       if(["SJF","SRTF","HRRN"].includes(policy)){
         for(const [start,end,id] of run.timeline){
@@ -129,15 +148,14 @@ const classicView = (() => {
         }
       }
       const candidates=candidateValues(run,dispatch,rows,used);
-      if(candidates)card.append(node("p","候选："+candidates));
+      if(candidates)body.append(node("p","候选："+candidates));
     }
     if(at<run.end){
       const ready=frame.ready.map(job=>job.id+(queuePolicy?"（Q"+job.level+"）":"")).join("、")||"空";
       const status=node("dl","");
       status.append(node("dt","就绪"),node("dd",ready),node("dt","I/O 阻塞"),node("dd",frame.blocked.join("、")||"空"));
-      card.append(status);
+      body.append(status);
     }
-    return card;
   }
 
   function render(runs, processes, tick) {
@@ -145,7 +163,7 @@ const classicView = (() => {
     const end=Math.max(...runs.map(run=>run.end));
     el("classic-step-time").textContent=tick===end?"调度结束 · 时刻 "+tick:"本拍调度 · "+tick+" → "+(tick+1)+" tick";
     const rows=new Map(processes.map(job=>[job.id,job]));
-    el("classic-decisions").replaceChildren(...runs.map((run,index)=>decision(run,rows,tick,index)));
+    runs.forEach((run,index)=>decision(run,rows,tick,index));
   }
   return {setup,render};
 })();

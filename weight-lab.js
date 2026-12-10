@@ -124,10 +124,14 @@
     const padding = Math.max(0.0001, (max - min) * 0.16);
     const x = value => left + (right - left) * value / (swarm ? 1 : study.rounds);
     const y = value => bottom - (bottom - top) * (value - min + padding) / (max - min + 2 * padding);
-    ctx.font = "12px " + getComputedStyle(canvas).fontFamily;
+    const numericFont = "12px " + getComputedStyle(canvas).fontFamily;
+    const caption = getComputedStyle(el("pso-chart-key"));
+    const captionFont = caption.fontWeight + " " + caption.fontSize + " " + caption.fontFamily;
+    ctx.font = captionFont;
     ctx.textBaseline = "middle";
     ctx.fillStyle = "#465568";
     ctx.fillText(field === "weight" ? "权重 w" : "代价 J", 4, 7);
+    ctx.font = numericFont;
     for (const value of max === min ? [min] : [min, (min + max) / 2, max]) {
       ctx.fillText(value.toFixed(field === "weight" ? 5 : 4), 4, y(value));
       ctx.strokeStyle = "#d8dfe9";
@@ -136,6 +140,7 @@
     ctx.textAlign = "center";
     const ticks = swarm ? [0, 0.25, 0.5, 0.75, 1] : [0, 5, 10, 15, 20];
     for (const value of ticks) ctx.fillText(String(value), x(value), height - 22);
+    ctx.font = captionFont;
     ctx.fillText(swarm ? "候选权重 w" : "轮次", (left + right) / 2, height - 7);
     if (swarm) {
       const dot = (item, color, radius) => {

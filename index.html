@@ -52,9 +52,9 @@
       <tr><th scope="row">首次响应</th><td>首次运行 − 到达</td><td>交互任务要等多久才有反馈</td></tr>
       <tr><th scope="row">周转时间</th><td>完成 − 到达</td><td>任务总共在系统里停留多久</td></tr>
       <tr><th scope="row">就绪等待</th><td>各段就绪等待之和</td><td>排队成本，排除设备阻塞</td></tr>
-      <tr><th scope="row">带权周转</th><td>周转时间 ÷ CPU 服务时间</td><td>以 CPU 服务时间为基准衡量短、长作业的相对成本</td></tr>
-      <tr><th scope="row">吞吐量</th><td>观察窗口内完成数 ÷ 窗口时长</td><td>批处理完成效率</td></tr>
-      <tr><th scope="row">CPU 利用率</th><td>CPU 忙时 ÷ 观察窗口时长</td><td>CPU 在多大比例的时间里有工作</td></tr>
+      <tr><th scope="row">带权周转</th><td><math><mfrac><mtext>周转时间</mtext><mtext>CPU 服务时间</mtext></mfrac></math></td><td>以 CPU 服务时间为基准衡量短、长作业的相对成本</td></tr>
+      <tr><th scope="row">吞吐量</th><td><math><mfrac><mtext>观察窗口内完成数</mtext><mtext>窗口时长</mtext></mfrac></math></td><td>批处理完成效率</td></tr>
+      <tr><th scope="row">CPU 利用率</th><td><math><mfrac><mtext>CPU 忙时</mtext><mtext>观察窗口时长</mtext></mfrac></math></td><td>CPU 在多大比例的时间里有工作</td></tr>
       <tr><th scope="row">失约次数</th><td>到达绝对截止时刻仍未完成的作业数</td><td>实时调度能否满足期限</td></tr>
     </tbody></table></div>
     <h3>从甘特图读出三个时间</h3>
@@ -64,6 +64,7 @@
   <section class="lesson course-section" id="schedule-algorithms">
     <h2>按什么规则选下一个进程？</h2>
     <p>先判断规则是否会抢占，再找排序依据。同一次就绪中排行相同的候选，由本实验按队列顺序处理。</p>
+    <template id="hrrn-formula"><math><mi>R</mi><mo>=</mo><mfrac><mrow><mi>W</mi><mo>+</mo><mi>S</mi></mrow><mi>S</mi></mfrac></math></template>
     <div id="course-algorithms"></div>
     <details><summary>短作业的执行时间从哪里来？</summary><p>SJF 和 SRTF 实验直接读取当前 CPU 段长。真实系统可用已有 CPU 段估计下一段，例如指数平均 <strong>τ<sub>n+1</sub> = αt<sub>n</sub> + (1 − α)τ<sub>n</sub></strong>，α 越大越依赖最近一次测量。</p></details>
     <details><summary>车队效应、饥饿与优先级反转有什么区别？</summary><p><strong>车队效应</strong>是长任务在前，短任务成批排队。<strong>饥饿</strong>是某类任务持续被越过，可用老化、周期提升或久候保护缓解。<strong>优先级反转</strong>是高优先级任务等待低优先级任务持有的锁，期间可能又被中优先级任务拖延，可用优先级继承缓解。</p></details>
@@ -72,7 +73,7 @@
     <h2>实时调度与多核扩展</h2>
     <div class="course-columns">
       <div><h3>实时任务</h3><p>需要区分释放时刻、CPU 需求 C、周期 T 和相对截止时间 D。绝对截止时刻为释放时刻加 D。硬实时关心每一项期限，软实时也允许以失约率或延迟衡量质量。</p>
-      <p>独立、可抢占的单核周期任务在 D = T 时，EDF 的利用率判据是 ∑C/T ≤ 1。RM 的充分界为 n(2<sup>1/n</sup> − 1)，超过该界需继续分析。网页用预先展开的周期作业演示，结束时刻恰好等于截止时刻算按时。</p></div>
+      <p>独立、可抢占的单核周期任务在 D = T 时，EDF 的利用率判据是 <math><mo>∑</mo><mfrac><mi>C</mi><mi>T</mi></mfrac><mo>≤</mo><mn>1</mn></math>。RM 的充分界为 <math><mi>n</mi><mo>(</mo><msup><mn>2</mn><mfrac><mn>1</mn><mi>n</mi></mfrac></msup><mo>−</mo><mn>1</mn><mo>)</mo></math>，超过该界需继续分析。网页用预先展开的周期作业演示，结束时刻恰好等于截止时刻算按时。</p></div>
       <div><h3>公平性与多核</h3><p>轮转让同队列进程轮流使用 CPU。彩票调度按票数给予期望份额，步长调度用累计通行值实现确定性的比例分配。</p>
       <p>多核还要回答“去哪个核”。全局与每核队列在负载均衡、共享队列开销、缓存亲和性和迁移成本之间取舍。</p></div>
     </div>
@@ -86,7 +87,7 @@
   <div class="intro">
     <div class="intro-copy">
       <p class="topic">云仓与调度</p>
-      <h1 tabindex="-1">一个拣货工位，<br><span>先处理哪一单？</span></h1>
+      <h1 tabindex="-1">一个拣货工位，先处理哪一单？</h1>
       <h2>云仓是什么？</h2>
       <p>在电商场景里，商家把商品存放在实体仓库，网店把订单传给仓储系统。仓库依据库存和订单安排拣货、打包、发货，并把处理进度反馈给商家。这种通过线上系统协同的仓储履约服务，就是这里说的云仓。</p>
       <p class="help"><a href="https://qihangerp.cn/help/shipping.html" target="_blank" rel="noopener noreferrer">业务参考 · 启航数链协同发货流程</a></p>
@@ -113,22 +114,20 @@
   <section class="lesson warehouse-scoring" aria-labelledby="warehouse-scoring-title">
     <h2 id="warehouse-scoring-title">云仓计分规则是怎么设计的？</h2>
     <p>加急标记体现订单的服务等级，排队时间体现订单已经等了多久。把两项换算成同一尺度，每次派发时就可以比较就绪订单的优先级。</p>
-    <div class="warehouse-score-model">
-      <p class="warehouse-score-formula">
-        <strong>综合分</strong>
-        <code>S = <span>w × U</span> + <span>(1 − w) × min(W / 4, 1)</span></code>
-      </p>
-      <dl class="warehouse-score-terms">
+    <div class="warehouse-score-formula">
+      <strong>综合分</strong>
+      <math><mi>S</mi><mo>=</mo><mi>w</mi><mo>×</mo><mi>U</mi><mo>+</mo><mo>(</mo><mn>1</mn><mo>−</mo><mi>w</mi><mo>)</mo><mo>×</mo><mi>min</mi><mo>(</mo><mfrac><mi>W</mi><mn>4</mn></mfrac><mo>,</mo><mn>1</mn><mo>)</mo></math>
+    </div>
+    <dl class="warehouse-score-terms">
         <div>
           <dt>加急项 <code>w × U</code></dt>
           <dd>加急单的 <var>U</var> 为 1，直接得到 <var>w</var> 分。普通单的 <var>U</var> 为 0，这一项得 0 分。</dd>
         </div>
         <div>
-          <dt>等待项 <code>(1 − w) × min(W / 4, 1)</code></dt>
+          <dt>等待项 <math><mo>(</mo><mn>1</mn><mo>−</mo><mi>w</mi><mo>)</mo><mo>×</mo><mi>min</mi><mo>(</mo><mfrac><mi>W</mi><mn>4</mn></mfrac><mo>,</mo><mn>1</mn><mo>)</mo></math></dt>
           <dd><var>W</var> 是累计就绪等待，把这张单每次等工位的时间相加。除以 4 并封顶为 1 后，等待项最多贡献 <var>1 − w</var> 分。</dd>
         </div>
-      </dl>
-    </div>
+    </dl>
     <h3>为什么设这三个值？</h3>
     <dl class="warehouse-score-params">
       <div>
@@ -155,7 +154,7 @@
     <div class="score-lab">
       <div>
         <h3>用时刻 2 的两张订单验证规则</h3>
-        <p>A 刚用完第一轮，累计等了 0 拍。B 从时刻 1 开始排队，累计等了 1 拍。这一拍 A 得 <var>w</var> 分，B 得 <var>(1 − w) / 4</var> 分。当两项相等，<var>w = 0.20</var>。</p>
+        <p>A 刚用完第一轮，累计等了 0 拍。B 从时刻 1 开始排队，累计等了 1 拍。这一拍 A 得 <var>w</var> 分，B 得 <math><mfrac><mrow><mn>1</mn><mo>−</mo><mi>w</mi></mrow><mn>4</mn></mfrac></math> 分。当两项相等，<var>w = 0.20</var>。</p>
         <label for="score-weight">加急权重 <output id="score-w" for="score-weight"></output></label>
         <input type="range" id="score-weight" min="0" max="1" step="0.05" value="0.6">
         <div class="tools score-presets" id="score-presets" role="group" aria-label="设置试算权重">
@@ -200,11 +199,12 @@
   <div id="warehouse-scenarios"><div id="scenario-tabs" role="group" aria-label="课堂场景"></div></div>
   <section id="classic-step" aria-labelledby="classic-step-time" hidden>
     <h2 id="classic-step-time"></h2><div id="classic-decisions"></div>
-    <details id="classic-presets"><summary>加载课堂对照示例</summary><p class="help">这些示例同时载入进程、两种策略及其参数。</p></details>
+    <details id="classic-presets" open><summary>加载课堂对照示例</summary><p class="help">这些示例同时载入进程、两种策略及其参数。</p></details>
   </section>
 <div class="setup-columns experiment-inputs"><section class="panel setup-panel"><h2 id="setup-title">实验策略</h2><select id="preset" aria-label="课堂实验" hidden></select><p id="policy-pair"></p><p id="question"></p>
-<details id="settings-panel"><summary>调整实验参数</summary>
-<details><summary>编辑进程与载入文件</summary><label for="rows">进程列表（JSON 数组）</label><div class="source-editor"><div id="json-numbers" aria-hidden="true"></div><textarea id="rows" wrap="off" spellcheck="false"></textarea></div><p class="help">arrival 为到达时刻，urgent 为紧急标记（0 或 1），bursts 依次为 CPU、I/O、CPU 段长，单位 tick。可选字段：priority 越小越优先，queue 为 0（前台）或 1（后台），deadline 为绝对截止时刻，period 为周期，tickets 为彩票票数。</p><div class="tools files"><label>导入进程样例或回放 JSON<input type="file" id="load" accept=".json"></label><label>导入冻结权重 JSON<input type="file" id="loadWeight" accept=".json"></label></div></details>
+<details id="settings-panel" open><summary>调整实验参数</summary>
+<p class="help" id="settings-note" hidden>这组算法的输入按进程设置。可在「进程与工作段」表格或下方 JSON 中修改。</p>
+<details open><summary>编辑进程与载入文件</summary><label for="rows">进程列表（JSON 数组）</label><div class="source-editor"><div id="json-numbers" aria-hidden="true"></div><textarea id="rows" wrap="off" spellcheck="false"></textarea></div><p class="help">arrival 为到达时刻，urgent 为紧急标记（0 或 1），bursts 依次为 CPU、I/O、CPU 段长，单位 tick。可选字段：priority 越小越优先，queue 为 0（前台）或 1（后台），deadline 为绝对截止时刻，period 为周期，tickets 为彩票票数。</p><div class="tools files"><label>导入进程样例或回放 JSON<input type="file" id="load" accept=".json"></label><label>导入冻结权重 JSON<input type="file" id="loadWeight" accept=".json"></label></div></details>
 <div class="grid" id="settings"></div><div class="tools"><label>加权策略的权重来源<select id="source"><option value="manual">人工设置</option><option value="frozen" disabled>冻结配置（待导入）</option></select></label><label>紧急权重 w<input class="short" type="number" id="weight" min="0" max="1" step="any"></label><label hidden>对照加急权重 w<input class="short" type="number" id="comparison-weight" min="0" max="1" step="any"></label><label>MLFQ 提升周期（0 关闭）<input class="short" type="number" id="boost" min="0" step="1"></label><button class="primary" id="apply">应用并复位</button></div></details><p id="message" role="status"></p></section>
 <section class="panel workload"><h2>进程与工作段</h2><div class="scroll"><table><thead><tr id="workload-head"><th>进程</th><th>到达时刻</th><th>工作段（拍）</th></tr></thead><tbody id="workload-rows"></tbody></table></div><p class="help">段长以拍为单位。填 1,2,1 表示运行 1 拍、等待设备 2 拍、再运行 1 拍。</p><div class="tools"><button id="add-job">添加进程</button><button id="remove-job">移除末行</button><button id="apply-jobs">应用输入</button></div><p id="input-status" role="status"></p></section></div>
 <section class="panel"><h2>逐拍观察</h2>
@@ -223,7 +223,7 @@
 
 </section>
 <div class="analysis-pair"><section id="queue-view" class="queue-room"><h3>就绪队列</h3><div id="queue-lines"></div><h3>进程状态</h3><div class="scroll"><table><thead><tr><th>进程</th><th>剩余 CPU</th><th>状态</th></tr></thead><tbody id="job-state"></tbody></table></div><div class="panel implementation"><h2>调度器如何实现</h2><p id="code-caption"></p><div id="lesson-code" class="code-list" role="list" aria-label="算法实现代码"></div><details id="full-engine"><summary>查看完整调度实现</summary><div class="code-list" id="engine-code" role="list" aria-label="完整调度实现"></div><a href="engine.js" download>下载引擎源文件</a></details></div></section><section class="panel results-panel"><h2>实验结果</h2><p class="figure-note">回放结束后显示各项指标。也可以展开结论，提前核对预测。</p><div class="scroll"><table><thead><tr><th>策略</th><th>进程</th><th>首次运行</th><th>完成</th><th>响应</th><th>周转</th><th>累计就绪</th><th>最长连续就绪</th></tr></thead><tbody id="metrics"></tbody></table></div><details id="solution"><summary>核对我的预测，查看本次结论</summary><div id="result-overview" class="result-overview" aria-label="两侧平均指标"></div><div class="hint" id="findings"></div><p class="meta" id="run"></p><div class="tools"><button id="png">导出时间线 PNG</button><button id="csv">导出指标 CSV</button><button id="json">导出可回放 JSON</button></div></details></section></div>
-<section class="panel"><div id="warehouse-timeline-slot"><figure class="replay-figure" id="comparison-timeline">
+<section class="panel" id="warehouse-replay"><div id="warehouse-timeline-slot"><figure class="replay-figure" id="comparison-timeline">
   <figcaption><strong>CPU 调度甘特图</strong><span id="chart-caption"></span></figcaption>
   <div id="chart-legend" class="chart-legend" aria-label="时间线图例"></div>
   <div class="scroll chart-wrap"><canvas id="chart" width="1120" height="156" role="img" aria-label="双策略 CPU 甘特图" aria-describedby="chart-reading"></canvas></div>
@@ -265,7 +265,7 @@
   </section>
   <section class="panel pso-explanation" aria-labelledby="pso-explanation-title">
     <h2 id="pso-explanation-title">先试权重，看派发会怎么变</h2>
-    <p>加急权重 <strong>w</strong> 决定调度更看重加急还是等待。每次派发先检查久候保护，再按 <span class="mono">w × 加急标记 + (1 − w) × min(累计就绪等待 / 4, 1)</span> 选进程。</p>
+    <p>加急权重 <strong>w</strong> 决定调度更看重加急还是等待。每次派发先检查久候保护，再按 <math><mi>w</mi><mo>×</mo><mtext>加急标记</mtext></math> 加上 <math><mo>(</mo><mn>1</mn><mo>−</mo><mi>w</mi><mo>)</mo><mo>×</mo><mi>min</mi><mo>(</mo><mfrac><mtext>累计就绪等待</mtext><mn>4</mn></mfrac><mo>,</mo><mn>1</mn><mo>)</mo></math> 的得分选进程。</p>
     <div class="pso-demo">
       <div>
         <h3>时刻 2，A 和 B 谁先运行？</h3>
@@ -349,9 +349,8 @@
     <label>云仓加急权重<input id="effect-weight" type="number" class="short" min="0" max="1" step="any" value="0.6"></label>
     <label>云仓久候保护<input id="effect-protect" type="checkbox" checked></label>
   </div>
-  <p id="effect-conditions" class="help"></p>
+  <p id="effect-conditions" class="help" role="status"></p>
   <div id="effect-chart" class="effect-chart"></div>
-  <p id="effect-note" class="hint" role="status"></p>
 </section>
 </article></main>
 <svg id="lecture-shade" style="display:none" aria-hidden="true" focusable="false"><defs><mask id="lecture-windows" maskUnits="userSpaceOnUse" x="0" y="0" width="100%" height="100%"><rect width="100%" height="100%" fill="white"/><g id="lecture-cutouts" fill="black"></g></mask></defs><rect width="100%" height="100%" fill="#152033" opacity=".53" mask="url(#lecture-windows)"/></svg>
