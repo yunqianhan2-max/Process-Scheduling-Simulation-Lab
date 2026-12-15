@@ -321,8 +321,8 @@
     </div>
   </section>
   <section class="panel pso-validation" aria-labelledby="pso-validation-title">
-    <h2 id="pso-validation-title">在独立留出场景验证冻结权重</h2>
-    <p>固定训练选出的权重，再用四个独立场景对比。两组云仓都使用 2 tick 时间片和 8 tick 久候保护，可以单独观察权重变化带来的差异。</p>
+    <h2 id="pso-validation-title">独立留出场景验证</h2>
+    <p>固定训练选出的权重，再用四个独立场景对比。两组云仓都使用 2 tick 时间片和 8 tick 久候保护，可以单独观察权重变化带来的差异。</p><p class="help">默认显示团队 B4 冻结权重。运行本页 PSO 后可切换到网页搜索结果；网页和 B3 Python 版使用不同的随机数生成器，同种子也会走出不同轨迹。正式报告采用 B4 冻结值。</p>
     <div class="tools">
       <label>PSO 权重来源 <select id="pso-config"><option value="official">团队 B4 冻结权重</option><option value="browser" disabled>本页训练结果</option></select></label>
       <label>留出负载 <select id="pso-case"><option value="all">四场景等权平均</option></select></label>
